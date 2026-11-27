@@ -58,8 +58,8 @@ export const TEAM_FORM = {
       { key: 'extras', label: 'Extra costs', type: 'long', placeholder: 'Rush delivery +$___ · extra edits $___ each · on location $___/hr', sheet: 'Extra costs' },
     ] },
     { title: 'Holiday photo special', show: { key: 'services', not: ['', 'Video only'] }, special: {
-        text: 'A quick seasonal shoot in the GVO photo studio, Nov 23 to Dec 23. This one works differently from your regular shoots: the client pays GVO one price for the room and the photos, and GVO pays you $100 per shoot.',
-        deal: [['30 min', 'Shoot'], ['5–10', 'Edited photos'], ['$150', 'Client pays'], ['$100', 'You get']] },
+        text: 'A quick seasonal shoot in the GVO photo studio, Nov 23 to Dec 31. This one works differently from your regular shoots: the client pays GVO one price for the room and the photos, and GVO pays you $100 per shoot.',
+        deal: [['1 hr', 'Shoot'], ['10', 'Edited photos'], ['$175', 'Client pays'], ['$100', 'You get']] },
       questions: [
       { key: 'holiday', label: 'Want to shoot holiday specials?', type: 'one', required: true, options: ['Yes', 'Maybe', 'No'], sheet: 'Holiday special' },
       { key: 'holidaynotes', label: 'Days and times you can take them', type: 'text', required: true, show: { key: 'holiday', is: ['Yes', 'Maybe'] }, placeholder: 'Weekends, weeknights after 5', sheet: 'Holiday availability' },

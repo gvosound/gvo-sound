@@ -25,7 +25,7 @@ export async function onRequestGet({ request, env }) {
     const s = serviceOf(cat, id);
     const allowed = allowedTeam(s, await teamNames(env));
     let slots = await searchSlots(env, s, { from: url.searchParams.get('from'), days: Number(url.searchParams.get('days') || 14), team: url.searchParams.get('team') || 'any', allowed, cat });
-    // The holiday special only books for shoot dates inside its window (Nov 23 to Dec 23).
+    // The holiday special only books for shoot dates inside its window (Nov 23 to Dec 31).
     if (s.kind === 'holiday') slots = slots.filter(x => inHolidayWindow(x.start));
     // One entry per start time; keep every team member who is free then.
     const by = new Map();

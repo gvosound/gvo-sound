@@ -20,8 +20,8 @@ export const ROOMS_CAP = { rec: 1, photo: 1, pod: 1 };
 const ROOM_ALIAS = { holiday: 'photo' };
 export const roomOf = kind => (kind && ROOMS_CAP[kind] ? kind : ROOM_ALIAS[kind]) || null;
 
-// Holiday photo special: shoots run Nov 23 to Dec 23 (Eastern), every year. Keep in step with SEASON in index.html.
-export const HOLIDAY_WINDOW = { from: [11, 23], to: [12, 23] };
+// Holiday photo special: shoots run Nov 23 to Dec 31 (Eastern), every year. Keep in step with SEASON in index.html.
+export const HOLIDAY_WINDOW = { from: [11, 23], to: [12, 31] };
 export function inHolidayWindow(date) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric', day: 'numeric' })
     .formatToParts(new Date(date)).map(x => [x.type, x.value]));

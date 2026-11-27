@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
     const cat = await loadCatalog(env);
     const s = serviceOf(cat, b.service);
-    if (s.kind === 'holiday' && !inHolidayWindow(start)) throw badRequest('The holiday special runs Nov 23 to Dec 23. Pick a date in that window, or book the photo studio.');
+    if (s.kind === 'holiday' && !inHolidayWindow(start)) throw badRequest('The holiday special runs Nov 23 to Dec 31. Pick a date in that window, or book the photo studio.');
     const merch = await shopLines(env, cat, b.lines || []);
 
     // Still open? Ask Square for that exact start.
