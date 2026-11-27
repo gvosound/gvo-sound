@@ -2668,7 +2668,7 @@ function viewProduct(id){
     <h1>${p.n}</h1>
     ${setNote(p)}
     <div class="pdp-price" id="pdpPrice">${p.s?`<s>${m2(p.p)}</s><span class="now">${m2(p.s)}</span>`:m2(p.p)}</div>
-    ${STORE_SALE?'<p class="pdp-sale">30% off in store while stock lasts. <a href="#shop">Details</a></p>':''}
+    ${ONLINE_SALE()?`<p class="pdp-sale">Black Friday: ${salePct()}% off in store and online. The sale price is above.</p>`:STORE_SALE?'<p class="pdp-sale">30% off in store while stock lasts. <a href="#shop">Details</a></p>':''}
     ${pdpAbout(p)}
     <div id="pdpOpts" class="opt-row"></div>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span class="stock" id="pdpStock"></span></div>
@@ -2902,10 +2902,10 @@ function promoHTML(e){
  const two=n=>String(n).padStart(2,'0');let ev='';
  if(e){const d=evDate(e),L=evLink(e);
   ev=`<section class="promo-ev">${e.fl?`<a class="promo-fl" href="${L}" target="_blank" rel="noopener">${imgT(e.fl,`${e.t} flyer`)}</a>`:''}<div><span class="eyebrow">Next party · ${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}</span><h2 id="promoT">${e.t.replace(/-/g,'‑')}</h2><p class="promo-cd" data-pcd></p><p class="promo-m">${e.v} · ${e.c.replace(', MD','')}${e.tags?' · '+e.tags.slice(0,2).join(' · '):''}</p><div class="promo-cta"><a class="btn btn-lav" href="${L}" target="_blank" rel="noopener">Get tickets</a><a class="btn btn-ghost" href="#events">Details</a></div></div></section>`}
- const sale=STORE_SALE?`<section class="promo-sale"><div class="big">30%<small>Off</small></div><div><span class="eyebrow">In store only</span><h2${e?'':' id="promoT"'}>30% off everything in the shop</h2><p>While stock lasts, at 109 Gibralter Ave. Not on the site. Open today ${SHOP_HRS[nowET().getDay()]}.</p><a class="link" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions →</a></div></section>`:'';
+ const sale=ONLINE_SALE()?`<section class="promo-sale"><div class="big">${salePct()}%<small>Off</small></div><div><span class="eyebrow">Black Friday · In store and online</span><h2${e?'':' id="promoT"'}>${salePct()}% off everything in the shop</h2><p>On the site now, and at 109 Gibralter Ave. Open today ${SHOP_HRS[nowET().getDay()]}.</p><a class="link" href="#shop">Shop the sale →</a></div></section>`:STORE_SALE?`<section class="promo-sale"><div class="big">30%<small>Off</small></div><div><span class="eyebrow">In store only</span><h2${e?'':' id="promoT"'}>30% off everything in the shop</h2><p>While stock lasts, at 109 Gibralter Ave. Not on the site. Open today ${SHOP_HRS[nowET().getDay()]}.</p><a class="link" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions →</a></div></section>`:'';
  return `<div class="promo" role="dialog" aria-modal="true" aria-labelledby="promoT"><div class="promo-bg" data-pclose></div><div class="promo-card"><button type="button" class="promo-x" data-pclose aria-label="Close">×</button>${ev}${sale}</div></div>`}
 function maybePromo(){
- if(promoShown)return;const e=evUp().find(x=>!x.sample),key=e?e.d:'sale';
+ if(promoShown)return;const e=evUp().find(x=>!x.sample),key=(e?e.d:'sale')+(ONLINE_SALE()?'-online':'');
  if(!e&&!STORE_SALE)return;
  try{const v=JSON.parse(localStorage.getItem('gvo-promo')||'null');if(v&&v.k===key&&Date.now()-v.t<3*864e5)return}catch(x){}
  setTimeout(()=>{if(route!=='home'||promoShown||document.querySelector('.promo'))return;promoShown=true;
@@ -2922,7 +2922,7 @@ function wireHome(){
  wireRq();
  const hero=$('#hero');
  hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-b.left)/b.width*100)+'%');hero.style.setProperty('--my',((e.clientY-b.top)/b.height*100)+'%')});
- const words=[...(STORE_SALE?['30% off in store']:[]),'Good Vibes Only','Now booking','Open 24/7 by appointment','Engineer and mix included','Recording · Photo · Content','109 Gibralter Ave, Annapolis','Est. 2020'];
+ const words=[...(ONLINE_SALE()?[`Black Friday: ${salePct()}% off in store and online`]:STORE_SALE?['30% off in store']:[]),'Good Vibes Only','Now booking','Open 24/7 by appointment','Engineer and mix included','Recording · Photo · Content','109 Gibralter Ave, Annapolis','Est. 2020'];
  const seg=words.map(w=>`<span>${w}<i class="mark"></i></span>`).join('');$('#track').innerHTML=seg+seg;
  startViz();
  if(!reduce){const srcs='<source src="vid/v_hero-v2.mp4" type="video/mp4"><source src="vid/v_hero-v2.webm" type="video/webm">';
@@ -3481,7 +3481,12 @@ function mountQuote(host,switcher){
 // In-store sale for the 4-year anniversary. Set to false when the stock runs out: the panel, the product-page
 // line and the homepage strip item all go away.
 const STORE_SALE=true;
-const saleBanner=()=>STORE_SALE?`<aside class="saleB" aria-label="In-store sale"><div class="big">30%<small>Off in store</small></div><div><span class="eyebrow">4 years in the shop</span><h3>30% off everything in the store</h3><p>While stock lasts. In store only, not on the site. Shop open today ${SHOP_HRS[nowET().getDay()]}.</p></div><a class="btn btn-lav" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions</a></aside>`:'';
+/* Online sale (Black Friday): turned on and off in Square, not here. When an automatic Square discount covers most of the
+   apparel, /api/shop returns sale prices, the rack shows them struck through, checkout applies them, and the sale copy
+   below switches from "in store only" to "in store and online". When the Square discount ends, it all switches back. */
+const salePct=()=>{const d=PRODUCTS.filter(p=>p.s&&p.p).map(p=>Math.round((1-p.s/p.p)*100)).sort((a,b)=>a-b);return d.length?d[d.length>>1]:0};
+const ONLINE_SALE=()=>{const n=PRODUCTS.filter(p=>p.s).length;return n>0&&n>=PRODUCTS.length/2};
+const saleBanner=()=>ONLINE_SALE()?`<aside class="saleB" aria-label="Black Friday sale"><div class="big">${salePct()}%<small>Off</small></div><div><span class="eyebrow">Black Friday</span><h3>${salePct()}% off everything, in store and online</h3><p>Sale prices are already on the rack below and come off at checkout. In the shop at 109 Gibralter Ave, open today ${SHOP_HRS[nowET().getDay()]}.</p></div><a class="btn btn-lav" href="#shop">Shop the sale</a></aside>`:STORE_SALE?`<aside class="saleB" aria-label="In-store sale"><div class="big">30%<small>Off in store</small></div><div><span class="eyebrow">4 years in the shop</span><h3>30% off everything in the store</h3><p>While stock lasts. In store only, not on the site. Shop open today ${SHOP_HRS[nowET().getDay()]}.</p></div><a class="btn btn-lav" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions</a></aside>`:'';
 const CATS=['All','Shirts','Cold weather','Bottoms','Headwear','Sale'];let cat='All';
 // The Sale chip only shows while Square has a sale price on something.
 const cats=()=>CATS.filter(c=>c!=='Sale'||PRODUCTS.some(p=>p.s||(p.vars&&Object.values(p.vars).some(v=>v.s!=null))));
