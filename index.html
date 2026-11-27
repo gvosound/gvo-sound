@@ -1325,23 +1325,31 @@ body:has(.pb:not([hidden])) .notes-toggle{bottom:96px}
 .promo{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
 .promo.on{opacity:1}
 .promo-bg{position:absolute;inset:0;background:rgba(5,4,8,.72);backdrop-filter:blur(4px)}
-.promo-card{position:relative;width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 40px 80px -20px rgba(0,0,0,.8);transform:translateY(14px);transition:transform .3s var(--ease)}
+.promo-card{position:relative;width:min(var(--pw,940px),100%);max-height:calc(100svh - 32px);overflow:auto;padding:16px 20px 20px;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 40px 80px -20px rgba(0,0,0,.8);transform:translateY(14px);transition:transform .3s var(--ease)}
 .promo.on .promo-card{transform:none}
-.promo-x{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(10,9,14,.8);color:var(--bone);font-size:1.4rem;line-height:1;cursor:pointer}
-.promo-ev{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:22px 22px 20px}
-.promo-fl{display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden}.promo-fl img{width:100%;height:100%;object-fit:cover}
-.promo-ev>div{display:grid;gap:8px;align-content:start;min-width:0;padding-right:30px}
-.promo h2{font-size:clamp(1.25rem,3.4vw,1.6rem);line-height:1;margin:0;text-wrap:balance}
-.promo-cd{margin:0;font:700 .95rem var(--mono);color:var(--lav);font-variant-numeric:tabular-nums}
-.promo-m{margin:0;color:var(--mute);font-size:.88rem}
-.promo-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.promo-sale{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:20px 22px 22px;border-top:1px solid var(--line);background:linear-gradient(90deg,rgba(185,178,255,.12),transparent)}
-.promo-sale .big{font:900 2.6rem/.9 var(--display);color:var(--lav);text-align:center}.promo-sale .big small{display:block;font:700 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
-.promo-sale>div:last-child{display:grid;gap:6px}.promo-sale p{margin:0;color:var(--mute);font-size:.9rem}
-.promo-sale h2{font-size:1.15rem}
-.promo-hol{background:linear-gradient(90deg,rgba(208,48,42,.16),transparent)}.promo-hp{grid-column:1/-1;display:block;aspect-ratio:2.6/1;margin:-20px -22px 0;overflow:hidden}.promo-hp img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.opt[data-room="holiday"] .ph img{object-position:center 28%}.promo-hol .big{font-size:2.1rem}
-@media (max-width:560px){.promo{place-items:end center;padding:0}.promo-card{width:100%;border-radius:var(--r) var(--r) 0 0;padding-bottom:env(safe-area-inset-bottom,0px);max-height:88svh}.promo-ev{grid-template-columns:96px 1fr;gap:14px;padding:18px 16px 16px}.promo-sale{padding:16px}.promo-sale .big{font-size:2.1rem}.promo-hol .big{font-size:1.8rem}.promo-hp{margin:-16px -16px 0}}
+.promo-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.promo-hd h2{margin:0;font:700 .75rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
+.promo-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(10,9,14,.8);color:var(--bone);font-size:1.4rem;line-height:1;cursor:pointer}
+.promo-row{display:grid;grid-template-columns:repeat(var(--pn,3),minmax(0,1fr));gap:14px}
+.offer{display:flex;flex-direction:column;min-width:0;background:var(--ink);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.offer-v{position:relative;display:block;height:170px;overflow:hidden;background:#0b0a10;text-decoration:none}
+.offer-v img{display:block;width:100%;height:100%;object-fit:cover}
+.offer-ev .offer-v img{object-fit:contain}
+.offer-hol .offer-v img{object-position:center 30%}
+.offer-sale .offer-v{display:grid;place-items:center;align-content:center;background:linear-gradient(135deg,rgba(185,178,255,.3),rgba(185,178,255,.04))}
+.offer-big{font:900 3.6rem/.85 var(--display);color:var(--lav);text-align:center}.offer-big small{display:block;margin-top:6px;font:700 .7rem var(--mono);letter-spacing:.2em;text-transform:uppercase}
+.offer-b{display:flex;flex-direction:column;gap:7px;flex:1;padding:14px 16px 16px}
+.offer-b .eyebrow{font-size:.68rem;line-height:1.3}
+.offer h3{margin:0;font-size:1.08rem;line-height:1.12;text-wrap:balance}
+.offer p{margin:0;color:var(--mute);font-size:.86rem;line-height:1.45}
+.offer .promo-cd{color:var(--lav);font:700 .86rem var(--mono);font-variant-numeric:tabular-nums}
+.offer-go{margin-top:auto;padding-top:8px}.offer-go .btn{width:100%;padding:13px 14px}
+.promo-dots{display:none}
+.opt[data-room="holiday"] .ph img{object-position:center 28%}
+@media (max-width:560px){.promo{place-items:end center;padding:0}.promo-card{width:100%;max-height:90svh;padding:14px 0 calc(16px + env(safe-area-inset-bottom,0px));border-radius:var(--r) var(--r) 0 0}.promo-hd{padding:0 16px;margin-bottom:12px}
+.promo-row{display:flex;gap:12px;overflow-x:auto;padding:0 16px;scroll-padding:0 16px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.promo-row::-webkit-scrollbar{display:none}
+.offer{flex:0 0 84%;scroll-snap-align:start}.promo-row>.offer:only-child{flex-basis:100%}.offer-v{height:150px}
+.promo-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}.promo-dots span{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s,background .2s}.promo-dots span.on{width:18px;background:var(--lav)}}
 @media (prefers-reduced-motion:reduce){.promo,.promo-card{transition:none}}
 .evx{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(20px,3vw,40px);padding:clamp(14px,2vw,22px);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink-2);margin-bottom:18px}
 .evx::before{content:'';position:absolute;inset:-40px;z-index:-2;background:var(--fl) center/cover no-repeat;filter:blur(40px) saturate(1.1);opacity:.35}
@@ -2901,12 +2909,15 @@ let audio=null;
    Closing it keeps it away for 3 days, or until the next party changes. Browser storage is optional: without it, it shows once per visit. */
 let promoShown=false;
 function promoHTML(e){
- const two=n=>String(n).padStart(2,'0');let ev='';
+ const offers=[];
  if(e){const d=evDate(e),L=evLink(e);
-  ev=`<section class="promo-ev">${e.fl?`<a class="promo-fl" href="${L}" target="_blank" rel="noopener">${imgT(e.fl,`${e.t} flyer`)}</a>`:''}<div><span class="eyebrow">Next party · ${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}</span><h2 id="promoT">${e.t.replace(/-/g,'‑')}</h2><p class="promo-cd" data-pcd></p><p class="promo-m">${e.v} · ${e.c.replace(', MD','')}${e.tags?' · '+e.tags.slice(0,2).join(' · '):''}</p><div class="promo-cta"><a class="btn btn-lav" href="${L}" target="_blank" rel="noopener">Get tickets</a><a class="btn btn-ghost" href="#events">Details</a></div></div></section>`}
- const sale=ONLINE_SALE()?`<section class="promo-sale"><div class="big">${salePct()}%<small>Off</small></div><div><span class="eyebrow">${saleName()} · In store and online</span><h2${e?'':' id="promoT"'}>${salePct()}% off everything in the shop</h2><p>On the site now, and at 109 Gibralter Ave. Open today ${SHOP_HRS[nowET().getDay()]}.</p><a class="link" href="#shop">Shop the sale →</a></div></section>`:STORE_SALE?`<section class="promo-sale"><div class="big">30%<small>Off</small></div><div><span class="eyebrow">In store only</span><h2${e?'':' id="promoT"'}>30% off everything in the shop</h2><p>While stock lasts, at 109 Gibralter Ave. Not on the site. Open today ${SHOP_HRS[nowET().getDay()]}.</p><a class="link" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions →</a></div></section>`:'';
- const hol=inSeason()?`<section class="promo-sale promo-hol"><a class="promo-hp" href="#book" data-preset="holiday" tabindex="-1" aria-hidden="true">${imgT('hol_family','')}</a><div class="big">$175<small>1 hour</small></div><div><span class="eyebrow">Photo studio · Through Dec 31</span><h2${e||sale?'':' id="promoT"'}>Holiday photoshoot special</h2><p>A 1-hour shoot in the GVO photo studio with one of our photographers. 10 edited photos, back in 2–5 days.</p><a class="link" href="#book" data-preset="holiday">Book a holiday shoot →</a></div></section>`:'';
- return `<div class="promo" role="dialog" aria-modal="true" aria-labelledby="promoT"><div class="promo-bg" data-pclose></div><div class="promo-card"><button type="button" class="promo-x" data-pclose aria-label="Close">×</button>${ev}${sale}${hol}</div></div>`}
+  offers.push(`<article class="offer offer-ev"><a class="offer-v" href="#events" tabindex="-1" aria-hidden="true">${e.fl?imgT(e.fl,''):''}</a><div class="offer-b"><span class="eyebrow">Next party · ${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}</span><h3>${e.t.replace(/-/g,'‑')}</h3><p class="promo-cd" data-pcd></p><p>${e.v} · ${e.c.replace(', MD','')}</p><div class="offer-go"><a class="btn btn-lav" href="${L}" target="_blank" rel="noopener">Get tickets</a></div></div></article>`)}
+ const hrs=SHOP_HRS[nowET().getDay()];
+ if(ONLINE_SALE())offers.push(`<article class="offer offer-sale"><a class="offer-v" href="#shop" tabindex="-1" aria-hidden="true"><span class="offer-big">${salePct()}%<small>Off</small></span></a><div class="offer-b"><span class="eyebrow">${Date.now()<BF_END?'Through Cyber Monday':'Shop sale'}</span><h3>${salePct()}% off everything in the shop</h3><p>Online and at 109 Gibralter Ave. Open today ${hrs}.</p><div class="offer-go"><a class="btn btn-lav" href="#shop">Shop the sale</a></div></div></article>`);
+ else if(STORE_SALE)offers.push(`<article class="offer offer-sale"><div class="offer-v" aria-hidden="true"><span class="offer-big">30%<small>Off</small></span></div><div class="offer-b"><span class="eyebrow">In store only</span><h3>30% off everything in the shop</h3><p>At 109 Gibralter Ave while stock lasts. Open today ${hrs}.</p><div class="offer-go"><a class="btn btn-lav" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions</a></div></div></article>`);
+ if(inSeason())offers.push(`<article class="offer offer-hol"><a class="offer-v" href="#book" data-preset="holiday" tabindex="-1" aria-hidden="true">${imgT('hol_family','')}</a><div class="offer-b"><span class="eyebrow">Through Dec 31</span><h3>Holiday photoshoot special</h3><p>1 hour with a GVO photographer. 10 edited photos in 2–5 days.</p><div class="offer-go"><a class="btn btn-lav" href="#book" data-preset="holiday">Book for $175</a></div></div></article>`);
+ const n=offers.length,pw=n>2?940:n>1?660:400;
+ return `<div class="promo" role="dialog" aria-modal="true" aria-labelledby="promoT"><div class="promo-bg" data-pclose></div><div class="promo-card" style="--pn:${n};--pw:${pw}px"><div class="promo-hd"><h2 id="promoT">Happening at GVO</h2><button type="button" class="promo-x" data-pclose aria-label="Close">×</button></div><div class="promo-row">${offers.join('')}</div>${n>1?`<div class="promo-dots" aria-hidden="true">${offers.map((_,i)=>`<span${i?'':' class="on"'}></span>`).join('')}</div>`:''}</div></div>`}
 function maybePromo(){
  if(promoShown)return;const e=evUp().find(x=>!x.sample),key=(e?e.d:'sale')+(ONLINE_SALE()?'-online':'')+(inSeason()?'-hol':'');
  if(!e&&!STORE_SALE&&!inSeason())return;
@@ -2914,6 +2925,7 @@ function maybePromo(){
  setTimeout(()=>{if(route!=='home'||promoShown||document.querySelector('.promo'))return;promoShown=true;
   const back=document.activeElement,w=document.createElement('div');w.innerHTML=promoHTML(e);const el=w.firstElementChild;document.body.appendChild(el);
   requestAnimationFrame(()=>el.classList.add('on'));
+  const row=$('.promo-row',el),dots=$$('.promo-dots span',el);if(row&&dots.length)row.addEventListener('scroll',()=>{const c=row.children,x=row.scrollLeft;let k=0;for(let i=0;i<c.length;i++)if(Math.abs(c[i].offsetLeft-row.offsetLeft-16-x)<Math.abs(c[k].offsetLeft-row.offsetLeft-16-x))k=i;if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4)k=c.length-1;dots.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
   const cd=$('[data-pcd]',el),{st}=e?evSpan(e):{};let iv=null;
   const tick=()=>{if(!cd||!st)return;const ms=st-new Date();if(ms<=0){cd.textContent='Happening tonight';return}const m=Math.floor(ms/6e4);cd.textContent=`Doors in ${Math.floor(m/1440)}d ${String(Math.floor(m%1440/60)).padStart(2,'0')}h ${String(m%60).padStart(2,'0')}m`};
   tick();iv=setInterval(tick,3e4);
@@ -3491,7 +3503,7 @@ const salePct=()=>{const d=PRODUCTS.filter(p=>p.s&&p.p).map(p=>Math.round((1-p.s
 // The Black Friday name shows through Cyber Monday (ends Mon Nov 30, 2026, Eastern). After that, any online sale still on in Square reads as a plain sale.
 const BF_END=new Date('2026-12-01T00:00:00-05:00');const saleName=()=>Date.now()<BF_END?'Black Friday through Cyber Monday':'Sale';
 const ONLINE_SALE=()=>{const n=PRODUCTS.filter(p=>p.s).length;return n>0&&n>=PRODUCTS.length/2};
-const saleBanner=()=>ONLINE_SALE()?`<aside class="saleB" aria-label="${saleName()}"><div class="big">${salePct()}%<small>Off</small></div><div><span class="eyebrow">${saleName()}</span><h3>${salePct()}% off everything, in store and online</h3><p>Sale prices are already on the rack below and come off at checkout. In the shop at 109 Gibralter Ave, open today ${SHOP_HRS[nowET().getDay()]}.</p></div><a class="btn btn-lav" href="#shop">Shop the sale</a></aside>`:STORE_SALE?`<aside class="saleB" aria-label="In-store sale"><div class="big">30%<small>Off in store</small></div><div><span class="eyebrow">4 years in the shop</span><h3>30% off everything in the store</h3><p>While stock lasts. In store only, not on the site. Shop open today ${SHOP_HRS[nowET().getDay()]}.</p></div><a class="btn btn-lav" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions</a></aside>`:'';
+const saleBanner=()=>ONLINE_SALE()?`<aside class="saleB" aria-label="${saleName()}"><div class="big">${salePct()}%<small>Off</small></div><div><span class="eyebrow">${Date.now()<BF_END?'Through Cyber Monday':'Shop sale'}</span><h3>${salePct()}% off everything, in store and online</h3><p>Sale prices are already on the rack below and come off at checkout. In the shop at 109 Gibralter Ave, open today ${SHOP_HRS[nowET().getDay()]}.</p></div><a class="btn btn-lav" href="#shop">Shop the sale</a></aside>`:STORE_SALE?`<aside class="saleB" aria-label="In-store sale"><div class="big">30%<small>Off in store</small></div><div><span class="eyebrow">4 years in the shop</span><h3>30% off everything in the store</h3><p>While stock lasts. In store only, not on the site. Shop open today ${SHOP_HRS[nowET().getDay()]}.</p></div><a class="btn btn-lav" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions</a></aside>`:'';
 const CATS=['All','Shirts','Cold weather','Bottoms','Headwear','Sale'];let cat='All';
 // The Sale chip only shows while Square has a sale price on something.
 const cats=()=>CATS.filter(c=>c!=='Sale'||PRODUCTS.some(p=>p.s||(p.vars&&Object.values(p.vars).some(v=>v.s!=null))));
