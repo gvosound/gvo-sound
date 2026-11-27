@@ -8,7 +8,7 @@ import { sq, cfg, json, fail, readBody, idem, money, cents, clean, findOrCreateC
 import { loadCatalog } from '../_lib/catalog.js';
 import { shopLines, summarize, contactOf, badRequest, shopIndex } from '../_lib/orders.js';
 import { emailCfg, sendEmail, bookingAlert } from '../_lib/email.js';
-import { bookingSms, smsCfg } from '../_lib/sms.js';
+import { bookingSms, smsCfg, teamNumber } from '../_lib/sms.js';
 import { serviceOf, bookingOrder, searchSlots, teamNames, allowedTeam, roomBookings, roomFull, roomOf, LEAD_MS, MAX_PEOPLE, inHolidayWindow } from '../_lib/booking.js';
 
 const ET = { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' };
@@ -129,7 +129,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     })().catch(e => console.log('booking alert error', ref, e && e.message));
     if (waitUntil) waitUntil(mail); else await mail;
     // Staff text for the same booking (functions/_lib/sms.js). Also after the response, never blocking.
-    const text = bookingSms(env, { session: s.name, when, contact, total, ref, status: booking.status })
+    const text = bookingSms(env, { session: s.name, team: teamName.get(slot.team) || '', when, contact, total, ref, status: booking.status })
       .catch(e => console.log('booking text error', ref, e && e.message));
     if (waitUntil) waitUntil(text); else await text;
     return json({
@@ -156,10 +156,23 @@ export async function onRequestGet({ request, env }) {
   if (dbg !== 'recent' && dbg !== 'sms') return json({ ok: false, error: 'Not found' }, 404);
   const key = url.searchParams.get('key') || '';
   if (!env.DEBUG_KEY || !(await sameKey(key, env.DEBUG_KEY))) return json({ ok: false, error: 'Forbidden' }, 403);
-  // ?debug=sms: sends one sample booking text to every BOOKING_SMS_TO number and shows Twilio's answer.
+  // ?debug=sms: sends one sample booking text to every BOOKING_SMS_TO number and shows Twilio's answer (&team= below).
   if (dbg === 'sms') {
-    if (!smsCfg(env)) return json({ ok: false, error: 'Twilio settings not complete: need TWILIO_ACCOUNT_SID, TWILIO_API_KEY + TWILIO_API_SECRET (or TWILIO_AUTH_TOKEN), TWILIO_FROM and BOOKING_SMS_TO' }, 200, { 'Cache-Control': 'no-store' });
-    const sent = await bookingSms(env, { session: 'TEST, 2 Hour Recording Session', when: new Date().toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), contact: { name: 'Test', phone: '(443) 292-6753' }, total: 0, ref: 'BK-TEST', status: 'ACCEPTED' });
+    if (!smsCfg(env)) return json({ ok: false, error: 'Twilio settings not complete: need TWILIO_ACCOUNT_SID, TWILIO_API_KEY + TWILIO_API_SECRET (or TWILIO_AUTH_TOKEN), TWILIO_FROM and BOOKING_SMS_TO or BOOKING_SMS_TEAM' }, 200, { 'Cache-Control': 'no-store' });
+    // &team=list: every bookable team member in Square and the last 4 of the number their texts go to.
+    // &team=<name>: the sample text goes to that team member alone, to check their number.
+    const tq = (url.searchParams.get('team') || '').trim();
+    const c = smsCfg(env);
+    let who = '';
+    if (tq) {
+      const names = [...(await teamNames(env).catch(() => new Map())).values()];
+      if (tq === 'list') return json({ ok: true, team: names.map(n => ({ name: n, texts: (teamNumber(c, n) || '').slice(-4) || null })) }, 200, { 'Cache-Control': 'no-store' });
+      const k = tq.toLowerCase().replace(/[^a-z0-9]/g, '');
+      who = names.find(n => n.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(k));
+      if (!who) return json({ ok: false, error: 'No bookable team member in Square named ' + tq.slice(0, 40) }, 200, { 'Cache-Control': 'no-store' });
+      if (!teamNumber(c, who)) return json({ ok: false, team: who, error: 'No number for ' + who + ' in BOOKING_SMS_TEAM' }, 200, { 'Cache-Control': 'no-store' });
+    }
+    const sent = await bookingSms(env, { team: who, session: 'TEST, 2 Hour Recording Session', when: new Date().toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), contact: { name: 'Test', phone: '(443) 292-6753' }, total: 0, ref: 'BK-TEST', status: 'ACCEPTED' }, { onlyTeam: !!tq });
     return json({ ok: sent.every(x => x.ok), sent }, 200, { 'Cache-Control': 'no-store' });
   }
   try {

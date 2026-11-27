@@ -72,6 +72,7 @@ Fixes for what has gone wrong before or is likely to. Newest lessons first in ea
 | Symptom | Fix |
 | --- | --- |
 | No texts at all | Function logs say "booking text skipped: Twilio settings not complete": a Twilio secret is missing. `/api/book?debug=sms&key=DEBUG_KEY` sends a sample text and shows Twilio's answer |
+| A team member gets no text for their booking | `/api/book?debug=sms&key=DEBUG_KEY&team=list` shows each bookable name in Square and the last 4 of their number. No number: add them to `BOOKING_SMS_TEAM` (their name as it starts in Square), then redeploy. `&team=<name>` texts that person alone. |
 | No texts, error 30032 | Toll-free number not verified yet |
 | Error 21610 for one person | They replied STOP. They text START to the toll-free number to get alerts again |
 | Verification rejected, error 30915 | Registered as a sole proprietor; GVO Sound LLC must be the LLC business type with its EIN |
