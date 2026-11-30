@@ -667,6 +667,18 @@ input[type=range]{height:40px}
 .fields label.bad input{border-color:var(--tag)}
 .req{color:var(--lav)}
 .day-label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+.step-h .done+.cal-btn{margin-left:10px}.cal-btn{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:40px;background:var(--panel);color:var(--bone);font:600 .78rem var(--mono);letter-spacing:.04em;cursor:pointer}.cal-btn[aria-expanded="true"]{border-color:var(--lav);color:var(--lav)}
+.bkcal{max-width:380px;margin:4px 0 14px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.bkcal-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.bkcal-hd b{font-size:1rem}
+.bkcal-hd button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--bone);font-size:1.1rem;cursor:pointer}.bkcal-hd button:disabled{opacity:.3;cursor:default}
+.bkcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.bkcal-grid abbr{font:600 .7rem var(--mono);color:var(--mute);text-decoration:none;padding:4px 0}
+.bkcal-grid button{aspect-ratio:1;min-height:40px;border-radius:50%;border:1px solid transparent;background:none;color:var(--bone);font:600 .92rem var(--mono);cursor:pointer}
+.bkcal-grid button.open{border-color:rgba(185,178,255,.45);background:rgba(185,178,255,.1)}
+.bkcal-grid button:disabled{color:#5e5868;cursor:default}
+.bkcal-grid button[aria-pressed="true"]{background:var(--lav);color:var(--lav-ink);border-color:var(--lav)}
+.bkcal-note{margin:10px 0 0;font-size:.8rem;color:var(--mute)}
+@media (max-width:560px){.bkcal{max-width:none}.cal-btn{padding:8px 12px}}
 .day-label span{font:500 .8rem var(--mono);color:var(--mute)}
 @media (max-width:760px){
   #shopFilters,#teamFilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));width:calc(100% + 2 * max(16px,env(safe-area-inset-left,0px)))}
@@ -3164,10 +3176,34 @@ function loadSlots(force){
  const s=svc(),key=slotKey();if(!s)return;
  const cur=BK.slots[key];if(cur&&!force&&(cur.busy||Date.now()-cur.at<60e3))return;
  BK.slots[key]={busy:1,at:Date.now(),byDay:cur&&cur.byDay,err:''};
- api(`availability?service=${encodeURIComponent(s.id)}&team=${encodeURIComponent(sqTeam())}&days=14`).then(j=>{
+ const t0=Date.now();
+ api(`availability?service=${encodeURIComponent(s.id)}&team=${encodeURIComponent(sqTeam())}&days=31`).then(j=>{
   const byDay=new Map();j.slots.forEach(x=>{const k=etDay(x.start);if(!byDay.has(k))byDay.set(k,[]);byDay.get(k).push(x)});
-  BK.slots[key]={busy:0,at:Date.now(),byDay,mins:j.mins,err:''};
+  BK.slots[key]={busy:0,at:Date.now(),byDay,mins:j.mins,err:'',until:t0+2*3600e3+31*864e5};
  }).catch(e=>{BK.slots[key]={busy:0,at:0,byDay:null,err:e.message}}).finally(()=>{if(slotKey()===key)renderBook()});
+}
+// The next 31 days of open times past what's loaded, for the calendar.
+function moreSlots(){
+ const s=svc(),key=slotKey(),st=BK.slots[key];if(!s||!st||!st.byDay||!st.until||st.more||st.moreErr)return;
+ st.more=1;
+ api(`availability?service=${encodeURIComponent(s.id)}&team=${encodeURIComponent(sqTeam())}&from=${encodeURIComponent(new Date(st.until).toISOString())}&days=31`).then(j=>{
+  j.slots.forEach(x=>{const k=etDay(x.start);if(!st.byDay.has(k))st.byDay.set(k,[]);const a=st.byDay.get(k);if(!a.some(y=>y.start===x.start&&y.team===x.team))a.push(x)});
+  st.byDay.forEach(a=>a.sort((p,q)=>p.start<q.start?-1:1));st.until+=31*864e5;
+ }).catch(()=>{st.moreErr=1}).finally(()=>{st.more=0;if(slotKey()===key)renderBook()});
+}
+function renderCal(st,byDay){
+ D.calBtn.setAttribute('aria-expanded',String(!!B.calOpen));D.cal.hidden=!B.calOpen;if(!B.calOpen)return;
+ const today=nowET();today.setHours(0,0,0,0);const max=calMax();
+ if(!B.calMonth)B.calMonth=new Date((B.day?new Date(B.day+'T00:00:00'):today).getFullYear(),(B.day?new Date(B.day+'T00:00:00'):today).getMonth(),1);
+ const m=B.calMonth,y=m.getFullYear(),mo=m.getMonth(),last=new Date(y,mo+1,0),first=new Date(y,mo,1);
+ const prevOk=first>today,nextOk=new Date(y,mo+1,1)<=max;
+ const need=Math.min(last.getTime(),max.getTime())+864e5;
+ if(st&&byDay&&st.until<need&&!st.moreErr)moreSlots();
+ const loading=!byDay||(st.until<need&&!st.moreErr);
+ let cells='';for(let i=0;i<first.getDay();i++)cells+='<span></span>';
+ for(let d=1;d<=last.getDate();d++){const dt=new Date(y,mo,d),k=keyOf(dt),n=byDay&&dt<=max&&dt>=today?(byDay.get(k)||[]).length:0;
+  cells+=`<button type="button" data-cday="${k}"${n?' class="open"':''} aria-pressed="${B.day===k}" ${n?'':'disabled '}aria-label="${dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}, ${n?n+' start time'+(n>1?'s':'')+' open':'no open times'}">${d}</button>`}
+ D.cal.innerHTML=`<div class="bkcal-hd"><button type="button" data-cmon="-1" aria-label="Previous month"${prevOk?'':' disabled'}>‹</button><b aria-live="polite">${m.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" data-cmon="1" aria-label="Next month"${nextOk?'':' disabled'}>›</button></div><div class="bkcal-grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>`<abbr title="${w}">${w[0]}</abbr>`).join('')}${cells}</div><p class="bkcal-note">${loading?'Checking open times…':st&&st.moreErr?"Some dates couldn't load. Close and reopen to try again.":B.room==='holiday'?'Highlighted days have open times. The holiday special runs through Dec 31.':'Highlighted days have open times.'}</p>`;
 }
 // Square's display names can differ from the site's (aka): KingMag Prod in Square is Michael Agbeja here.
 const teamPic=n=>{const b=String(n).toLowerCase().trim();const t=TEAM.find(m=>m.aka&&m.aka.toLowerCase()===b)||TEAM.find(m=>{const a=m.n.toLowerCase();return a===b||b.startsWith(a.split(' ')[0])||a.startsWith(b.split(' ')[0])});return t||null};
@@ -3177,7 +3213,7 @@ const DESK_HTML=`<div class="desk"><div class="steps">
  <div class="step" data-step="room"><div class="step-h"><span class="n" data-num></span><h3>Studio</h3></div><div class="opts" data-el="rooms"></div></div>
  <div class="step"><div class="step-h"><span class="n" data-num></span><h3>Length</h3></div><div class="fader-top"><b data-el="hrsOut"></b><span data-el="rateOut"></span></div><input type="range" data-el="hrs" min="0" max="0" step="1" value="0" aria-label="Session length"><div class="ticks" data-el="ticks"></div><p class="len-note" data-el="lenNote" hidden>Sessions start at 2 hours. Need just 1? <a class="link" href="sms:+14432926753">Text</a> or <a class="link" href="tel:+14432926753">call</a> (443) 292-6753 to request it.</p></div>
  <div class="step"><div class="step-h"><span class="n" data-num></span><h3 data-el="staffHead">Engineer</h3></div><div class="opts" data-el="staff"></div><p class="fine staff-note" data-el="staffNote" hidden></p></div>
- <div class="step"><div class="step-h"><span class="n" data-num></span><h3>Date and start</h3><span class="done" data-el="whenDone" hidden>Set</span></div><div class="days" data-el="days"></div><div class="day-label" data-el="dayLabel"></div><div class="legend"><span>Open 24/7 · book at least 2 hours ahead</span><span>Only open start times show</span></div><div class="slots" data-el="slots"></div></div>
+ <div class="step"><div class="step-h"><span class="n" data-num></span><h3>Date and start</h3><span class="done" data-el="whenDone" hidden>Set</span><button type="button" class="cal-btn" data-el="calBtn" aria-expanded="false" aria-controls="bk-cal"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>More dates</button></div><div class="bkcal" id="bk-cal" data-el="cal" hidden></div><div class="days" data-el="days"></div><div class="day-label" data-el="dayLabel"></div><div class="legend"><span>Open 24/7 · book at least 2 hours ahead</span><span>Only open start times show</span></div><div class="slots" data-el="slots"></div></div>
  <div class="step"><div class="step-h"><span class="n" data-num></span><h3>Your details</h3></div><form class="fields" data-el="form" novalidate>
   <label><span>Name or artist name <span class="req">*</span></span><input id="f-name" autocomplete="name" placeholder="Lex" required aria-describedby="e-name"><span class="field-err" id="e-name" hidden>Add the name for the booking</span></label>
   <label><span>Mobile for text confirm <span class="req">*</span></span><input id="f-phone" autocomplete="tel" inputmode="tel" placeholder="(410) 555-0142" required aria-describedby="e-phone"><span class="field-err" id="e-phone" hidden>Add a 10-digit mobile number</span></label>
@@ -3197,6 +3233,10 @@ function mountDesk(host,k){
  D.rooms.onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;if(b.dataset.room==='pod'){mountQuote(host,true);return}setBookRoom(b.dataset.room)};
  D.staff.onclick=e=>{const b=e.target.closest('[data-staff]');if(!b)return;if(B.room==='photo')B.photog=b.dataset.staff;else{B.staff=b.dataset.staff;B.slot=null}renderBook()};
  D.days.onclick=e=>{const b=e.target.closest('[data-day]');if(b){B.day=b.dataset.day;B.dayPicked=true;B.slot=null;renderBook()}};
+ D.calBtn.onclick=()=>{B.calOpen=!B.calOpen;B.calMonth=null;const st=BK.slots[slotKey()];if(st)st.moreErr=0;renderBook();if(B.calOpen){const f=$('.bkcal-grid button[aria-pressed="true"]:not(:disabled),.bkcal-grid button.open',D.cal);(f||$('.bkcal-hd button:not(:disabled)',D.cal)||D.cal).focus()}};
+ D.cal.onclick=e=>{const mb=e.target.closest('[data-cmon]');if(mb&&!mb.disabled){B.calMonth=new Date(B.calMonth.getFullYear(),B.calMonth.getMonth()+Number(mb.dataset.cmon),1);renderBook();const again=$(`[data-cmon="${mb.dataset.cmon}"]`,D.cal);(again&&!again.disabled?again:$('.bkcal-hd button:not(:disabled)',D.cal)).focus();return}
+  const b=e.target.closest('[data-cday]');if(b&&!b.disabled){B.day=b.dataset.cday;B.dayPicked=true;B.slot=null;B.calOpen=false;renderBook();D.calBtn.focus();D.days.scrollIntoView({block:'nearest'})}};
+ D.cal.onkeydown=e=>{if(e.key==='Escape'){B.calOpen=false;renderBook();D.calBtn.focus()}};
  D.slots.onclick=e=>{const b=e.target.closest('[data-slot]');if(b&&!b.disabled){B.slot=b.dataset.slot;renderBook()}else if(e.target.closest('[data-retry]'))loadSlots(true)};
  D.addons.onclick=e=>{if(e.target.closest('select'))return;const b=e.target.closest('[data-add]');if(b){const id=b.dataset.add,cur=addOf(id);if(cur)B.add.delete(id+'|'+cur.v);else{const p=prodById(id);if(!p||!p.av.length||!SQ.live){toast(SQ.live?'Sold out right now':'Merch is still loading. Try again in a moment.');return}const v=firstAvail(p);B.add.set(id+'|'+v,{id,v,q:1})}renderBook()}};
  D.addons.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.addon')){e.preventDefault();e.target.click()}};
@@ -3228,7 +3268,9 @@ function staffList(){
  return[{k:'any',n:'First available',s:'Any '+role},...team.filter(t=>!/no photographer/i.test(t.n)).map(t=>{const m=teamPic(t.n);return{k:t.id,n:t.n,s:m?m.r:(B.room==='rec'?'Engineer':'Photographer'),img:m&&m.img}})];
 }
 const keyOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function days(){const out=[],n=nowET();n.setHours(0,0,0,0);for(let i=0;i<14;i++){const d=new Date(n);d.setDate(n.getDate()+i);out.push(d)}return out}
+function days(){const out=[],n=nowET();n.setHours(0,0,0,0);if(B.day){const p=new Date(B.day+'T00:00:00'),gap=Math.round((p-n)/864e5);if(gap>13){const t=new Date(n);n.setDate(n.getDate()+gap-3);const lim=new Date(calMax());lim.setDate(lim.getDate()-13);if(n>lim)n.setTime(Math.max(t.getTime(),lim.getTime()))}}for(let i=0;i<14;i++){const d=new Date(n);d.setDate(n.getDate()+i);out.push(d)}return out}
+// The farthest date the calendar offers: Dec 31 for the holiday special, 90 days out for the rest.
+function calMax(){const n=nowET();n.setHours(0,0,0,0);if(B.room==='holiday')return new Date(n.getFullYear(),SEASON.to[0]-1,SEASON.to[1]);const d=new Date(n);d.setDate(d.getDate()+90);return d}
 const opt=(o,attr,on)=>`<button type="button" class="opt${o.img?'':' plain'}" aria-pressed="${on}" ${attr}="${o.k}">${o.img?`<div class="ph">${imgT(o.img,'')}</div>`:''}<div class="tx"><b>${o.n}</b><small>${o.s}</small></div></button>`;
 const reachHTML='Call or text <a class="link" href="tel:+14432926753">(443) 292-6753</a>';
 function renderBook(){
@@ -3265,6 +3307,7 @@ function renderBook(){
  else{D.slots.innerHTML=list.length?list.map(x=>`<button type="button" class="slot" aria-pressed="${B.slot===x.start}" data-slot="${x.start}">${etTime(x.start)}</button>`).join(''):'<p class="fine">No open start times this day for a session this long. Try a shorter session or another day.</p>';label=list.length?list.length+' start time'+(list.length>1?'s':'')+' open':'Fully booked'}
  D.whenDone.hidden=!B.slot;
  D.dayLabel.innerHTML=`${dd.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}<span>${label}</span>`;
+ renderCal(st,byDay);
  requestAnimationFrame(()=>{const sel=$('.day[aria-pressed="true"]',D.days);if(sel){const l2=sel.offsetLeft-D.days.offsetLeft,w=D.days.clientWidth;if(l2<D.days.scrollLeft||l2+sel.offsetWidth>D.days.scrollLeft+w)D.days.scrollLeft=Math.max(0,l2-16)}});
  const ids=[...new Set([...ADDONS,...[...B.add.values()].map(x=>x.id)])].filter(id=>prodById(id));
  D.addons.innerHTML=ids.map(id=>{const p=prodById(id),cur=addOf(id),u=unit(p,cur&&cur.v);return `<div class="addon" role="button" tabindex="0" aria-pressed="${!!cur}" data-add="${id}">${p.img[0]?imgT(sm(p.img[0]),''):'<span></span>'}<div class="tx">${p.n}<span>${p.av.length||!SQ.live?m0(u):'Sold out'}${cur&&cur.q>1?' × '+cur.q:''}</span></div>${cur&&p.av.length>1?`<select data-id="${id}" aria-label="${p.n} option">${p.av.map(v=>`<option value="${v}"${v===cur.v?' selected':''}>${vLabel(p,v)}</option>`).join('')}</select>`:''}</div>`}).join('');
