@@ -1274,7 +1274,7 @@ body:has(.pb:not([hidden])) .notes-toggle{bottom:96px}
 .tmap-scroll::-webkit-scrollbar{display:none}
 .tmap-m{position:relative;width:100%;aspect-ratio:1000/470}
 .tmap-m img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.tmap-pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:2}
+.tmap-pin{position:absolute;width:25px;height:25px;margin:-12.5px 0 0 -12.5px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:2}
 .tmap-pin i{width:12px;height:12px;border-radius:50%;background:var(--lav);box-shadow:0 0 0 4px rgba(184,168,255,.22),0 0 18px rgba(184,168,255,.55);transition:transform .2s}
 .tmap-pin:hover i,.tmap-pin[aria-pressed="true"] i{transform:scale(1.35)}
 .tmap-pin[aria-pressed="true"] i{background:var(--bone)}
@@ -1784,10 +1784,11 @@ const mapCard=pin=>pin.next
 /* Pins that sit close together (UK, Netherlands, Belgium; Singapore, Malaysia; Toronto and home) are nudged apart
    until each has its own tap target: at least 26px apart on the 880px phone map, the smallest the map draws.
    Home stays put. Moves are a few pixels, so every pin still sits on its own country. */
-function spreadPins(pts,fixed){const W=880,H=W*.47,D=26,p=pts.map(([x,y])=>[x*W/100,y*H/100]),f=fixed.map(([x,y])=>[x*W/100,y*H/100]);
- for(let it=0;it<80;it++){let moved=0;
+function spreadPins(pts,fixed){const W=880,H=W*.47,D=27,p=pts.map(([x,y])=>[x*W/100,y*H/100]),f=fixed.map(([x,y])=>[x*W/100,y*H/100]);
+ for(let it=0;it<500;it++){let moved=0;
   for(let i=0;i<p.length;i++){for(let j=i+1;j<p.length;j++){const dx=p[j][0]-p[i][0],dy=p[j][1]-p[i][1],d=Math.hypot(dx,dy)||.01;
-    if(d<D){const m=(D-d)/2,ux=d>.01?dx/d:1,uy=d>.01?dy/d:0;p[i][0]-=ux*m;p[i][1]-=uy*m;p[j][0]+=ux*m;p[j][1]+=uy*m;moved=1}}
+    // Tap areas are squares, so pins stay D apart along at least one axis (no two boxes overlap).
+    const ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)<D){if(ax>=ay){const m=(D-ax)/2*(dx<0?-1:1)||D/2;p[i][0]-=m;p[j][0]+=m}else{const m=(D-ay)/2*(dy<0?-1:1);p[i][1]-=m;p[j][1]+=m}moved=1}}
    for(const q of f){const dx=p[i][0]-q[0],dy=p[i][1]-q[1],d=Math.hypot(dx,dy)||.01;if(d<D){p[i][0]+=dx/d*(D-d);p[i][1]+=dy/d*(D-d);moved=1}}}
   if(!moved)break}
  return p.map(([x,y])=>[x*100/W,y*100/H])}
