@@ -25,9 +25,9 @@ export const WEIGHT_OZ = {
   'collective-set-shirt': 8.5, 'collective-set-pants': 16.5, 'gvo-skater-shorts': 10.5,
   'world-tour-cheetah-hoodie': 24.5, 'world-tour-cozy-hoodie': 24.5, 'world-tour-cozy-pants': 18.5,
   'world-tour-tracksuit-jacket': 16.5, 'world-tour-tracksuit-pants': 14.5, 'worker-jacket': 34.5,
-  'gvo-bodysuit': 5.5, 'gvo-body-set-top': 4.5, 'gvo-body-set-bottoms': 6.5, 'gvo-beanie': 2.5,
+  'gvo-bodysuit': 5.5, 'gvo-body-set-top': 4.5, 'gvo-body-set-bottoms': 6.5, 'gvo-beanie': 2.5, 'gvo-world-tour-socks': 2.5,
 };
-const CAT_OZ = { Shirts: 6.5, 'Cold weather': 24.5, Bottoms: 16.5, Headwear: 2.5 };
+const CAT_OZ = { Shirts: 6.5, 'Cold weather': 24.5, Bottoms: 16.5, Headwear: 2.5, Accessories: 2.5 };
 
 // GVO ships in poly mailers. The mailer size goes by what's inside: 10 x 13 for one or two light pieces,
 // 14.5 x 19 for a hoodie or a set, 19 x 24 for big orders. Inches, filled depth, and the mailer's own ounces.

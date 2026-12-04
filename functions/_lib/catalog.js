@@ -1,7 +1,7 @@
 // Reads GVO's Square catalog once a minute and shapes it for the site:
 // the shop (the 27 items that came from Wix Stores) and the bookable studio services.
 import { sq, cfg, allPages, cents } from './square.js';
-import { SITE_PRODUCTS, PINNED, OLD_ITEM_PATTERNS } from './site-products.js';
+import { SITE_PRODUCTS, PINNED, OLD_ITEM_PATTERNS, SHOP_NAMES } from './site-products.js';
 
 const TTL = 60e3;
 let memo = null; // { at, data } per isolate
@@ -136,6 +136,7 @@ function category(name) {
   if (/\b(hoodie|jacket|crewneck|sweatshirt|coat)\b/.test(n)) return 'Cold weather';
   if (/\b(pants|shorts|bottoms?|joggers?|sweatpants)\b/.test(n)) return 'Bottoms';
   if (/\b(beanie|hat|cap|mask|durag)\b/.test(n)) return 'Headwear';
+  if (/\b(socks?|bag|tote|keychain)\b/.test(n)) return 'Accessories';
   return 'Shirts';
 }
 const slug = s => norm(s).replace(/ /g, '-').slice(0, 60);
@@ -177,7 +178,7 @@ function buildShop(env, merch, byId, atLoc, rules) {
   const picked = merch.filter(o => {
     const name = o.item_data.name || '';
     let why;
-    if (allow) why = allow.has(o.id) ? '' : 'not in pinned list';
+    if (allow) why = allow.has(o.id) || SHOP_NAMES.some(x => norm(x) === norm(name)) ? '' : 'not in pinned list';
     else if (hasCreated) why = o.created_at >= since ? '' : 'created ' + o.created_at.slice(0, 10) + ', before the Wix move';
     else why = OLD_ITEM_PATTERNS.some(re => re.test(name.trim())) ? 'older Square item (name rule)' : '';
     report.push({ id: o.id, name, created: o.created_at || null, included: !why, why: why || 'Wix item' });

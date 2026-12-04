@@ -29,7 +29,12 @@ export const SITE_PRODUCTS = [
   { id: 'gvo-body-set-top', a: ['GVO Body Set Top', 'Body Set Top'] },
   { id: 'gvo-body-set-bottoms', a: ['GVO Body Set Bottoms', 'Body Set Bottoms', 'Body Set Bottom'] },
   { id: 'gvo-beanie', a: ['GVO Beanie', 'Beanie'] },
+  { id: 'gvo-world-tour-socks', a: ['World Tour GVO Socks', 'GVO World Tour Socks', 'World Tour Socks', 'World Tour Crew Socks', 'GVO Socks'] },
 ];
+
+// Items added in Square after the Wix move that sell on the site, by their exact Square name (any case).
+// Saves looking up the new item's id; add the id to PINNED instead if the name ever changes.
+export const SHOP_NAMES = ['World Tour GVO Socks', 'GVO World Tour Socks'];
 
 // The 27 Square items that came from Wix Stores, checked against /api/shop?debug=1 on Oct 25, 2026.
 // Only these sell on the site. Each points at the site page whose photos it uses ('' = no site page, Square photos).
