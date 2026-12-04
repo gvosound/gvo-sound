@@ -38,7 +38,7 @@ Fixes for what has gone wrong before or is likely to. Newest lessons first in ea
 
 | Symptom | Fix |
 | --- | --- |
-| A shared link shows the homepage preview | Share the clean link (gvosound.com/events), not the /#events one: apps ignore everything after #. New products and songs need `npm run build` in `og-src/` |
+| A shared link shows the homepage preview | The address bar and every page link use clean paths (gvosound.com/events), which carry previews. An old /#events link shows the homepage preview: apps ignore everything after #. New products and songs need `cd og-src && ONLY=shop-<id> npm run build` (or a full build) for their own preview. |
 | A preview still shows the old image | Apps cache previews for a while. Paste the link into a fresh conversation, or wait a day |
 | A new page needs its own preview | Add it to `PAGES` in `og-src/build.cjs` and its path to `_routes.json`, then rebuild |
 

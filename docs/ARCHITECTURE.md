@@ -12,7 +12,7 @@ Written November 4, 2026 for whoever maintains the site next. Start here, then r
 ## Request flow
 
 ```
-Browser ── index.html (hash-routed views) ──┐
+Browser ── index.html (views at clean paths) ┐
                                             ├── /api/shop, /api/quote, /api/checkout ──► Square Catalog, Orders, Payments
                                             ├── /api/availability, /api/book ──────────► Square Bookings (+ Payments, Refunds)
                                             ├── /api/form ──► Turnstile check ──► Apps Script web app ──► Form sheet (+ alert email)
@@ -27,7 +27,7 @@ Texts:  functions/_lib/sms.js ──► Twilio (one text per booking, from the t
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole front end in one file (about 380 KB): CSS, markup templates and JS. Views switch on the URL hash (`#recording-studio`, `#shop`, `#product-<id>`, `#music/<release>`). `parse()` and the `hashchange` listener near the bottom do the routing; `MOVED` maps old view names to new ones |
+| `index.html` | The whole front end in one file (about 380 KB): CSS, markup templates and JS. Views live at clean paths (`/recording-studio`, `/shop`, `/shop/<id>`, `/music/<id>`, `/events`); links inside the page say `#page`, and the router (`parse`, `nav`, `cleanUrl`, `cleanLinks`) reads either form and keeps the clean one in the address bar. Old `/#page` links still work. `parse()` and the `hashchange` listener near the bottom do the routing; `MOVED` maps old view names to new ones |
 | `functions/api/*.js` | One file per endpoint. Each has a comment header saying what it does and in what order |
 | `functions/_lib/square.js` | Square fetch wrapper, config defaults (application and location IDs), idempotency keys, customer lookup |
 | `functions/_lib/catalog.js` | Loads Square's catalog, matches Square items to site products, splits colors, builds bookable services |
@@ -46,7 +46,7 @@ Texts:  functions/_lib/sms.js ──► Twilio (one text per booking, from the t
 | `review/` | The team-only shop photo review page at `/review/` (noindex in `_headers`) |
 | `team/` | The team info form at `/team/` for photographers and videographers (noindex; `/photographers/` redirects here). Draws itself from `functions/_lib/team-form.js` via `GET /api/form?schema=team`; posts form `team`; rows land on the Team info tab, which adds a column for any new question. To change the form, edit `team-form.js` only |
 | `img/`, `vid/`, `aud/` | WebP images, MP4 clips with WebP posters, audio previews. Cached 7 days |
-| `_redirects` | Old Wix URLs to the new hash routes |
+| `_redirects` | Old Wix URLs to the clean page paths |
 | `_headers` | Security headers, cache rules, and the `/review/*` and `/team/*` noindex |
 
 ## Data written into `index.html`

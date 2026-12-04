@@ -2,8 +2,9 @@
 //
 // Texting apps, Instagram and search engines never see anything after a "#", so every /#page link
 // showed the homepage preview. For a path listed in /og/pages.json (built by og-src/build.cjs), this
-// serves the normal site with that page's title, description and preview image in the <head>, plus a
-// one-line script that moves the browser to the /#page it uses. Any other path falls through untouched.
+// serves the normal site with that page's title, description and preview image in the <head>. The site's
+// router reads the clean path itself and keeps it in the address bar. Any other path falls through
+// untouched, and Pages serves index.html (no 404.html), which the router also reads.
 // Which paths reach this file is set in _routes.json.
 
 let cache = null; // pages.json, kept for a minute per worker
@@ -14,8 +15,6 @@ async function pages(env, origin) {
   cache = { at: Date.now(), v };
   return v;
 }
-
-const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export async function onRequest({ request, env, next }) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return next();
@@ -39,8 +38,6 @@ export async function onRequest({ request, env, next }) {
     set('meta[property="og:image"]', 'content', abs(m.image)),
     set('meta[property="og:image:alt"]', 'content', m.alt || m.title),
     set('meta[name="twitter:image"]', 'content', abs(m.image)),
-    // Before the site's script runs: show this page in the address bar the way the site routes it.
-    ['head', { element(el) { el.prepend(`<script>if(!location.hash)history.replaceState(null,'','/'+location.search+'#${attr(m.route)}')</script>`, { html: true }); } }],
   ];
   let rw = new HTMLRewriter();
   for (const [sel, h] of rules) rw = rw.on(sel, h);

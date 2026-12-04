@@ -4,7 +4,7 @@ The gvosound.com site for GVO Sound LLC, 109 Gibralter Ave, Annapolis, MD.
 
 ## What's here
 
-- `index.html` is the whole demo: homepage, recording, photo and podcast studio pages, booking, music, shop and product pages. Pages switch by URL hash (`#recording-studio`, `#music`, `#music/ride-for-me`, `#shop`, `#product-worker-jacket`).
+- `index.html` is the whole demo: homepage, recording, photo and podcast studio pages, booking, music, shop and product pages. Pages live at clean paths (`/recording-studio`, `/music`, `/shop/<product>`) and switch without a reload.
 - `img/` holds the studio, team and product photos, pulled from the current Wix site and converted to WebP.
 - `robots.txt` keeps `/review/` and `/sms-alerts` out of search; `_headers` adds noindex to `/review/*` and `/docs/*`.
 - `docs/` holds the developer handoff notes. Start with `docs/ARCHITECTURE.md`.
