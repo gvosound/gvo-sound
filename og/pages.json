@@ -299,5 +299,12 @@
   "desc": "Stream Holy Father by Mannywellz, recorded at GVO Sound in Annapolis, MD. Listen on Spotify or pick your app: Apple Music, Amazon, TIDAL and more.",
   "image": "/og/music-holy-father.jpg",
   "alt": "Holy Father by Mannywellz, cover art"
+ },
+ "/shop/gvo-world-tour-socks": {
+  "route": "product-gvo-world-tour-socks",
+  "title": "World Tour GVO Socks | GVO Sound Apparel",
+  "desc": "World Tour GVO Socks by GVO Sound, $12.00. Designed in Annapolis, MD. Ship it or pick it up at the studio on Gibralter Ave.",
+  "image": "/og/shop-gvo-world-tour-socks.jpg",
+  "alt": "World Tour GVO Socks by GVO Sound"
  }
 }

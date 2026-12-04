@@ -154,7 +154,10 @@ function twoLines(name) {
     pages[meta.path] = { route: meta.route, title: meta.title, desc: meta.desc, image: '/og/' + k + '.jpg', alt: meta.alt };
   }
   fs.unlinkSync(tmp);
-  if (!ONLY) fs.writeFileSync(path.join(OUT, 'pages.json'), JSON.stringify(pages, null, 1) + '\n');
+  // With ONLY, the redrawn pages are merged into the pages.json already there.
+  const pj = path.join(OUT, 'pages.json');
+  const out = ONLY && fs.existsSync(pj) ? { ...JSON.parse(fs.readFileSync(pj, 'utf8')), ...pages } : pages;
+  fs.writeFileSync(pj, JSON.stringify(out, null, 1) + '\n');
   await browser.close();
   console.log(jobs.length + ' previews written to /og');
 })();
