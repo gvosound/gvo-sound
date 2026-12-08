@@ -502,6 +502,13 @@ a.mcred:hover{text-decoration:underline}
 .shop-hero div{position:absolute;left:clamp(18px,4vw,44px);top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:14px;max-width:540px}
 .rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,42vw),1fr));gap:18px 14px}
 .prod{display:grid;gap:12px;align-content:start;text-decoration:none}
+.pcard{position:relative;min-width:0}
+.fav{position:absolute;top:8px;right:8px;z-index:3;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(10,9,14,.6);color:var(--bone);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s}
+.fav:active{transform:scale(.9)}
+.fav[aria-pressed="true"],.fav-big[aria-pressed="true"]{--hf:currentColor;color:var(--lav)}
+.fav-big{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pdp-btns{display:grid;grid-template-columns:1fr auto;gap:10px}
+@media (max-width:420px){.pdp-btns{grid-template-columns:1fr}}
 .prod .pic{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:var(--r);overflow:hidden;background:#ece9e4}
 .prod .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .9s var(--ease)}
 .prod .pic img.b{opacity:0}
@@ -2098,8 +2105,18 @@ const imgT=(f,alt,lazy=1,cls='')=>`<img src="${imgSrc(f)}" alt="${alt}"${lazy?' 
 const note=(t,h)=>`<div class="note"${notesOn?'':' hidden'}><b>${t}</b>${h}</div>`;
 function seoNote(meta){return note('SEO · this page',`<dl class="seo"><dt>URL</dt><dd>${SITE}${meta.path}</dd><dt>Title</dt><dd>${meta.title} <span style="color:var(--mute)">(${meta.title.length} chars)</span></dd><dt>Meta</dt><dd>${meta.desc} <span style="color:var(--mute)">(${meta.desc.length} chars)</span></dd><dt>H1</dt><dd>${meta.h1}</dd><dt>Schema</dt><dd>${meta.schema}</dd></dl>`)}
 const crumbs=list=>`<ol class="crumbs" aria-label="Breadcrumb">${list.map(([l,h],i)=>i<list.length-1?`<li><a href="${h}">${l}</a></li>`:`<li aria-current="page">${l}</li>`).join('')}</ol>`;
+// Saved pieces: a heart on every product keeps it in this browser's list for later (no account).
+// The shop's Saved chip shows them; the list lives in localStorage and reads empty if storage is blocked.
+let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem('gvo-saved')||'[]').filter(x=>typeof x==='string')}catch(e){SAVED=[]}
+const isSaved=id=>SAVED.includes(id);
+const HEART='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.3 4.6 13.2a4.9 4.9 0 0 1 6.9-7l.5.5.5-.5a4.9 4.9 0 0 1 6.9 7Z" fill="var(--hf,none)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
+const favBtn=(p,big)=>big?`<button type="button" class="btn btn-ghost fav-big" data-fav="${p.id}" aria-pressed="${isSaved(p.id)}">${HEART}<span>${isSaved(p.id)?'Saved':'Save for later'}</span></button>`:`<button type="button" class="fav" data-fav="${p.id}" aria-pressed="${isSaved(p.id)}" aria-label="Save ${esc(p.n)}">${HEART}</button>`;
+function toggleSaved(id){const p=prodById(id);if(!p)return;const on=!isSaved(id);SAVED=on?[id,...SAVED]:SAVED.filter(x=>x!==id);try{localStorage.setItem('gvo-saved',JSON.stringify(SAVED))}catch(e){}
+ $$(`[data-fav="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',on);const t=$('span',b);if(t)t.textContent=on?'Saved':'Save for later'});
+ toast(on?`Saved ${p.n}. Find it under Saved in the shop.`:`Removed ${p.n} from Saved.`);if(window.shopRefresh)shopRefresh(true)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(b){e.preventDefault();toggleSaved(b.dataset.fav)}});
 const prodCard=p=>{const badge=p.s?`<span class="badge sale">${Math.round((1-p.s/p.p)*100)}% off</span>`:p.flag?`<span class="badge">${p.flag}</span>`:'';const colors=(p.o.find(o=>o.t==='Color')||{v:[]}).v.length;
- return `<a class="prod rv" href="#product-${p.id}"><div class="pic">${badge}${p.img.length?imgT(sm(p.img[0]),p.n)+(p.img[1]?imgT(sm(p.img[1]),'',1,'b'):''):'<div class="nophoto"><span class="mark"></span><small>Photo coming</small></div>'}</div><div class="meta"><span class="name">${p.n}${colors>1||isLtd(p)?`<small class="cols">${[colors>1?colors+' colors':'',isLtd(p)?'<span class="ltd">Limited</span>':''].filter(Boolean).join(' · ')}</small>`:''}</span><span class="price">${p.s?`<s>${m2(p.p)}</s><span class="now">${m2(p.s)}</span>`:m2(p.p)}</span></div></a>`};
+ return `<div class="pcard rv"><a class="prod" href="#product-${p.id}"><div class="pic">${badge}${p.img.length?imgT(sm(p.img[0]),p.n)+(p.img[1]?imgT(sm(p.img[1]),'',1,'b'):''):'<div class="nophoto"><span class="mark"></span><small>Photo coming</small></div>'}</div><div class="meta"><span class="name">${p.n}${colors>1||isLtd(p)?`<small class="cols">${[colors>1?colors+' colors':'',isLtd(p)?'<span class="ltd">Limited</span>':''].filter(Boolean).join(' · ')}</small>`:''}</span><span class="price">${p.s?`<s>${m2(p.p)}</s><span class="now">${m2(p.s)}</span>`:m2(p.p)}</span></div></a>${favBtn(p)}</div>`};
 const memberCard=m=>`<figure class="member" data-g="${m.g}${m.also?' '+m.also:''}">${m.img?imgT(m.img,`${m.n}, ${m.r} at GVO Sound`):'<div class="mk"><span class="mark"></span></div>'}${m.own?'<span class="owner">Founder</span>':''}<figcaption class="cap"><b>${m.n}</b><span>${m.r}</span>${m.ig?`<a href="https://www.instagram.com/${m.ig}/" target="_blank" rel="noopener">@${m.ig}</a>`:''}${m.bk?`<a class="bk" href="${m.bk}" target="_blank" rel="noopener">Book with ${m.n.split(' ')[0]} →</a>`:''}</figcaption></figure>`;
 const doorHTML=()=>`<div class="door rv" id="visit"><div class="door-ph">${imgT('pod_3','The GVO studio floor with the GVO logo wall')}</div><div class="door-info">
  <div><h3>Pull up</h3><p class="addr">109 Gibralter Ave<br>Annapolis, MD 21401</p><p style="margin:12px 0 0"><a class="link" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Open in Maps →</a></p></div>
@@ -2701,7 +2718,7 @@ function viewProduct(id){
     <div id="pdpOpts" class="opt-row"></div>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span class="stock" id="pdpStock"></span></div>
     <p class="pdp-ship"><b>Get it</b> ${shipCopy('pdp')}</p>
-    <button type="button" class="btn btn-lav" id="pdpAdd">Add to bag · ${m2(unit(p))}</button>
+    <div class="pdp-btns"><button type="button" class="btn btn-lav" id="pdpAdd">Add to bag · ${m2(unit(p))}</button>${favBtn(p,1)}</div>
     ${seoNote(META['product-'+id])}
    </div>
   </div>
@@ -3570,18 +3587,24 @@ const salePct=()=>{const d=PRODUCTS.filter(p=>p.s&&p.p).map(p=>Math.round((1-p.s
 const BF_END=new Date('2026-12-01T00:00:00-05:00');const saleName=()=>Date.now()<BF_END?'Black Friday through Cyber Monday':'Sale';
 const ONLINE_SALE=()=>{const n=PRODUCTS.filter(p=>p.s).length;return n>0&&n>=PRODUCTS.length/2};
 const saleBanner=()=>ONLINE_SALE()?`<aside class="saleB" aria-label="${saleName()}"><div class="big">${salePct()}%<small>Off</small></div><div><span class="eyebrow">${Date.now()<BF_END?'Through Cyber Monday':'Shop sale'}</span><h3>${salePct()}% off everything, in store and online</h3><p>Sale prices are already on the rack below and come off at checkout. In the shop at 109 Gibralter Ave, open today ${SHOP_HRS[nowET().getDay()]}.</p></div><a class="btn btn-lav" href="#shop">Shop the sale</a></aside>`:STORE_SALE?`<aside class="saleB" aria-label="In-store sale"><div class="big">30%<small>Off in store</small></div><div><span class="eyebrow">4 years in the shop</span><h3>30% off everything in the store</h3><p>While stock lasts. In store only, not on the site. Shop open today ${SHOP_HRS[nowET().getDay()]}.</p></div><a class="btn btn-lav" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions</a></aside>`:'';
-const CATS=['All','Shirts','Cold weather','Bottoms','Headwear','Accessories','Sale'];let cat='All';
+const CATS=['All','Saved','Shirts','Cold weather','Bottoms','Headwear','Accessories','Sale'];let cat='All';
 // The Sale chip only shows while Square has a sale price on something.
-const cats=()=>CATS.filter(c=>c!=='Sale'||PRODUCTS.some(p=>p.s||(p.vars&&Object.values(p.vars).some(v=>v.s!=null))));
+// Saved shows once something is saved (and stays while you're on it).
+const cats=()=>CATS.filter(c=>c==='Saved'?SAVED.length||cat==='Saved':c!=='Sale'||PRODUCTS.some(p=>p.s||(p.vars&&Object.values(p.vars).some(v=>v.s!=null))));
 function wireShop(){
- const r=()=>{$('#shopFilters').innerHTML=cats().map(c=>`<button type="button" class="chip" aria-pressed="${c===cat}" data-cat="${c}">${c}</button>`).join('');const q=$('#shopQ').value.trim(),ids=q?srchFind(q,'Shop').map(x=>x.href.slice(9)):null;
-  const shown=PRODUCTS.filter(p=>!SQ.live||p.av.length);let list=shown.filter(p=>cat==='All'||(cat==='Sale'?p.s:p.cat===cat));
+ const chips=()=>{$('#shopFilters').innerHTML=cats().map(c=>`<button type="button" class="chip" aria-pressed="${c===cat}" data-cat="${c}">${c==='Saved'?HEART.replace('width="20" height="20"','width="14" height="14"')+' Saved'+(SAVED.length?` <small>${SAVED.length}</small>`:''):c}</button>`).join('');};
+ const r=()=>{chips();const q=$('#shopQ').value.trim(),ids=q?srchFind(q,'Shop').map(x=>x.href.slice(9)):null;
+  const shown=PRODUCTS.filter(p=>!SQ.live||p.av.length);let list=cat==='Saved'?SAVED.map(id=>shown.find(p=>p.id===id)).filter(Boolean):shown.filter(p=>cat==='All'||(cat==='Sale'?p.s:p.cat===cat));
   if(ids)list=ids.map(id=>list.find(p=>p.id===id)).filter(Boolean);
   $('#shopCount').textContent=list.length+' of '+shown.length+' pieces'+(q?` for “${q}”`:'');
-  $('#rack').innerHTML=list.length?list.map(prodCard).join(''):`<div class="rack-none"><p>Nothing on the rack matches “${esc(q)}”${cat!=='All'?' in '+esc(cat):''}.</p><button type="button" class="btn btn-ghost" data-clearq>Clear search</button></div>`};
+  $('#rack').innerHTML=list.length?list.map(prodCard).join(''):cat==='Saved'&&!q?`<div class="rack-none"><p>Nothing saved yet. Tap the heart on any piece to keep it here for later.</p><button type="button" class="btn btn-ghost" data-cat-all>See the whole rack</button></div>`:`<div class="rack-none"><p>Nothing on the rack matches “${esc(q)}”${cat!=='All'?' in '+esc(cat):''}.</p><button type="button" class="btn btn-ghost" data-clearq>Clear search</button></div>`};
  const sq=$('#shopQ');sq.value=qs().get('q')||'';let sqt;
  sq.addEventListener('input',()=>{clearTimeout(sqt);sqt=setTimeout(r,120)});
- $('#rack').addEventListener('click',e=>{if(e.target.closest('[data-clearq]')){sq.value='';cat='All';r();sq.focus()}});
+ $('#rack').addEventListener('click',e=>{if(e.target.closest('[data-clearq]')){sq.value='';cat='All';r();sq.focus()}if(e.target.closest('[data-cat-all]')){cat='All';r();$('#shopFilters [data-cat="All"]').focus()}});
+ // A heart tapped on the Saved list updates the list right away; elsewhere only the chip count changes.
+ window.shopRefresh=()=>{if(!$('#rack'))return;const onFav=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rack [data-fav]');
+  if(cat==='Saved'){r();if(onFav){const b=$('#shopFilters [data-cat="Saved"]');if(b)b.focus()}}else chips()};
+ if(qs().has('saved'))cat='Saved';
  $('#shopFilters').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;r()}};r();
  mountFit();wireWorn(main);
 }
@@ -3637,7 +3660,7 @@ function addToBag(id,v){const p=prodById(id),l=cart.find(x=>x.id===id&&x.v===v);
 function renderCart(bump){
  const c=$('#cartCount');c.textContent=cart.reduce((a,l)=>a+l.q,0);
  if(bump){c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),300)}
- if(!cart.length){$('#lines').innerHTML='<div class="empty"><span class="mark"></span>Your bag is empty.<a class="btn btn-ghost" href="#shop">Browse the rack</a></div>';$('#cartFoot').innerHTML='';return}
+ if(!cart.length){$('#lines').innerHTML='<div class="empty"><span class="mark"></span>Your bag is empty.'+(SAVED.length?`<a class="btn btn-ghost" href="#shop?saved">See your saved pieces (${SAVED.length})</a>`:'<a class="btn btn-ghost" href="#shop">Browse the rack</a>')+'</div>';$('#cartFoot').innerHTML='';return}
  let sub=0;const qBy={};cart.forEach(l=>qBy[l.id]=(qBy[l.id]||0)+l.q);
  $('#lines').innerHTML=cart.map((l,i)=>{const p=prodById(l.id),u=tierUnit(p,qBy[l.id])??unit(p,l.v);sub+=u*l.q;return `<div class="line">${p.img[0]?imgT(sm(p.img[0]),''):'<div class="nophoto" style="position:static;width:60px;height:74px;border-radius:3px"><span class="mark"></span></div>'}<div><a href="#product-${p.id}" style="font-weight:600;font-size:.9rem;line-height:1.3;text-decoration:none">${p.n}</a><br><small>${vLabel(p,l.v)} · ${m2(u)}</small></div><div class="qty"><button type="button" data-dec="${i}" aria-label="Remove one">−</button>${l.q}<button type="button" data-inc="${i}" aria-label="Add one">+</button></div></div>`}).join('');
  $('#cartFoot').innerHTML=`<div class="big"><span>Subtotal</span><span>${m2(sub)}</span></div><p class="fine">${shipCopy('cart')}</p><button type="button" class="btn btn-lav" id="checkout" style="margin-top:6px" ${SQ.live?'':'disabled'}>${SQ.live?'Check out':SQ.state==='down'?'Checkout is offline. Call or text (443) 292-6753':'Checking stock…'}</button><button type="button" class="btn btn-ghost" id="pickup">Add to a studio session</button>`;
