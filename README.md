@@ -57,6 +57,7 @@ Settings, in Pages > Settings > Variables and Secrets, for Production and Previe
 | `DEBUG_KEY` | Secret | Opens the team-only views `/api/book?debug=recent` and `/api/book?debug=sms` (sends a sample booking text) |
 | `EMAIL_FROM` | Optional | Sender for shop orders. Defaults to `GVO Sound Clothing <clothing@gvosound.com>` |
 | `EMAIL_FROM_INFO` | Optional | Sender for form confirmations and studio notes. Defaults to `GVO Sound <info@gvosound.com>` |
+| `FORM_ALERT_COPY` | Optional | Event and travel form alerts go to events@ and travel@ (`FORM_INBOX` in `functions/_lib/email.js`). Unset, the GVO Gmail also gets a copy. `none` stops the copies |
 | `TURNSTILE_SITE_KEY` | Text | Cloudflare Turnstile site key (public). Shows the bot check on every form |
 | `TURNSTILE_SECRET` | Secret | Turnstile secret key. When set, /api/form rejects submissions without a valid check |
 | `ORDER_ALERT_TO` | Optional | Who gets the copy of each web order. Defaults to `gvosoundllc@gmail.com` |

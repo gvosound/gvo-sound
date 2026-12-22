@@ -35,6 +35,23 @@ export function emailCfg(env, origin) {
   };
 }
 
+// Which inbox gets each form's alert, and who the person's confirmation comes from (so their reply lands there too).
+// Anything not listed goes to the GVO Gmail. While FORM_ALERT_COPY is unset, the Gmail also gets a copy of every
+// routed alert as a backup; set FORM_ALERT_COPY to "none" in Cloudflare to stop the copies.
+export const FORM_INBOX = {
+  event:  { to: 'events@gvosound.com', from: 'GVO Sound Events <events@gvosound.com>' },
+  travel: { to: 'travel@gvosound.com', from: 'GVO Sound Travel <travel@gvosound.com>' },
+  'notify:Next event':  { to: 'events@gvosound.com', from: 'GVO Sound Events <events@gvosound.com>' },
+  'notify:Africa trip': { to: 'travel@gvosound.com', from: 'GVO Sound Travel <travel@gvosound.com>' },
+};
+export function formInbox(env, form, f) {
+  const r = FORM_INBOX[form === 'notify' ? 'notify:' + (f && f.list) : form];
+  if (!r) return { alertTo: [STUDIO.gmail], from: '', replyTo: '' };
+  const copy = String(env.FORM_ALERT_COPY == null ? STUDIO.gmail : env.FORM_ALERT_COPY).trim();
+  const extra = /^none$/i.test(copy) ? [] : copy.split(/[\s,]+/).filter(Boolean);
+  return { alertTo: [r.to, ...extra.filter(x => x !== r.to)], from: r.from, replyTo: r.to };
+}
+
 export async function sendEmail(env, msg) {
   if (!env.RESEND_API_KEY) { console.log('email skipped: RESEND_API_KEY not set', msg.subject); return { skipped: true }; }
   const r = await fetch('https://api.resend.com/emails', {
@@ -245,7 +262,7 @@ function answers(form, f) {
   return (FORM_LABELS[form] || []).filter(([k]) => f[k]).map(([k, l, asked]) => [asked || l, String(f[k])]);
 }
 
-export function formConfirmation(cfg, form, f, columns) {
+export function formConfirmation(cfg, form, f, columns, inbox) {
   const first = String(f.name || f.artist || '').trim().split(/\s+/)[0];
   const hi = first ? `Hi ${first},` : '';
   const call = (lead) => `${lead} Call or text <a href="sms:${STUDIO.tel}" style="color:${C.text};">${STUDIO.phone}</a>.`;
@@ -298,7 +315,7 @@ export function formConfirmation(cfg, form, f, columns) {
   const text = [hi, intro, '', 'What you sent', ...ans.map(([l, v]) => `${l}: ${v.replace(/\n/g, ', ')}`), '', closeText,
     '', `GVO Sound LLC · ${STUDIO.street} · ${STUDIO.city}`].filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n').trim();
   return {
-    from: cfg.infoFrom, to: [f.email || f.contact], reply_to: cfg.replyTo,
+    from: (inbox && inbox.from) || cfg.infoFrom, to: [f.email || f.contact], reply_to: (inbox && inbox.replyTo) || cfg.replyTo,
     subject,
     html: shell({ site: cfg.site, preheader: intro.slice(0, 110), body, footer: false }),
     text,

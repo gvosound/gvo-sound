@@ -104,7 +104,12 @@ function doPost(e) {
     const url = SpreadsheetApp.getActive().getUrl() + '#gid=' + SpreadsheetApp.getActive().getSheetByName(form.tab).getSheetId();
     const opts = { name: 'GVO Sound website' };
     if (f.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) opts.replyTo = f.email;
-    MailApp.sendEmail(body.form === 'review' ? ALERT_TO + ',' + REVIEW_TO : ALERT_TO, `${form.label}: ${who}`,
+    // The site says which inbox gets this form (events@, travel@ or the Gmail). Only gvosound.com addresses
+    // and the GVO Gmail are accepted; anything else falls back to the Gmail.
+    const ok = a => /^[^\s@,]+@gvosound\.com$/i.test(a) || a === ALERT_TO;
+    const routed = Array.isArray(body.alertTo) ? body.alertTo.map(String).filter(ok).slice(0, 5) : [];
+    const to = body.form === 'review' ? ALERT_TO + ',' + REVIEW_TO : (routed.length ? routed.join(',') : ALERT_TO);
+    MailApp.sendEmail(to, `${form.label}: ${who}`,
       `${form.label} from gvosound.com\n\n${lines.join('\n')}\n\nRow ${row} in "${form.tab}": ${url}\n` +
       (opts.replyTo ? '\nReply to this email to answer them.' : ''), opts);
   } catch (err) {

@@ -5,12 +5,12 @@
 // 1. Screens out bots: Cloudflare Turnstile when TURNSTILE_SECRET is set, plus a hidden field and a minimum fill time.
 // 2. Checks the fields.
 // 3. Hands the row to the Apps Script on the GVO Website Form Submissions sheet (FORMS_URL, FORMS_SECRET),
-//    which adds the row, emails the GVO Gmail, and says how many submissions that email address made in the last hour.
+//    which adds the row, emails the form's inbox (formInbox in _lib/email.js: events@, travel@ or the GVO Gmail), and says how many submissions that email address made in the last hour.
 // 4. Only after the row is saved: a confirmation to the person through Resend (RESEND_API_KEY), at most
 //    3 per hour to one address, so the form can't be used to flood a stranger's inbox.
 // Body: { form, fields:{...}, hp, t, ts }  hp = hidden field bots fill, t = ms the form was open, ts = Turnstile token
 import { json, clean } from '../_lib/square.js';
-import { emailCfg, sendEmail, formConfirmation } from '../_lib/email.js';
+import { emailCfg, sendEmail, formConfirmation, formInbox } from '../_lib/email.js';
 import { checkTeam, teamSchema } from '../_lib/team-form.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -103,12 +103,13 @@ export async function onRequestPost({ request, env, waitUntil }) {
     console.log('form not sent: FORMS_URL or FORMS_SECRET missing', b.form);
     return json({ ok: false, error: 'This form is not connected yet. Call or text the studio at (443) 292-6753.' }, 503);
   }
+  const inbox = formInbox(env, b.form, f);
   let saved;
   try {
     const r = await fetch(env.FORMS_URL, {
       method: 'POST', redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ secret: env.FORMS_SECRET, form: b.form, fields: f, columns }),
+      body: JSON.stringify({ secret: env.FORMS_SECRET, form: b.form, fields: f, columns, alertTo: inbox.alertTo }),
     });
     const t = await r.text();
     try { saved = JSON.parse(t); } catch (e) { saved = {}; }
@@ -129,7 +130,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     else {
       confirmation = 'sent';
       const mail = (async () => {
-        const msg = formConfirmation(emailCfg(env, new URL(request.url).origin), b.form, f, columns);
+        const msg = formConfirmation(emailCfg(env, new URL(request.url).origin), b.form, f, columns, inbox);
         if (msg) await sendEmail(env, msg);
       })().catch(e => console.log('confirmation error', e && e.message));
       if (waitUntil) waitUntil(mail); else await mail;
