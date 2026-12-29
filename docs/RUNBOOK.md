@@ -42,6 +42,9 @@ Fixes for what has gone wrong before or is likely to. Newest lessons first in ea
 | A shared link shows the homepage preview | The address bar and every page link use clean paths (gvosound.com/events), which carry previews. An old /#events link shows the homepage preview: apps ignore everything after #. New products and songs need `cd og-src && ONLY=shop-<id> npm run build` (or a full build) for their own preview. |
 | A preview still shows the old image | Apps cache previews for a while. Paste the link into a fresh conversation, or wait a day |
 | A new page needs its own preview | Add it to `PAGES` in `og-src/build.cjs` and its path to `_routes.json`, then rebuild |
+| A new page opens the "Page not found" page | Any address that isn't a file or in `_routes.json` gets `404.html`. Add the path to `_routes.json` |
+| A mistyped product or song link shows "Wrong room" | On purpose. The site checks /shop/<id> against the live Square list (and /music/<id> against the song list) and sends misses to /not-found, which answers 404. 404.html offers the closest page from og/pages.json. If Square is down, product links stay on the site instead |
+| Google's page list is missing a page | `/sitemap.xml` is built from `og/pages.json` on each request. Rebuild the previews and the page joins the list |
 
 ## Forms and the sheet
 

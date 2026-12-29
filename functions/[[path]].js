@@ -3,9 +3,10 @@
 // Texting apps, Instagram and search engines never see anything after a "#", so every /#page link
 // showed the homepage preview. For a path listed in /og/pages.json (built by og-src/build.cjs), this
 // serves the normal site with that page's title, description and preview image in the <head>. The site's
-// router reads the clean path itself and keeps it in the address bar. Any other path falls through
-// untouched, and Pages serves index.html (no 404.html), which the router also reads.
-// Which paths reach this file is set in _routes.json.
+// router reads the clean path itself and keeps it in the address bar. A path that reaches this file but
+// isn't in the list yet, like a product just added in Square, gets the normal site, and the router
+// finds the product. Every other unknown address gets 404.html.
+// Which paths reach this file is set in _routes.json, so a new page must be added there too.
 
 let cache = null; // pages.json, kept for a minute per worker
 async function pages(env, origin) {
@@ -23,7 +24,7 @@ export async function onRequest({ request, env, next }) {
   if (path === '/') return next();
   let m;
   try { m = (await pages(env, url.origin))[path]; } catch (e) { m = null; }
-  if (!m) return next();
+  if (!m) return env.ASSETS.fetch(new URL('/', url.origin));
 
   const page = await env.ASSETS.fetch(new URL('/', url.origin));
   const abs = u => new URL(u, url.origin).href;

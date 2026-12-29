@@ -2826,7 +2826,11 @@ const MOVED={'podcast-studio':'content-studio'};
 // preview. Links inside the site still say #page; the router reads either form and the address bar
 // always ends up on the clean one. Old #page links keep working.
 const qs=()=>new URLSearchParams(location.hash.includes('?')?location.hash.split('?')[1]:location.search.slice(1));
-function routeOfPath(){const p=decodeURIComponent(location.pathname).replace(/\/+$/,'')||'/';if(p==='/'||p==='/index.html')return'home';
+// A song or product address that matches nothing goes to the "Wrong room" page (404.html), which the server
+// answers with a real not-found and which suggests the closest real page. Products wait for the live Square
+// list (SQ.live), so a piece added in Square today still opens.
+function lost(){try{location.replace('/not-found?from='+encodeURIComponent(location.pathname))}catch(e){}}
+function routeOfPath(){const p=decodeURIComponent(location.pathname).replace(/\/+$/,'')||'/';if(p==='/'||p==='/index.html')return'home';if(p.startsWith('/music/')&&!relById(p.slice(7))){lost();return'home'}
  let h=p.startsWith('/shop/')?'product-'+p.slice(6):p.startsWith('/music/')?'music/'+p.slice(7):p.slice(1);if(MOVED[h])h=MOVED[h];return isRoute(h)||h.startsWith('product-')?h:'home'}
 function parse(){let h=decodeURIComponent(location.hash.slice(1)).split('?')[0];if(!h)return routeOfPath();if(MOVED[h])h=MOVED[h];return isRoute(h)?h:null}
 const urlFor=(r,q)=>{const m=META[r];const base=r==='home'?'/':m&&m.path?m.path:r.startsWith('product-')?'/shop/'+r.slice(8):'/#'+r;return base+(q?(base.includes('#')?'?':'?')+q:'')};
@@ -2835,6 +2839,7 @@ function cleanUrl(r){const q=qs().toString();const want=urlFor(r,q);if(location.
 // Moves to a page the way a link click does, as a new history step.
 function nav(h){const [r0,q]=h.split('?');const r=r0===''?'home':MOVED[r0]||r0;try{history.pushState({gvo:++navIdx},'',urlFor(r,q))}catch(e){location.hash=h;return}if(r!==route)render(r);else{window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});cleanUrl(r)}}
 function render(r,opts={}){
+ if(r.startsWith('product-')&&SQ.live&&!prodById(r.slice(8))){lost();return}
  cleanup.forEach(f=>f());cleanup=[];
  scrollMem[route]=scrollY;
  route=r;document.body.dataset.view=r.startsWith('product-')?'product':r.startsWith('music')?'music':r;
