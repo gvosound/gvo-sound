@@ -1462,6 +1462,7 @@ body:has(.pb:not([hidden])) .notes-toggle{bottom:96px}
 .rev-more{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-top:22px}
 .hrs-big{margin:0;font:900 1.6rem/1 var(--display);font-stretch:115%;text-transform:uppercase}
 .hrs-note{margin:8px 0 0;font-size:.85rem;color:var(--mute)}
+.hours .hrs-sp{display:block;font:400 .8rem/1.4 var(--body);color:var(--mute);margin-top:3px;text-wrap:balance}
 .f-gvo{margin:14px 0 10px;font:900 1.2rem var(--display);font-stretch:120%;text-transform:uppercase;color:var(--lav)}
 /* ---- review carousel (home) ---- */
 .rq{display:grid;gap:18px}
@@ -1657,9 +1658,9 @@ const REL=[
  // Recorded at GVO for another artist (ext): listed in the catalog, left out of Flawless Breezyy's schema track list. Preview is Apple's 30-second clip.
  {id:'holy-father',t:'Holy Father',a:'Mannywellz',c:'c_holy',k:'track',sp:'00vCyoqwYo7JmwjCzDTjyy',tag:'Small Chops',pv:'holy',ext:1}
 ];
-const FEATURED='ride-for-me';
+let FEATURED='ride-for-me';
 // The homepage header player. The Music page keeps FEATURED at its top.
-const HERO_TRACK='holy-father';
+let HERO_TRACK='holy-father';
 const ARTISTS=[
  {n:'Flawless Breezyy',r:'GVO founder',sp:'artist/5eZfmZxf0hNUuC3GERdI2A',am:'1465299968',yt:'@FlawlessBreezyy',ig:'flawlessbreezyy',img:'t_cory'},
  {n:'BoobBlack',r:'GVO team engineer. Never Change, Broken Heart, Bad with Mooki2x',sp:'artist/3VwxQRxPn86ZKj3YjqpXVp',am:'1438057644',ig:'boobiecaldwell',img:'c_boob'},
@@ -1997,7 +1998,7 @@ async function loadShop(){
   const at=id=>{const i=SNAP.findIndex(x=>x.id===id);return i<0?999:i};
   const list=j.products.map(lp=>{const s=SNAP.find(x=>x.id===lp.siteId);
    return{id:lp.id,n:s?s.n:lp.n,cat:s?s.cat:lp.cat,flag:s&&s.flag,img:s&&s.img.length?s.img:lp.img,o:lp.o,av:lp.av,vars:lp.vars,p:lp.p,s:lp.s,live:1}}).sort((a,b)=>at(a.id)-at(b.id));
-  PRODUCTS.length=0;PRODUCTS.push(...list);
+  PRODUCTS.length=0;PRODUCTS.push(...list);applyExtras(PRODUCTS);
   Object.values(FIT_ALL).forEach(a=>a.forEach(o=>{o.p=prodById(o.id)||{...SNAP.find(x=>x.id===o.id),av:[],vars:{}}}));fitRestock();
   if(typeof fitRepaint==='function'&&$('#fitBoard',main))fitRepaint();
   PRODUCTS.forEach(p=>{if(!META['product-'+p.id])META['product-'+p.id]={path:'/shop/'+p.id,title:`${p.n} | GVO Sound Apparel`,desc:`${p.n} by GVO Sound, ${m2(unit(p))}. Designed in Annapolis, MD. Ship it or pick it up at the studio on Gibralter Ave.`}});
@@ -2088,7 +2089,13 @@ function nowET(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_
 function fmtH(h){h=((h%24)+24)%24;return h===0?'12AM':(h%12||12)+(h<12?'AM':'PM')}
 function openState(){return{open:1}}
 const statusTxt=()=>'Studio open 24/7 · by appointment';
-const hoursRows=()=>{const t=nowET().getDay();return [1,2,3,4,5,6,0].map(d=>`<tr class="${d===t?'today':''}"><td>${DAYN[d]}</td><td>${SHOP_HRS[d]}</td></tr>`).join('')};
+// Special dates (site manager tab) replace a day's shop hours on that date. The table shows this week,
+// starting today, so a holiday in the next 7 days shows on its own row with its note.
+let SPECIAL_DATES=[],TRAVEL_EMAIL='travel@gvosound.com';
+const isoET=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const specialOn=d=>SPECIAL_DATES.find(x=>x.d===isoET(d));
+const shopHrsOn=d=>{const x=specialOn(d);return x&&x.shop?x.shop:SHOP_HRS[d.getDay()]};
+const hoursRows=()=>{const n=nowET(),t=n.getDay();return [1,2,3,4,5,6,0].map(d=>{const day=new Date(n);day.setDate(n.getDate()+((d-t+7)%7));const x=specialOn(day);return `<tr class="${d===t?'today':''}${x?' special':''}"><td>${DAYN[d]}</td><td>${shopHrsOn(day)}${x&&x.note?`<small class="hrs-sp">${x.note}</small>`:''}</td></tr>`}).join('')};
 const VIDS={s_artist1:['v_artist1','s_artist1'],s_artist2:['v_artist2','s_artist2'],s_artist3:['v_artist3','s_artist3'],s_artist4:['v_artist4','s_artist4'],s_artist5:['v_artist5','v_artist5_poster'],v_lounge:['v_lounge','v_lounge_poster']};
 const media=(f,alt)=>VIDS[f]?`<video class="lv" muted loop playsinline preload="none" poster="/img/${VIDS[f][1]}.webp" data-src="/vid/${VIDS[f][0]}.mp4" aria-label="${alt}"></video>`:`<img src="${imgSrc(f)}" alt="${alt}" loading="lazy" draggable="false" referrerpolicy="no-referrer">`;
 let vidIO=null;
@@ -2102,7 +2109,7 @@ function wireVideos(root){
 }
 // Photos replaced under the same file name. Browsers keep img/ for 7 days, so these get a version to fetch the new copy.
 const IMG_V={a_100:2,a_100_s:2,a_89:2,a_89_s:2,a_97:2,a_97_s:2};
-const imgSrc=f=>/^https?:/.test(f)?f:`/img/${f}.webp${IMG_V[f]?'?v='+IMG_V[f]:''}`;
+const imgSrc=f=>/^(https?:|\/)/.test(f)?f:`/img/${f}.webp${IMG_V[f]?'?v='+IMG_V[f]:''}`;
 const imgT=(f,alt,lazy=1,cls='')=>`<img src="${imgSrc(f)}" alt="${alt}"${lazy?' loading="lazy"':''}${cls?` class="${cls}"`:''}>`;
 const note=(t,h)=>`<div class="note"${notesOn?'':' hidden'}><b>${t}</b>${h}</div>`;
 function seoNote(meta){return note('SEO · this page',`<dl class="seo"><dt>URL</dt><dd>${SITE}${meta.path}</dd><dt>Title</dt><dd>${meta.title} <span style="color:var(--mute)">(${meta.title.length} chars)</span></dd><dt>Meta</dt><dd>${meta.desc} <span style="color:var(--mute)">(${meta.desc.length} chars)</span></dd><dt>H1</dt><dd>${meta.h1}</dd><dt>Schema</dt><dd>${meta.schema}</dd></dl>`)}
@@ -2486,7 +2493,7 @@ function viewTravel(){
    <label><span>When</span><input name="when" placeholder="Month or dates"></label>
    <label><span>Travelers</span><input name="pax" type="number" min="1" placeholder="How many"></label>
    <label class="full"><span>Anything else?</span><textarea name="msg" rows="4" placeholder="First time traveling abroad? Celebrating something? Budget in mind?"></textarea></label>
-   <div class="full inq-f"><button class="btn btn-lav" type="submit">Send</button><span class="dark-fine">Or email travel@gvosound.com · call or text (443) 292-6753</span></div>
+   <div class="full inq-f"><button class="btn btn-lav" type="submit">Send</button><span class="dark-fine">Or email ${TRAVEL_EMAIL} · call or text (443) 292-6753</span></div>
   </form>
   ${note('Where trip requests go','Adds a row to the Travel requests tab of GVO\'s form sheet, tagged by trip, and emails the GVO Gmail. The Africa trip notify list goes to its own tab, so one message reaches everyone when dates drop.')}
  </div></section>
@@ -2737,7 +2744,7 @@ const META={
 META.events={path:'/events',title:'GVO Sound Events | R&B & Vibes and Parties in Annapolis and Baltimore',desc:'GVO Sound throws R&B & Vibes, rooftop and battle nights in Glen Burnie, Annapolis and Baltimore. See upcoming dates, past events, and book GVO for your venue or DJ night.',h1:'R&B Nights. Rooftops. County vs. City.',schema:'ItemList of Event (MusicEvent) with Place, BreadcrumbList'};
 META.travel={path:'/travel',title:'GVO Sound Travel | Group Trips, Cruises and Custom Itineraries',desc:'Curated group and private trips from GVO Sound in Annapolis, MD. 27 countries and territories, first-time travelers welcome. Now booking the Love Sets Sail Valentine\'s cruise, Feb 6–11, 2027.',h1:'Group Trips. Private Trips. Custom Plans.',schema:'Trip (cruise) with Offer, BreadcrumbList'};
 META.music={path:'/music',title:'Stream GVO Sound | Flawless Breezyy and Studio Artists',desc:'Stream music recorded at GVO Sound in Annapolis, MD. Flawless Breezyy, BoobBlack, A. Brooks and more on Spotify, Apple Music, Amazon and TIDAL.',h1:'Featured release title (changes per ad link)',schema:'MusicGroup with MusicRecording list, BreadcrumbList'};
-REL.forEach(x=>META['music/'+x.id]={path:'/music/'+x.id,title:`${x.t} by ${x.a} | Stream it | GVO Sound`,desc:`Stream ${x.t} by ${x.a}, recorded at GVO Sound in Annapolis, MD. Listen on Spotify or pick your app: Apple Music, Amazon, TIDAL and more.`,h1:x.t,schema:'MusicRecording, BreadcrumbList'});
+const metaRel=()=>REL.forEach(x=>META['music/'+x.id]={path:'/music/'+x.id,title:`${x.t} by ${x.a} | Stream it | GVO Sound`,desc:`Stream ${x.t} by ${x.a}, recorded at GVO Sound in Annapolis, MD. Listen on Spotify or pick your app: Apple Music, Amazon, TIDAL and more.`,h1:x.t,schema:'MusicRecording, BreadcrumbList'});metaRel();
 Object.entries(ROOMS).forEach(([s,r])=>META[s]={path:'/'+s,title:r.title,desc:r.desc,h1:r.h1,schema:'Service + Offer catalog, FAQPage, BreadcrumbList'});
 PRODUCTS.forEach(p=>META['product-'+p.id]={path:'/shop/'+p.id,title:`${p.n} | GVO Sound Apparel`,desc:`${p.n} by GVO Sound, ${m2(unit(p))}. Designed in Annapolis, MD. Ship it or pick it up at the studio on Gibralter Ave.`,h1:p.n,schema:'Product + Offer, BreadcrumbList'});
 
@@ -2971,7 +2978,7 @@ function promoHTML(e){
  const offers=[];
  if(e){const d=evDate(e),L=evLink(e);
   offers.push(`<article class="offer offer-ev"><a class="offer-v" href="#events" tabindex="-1" aria-hidden="true">${e.fl?imgT(e.fl,''):''}</a><div class="offer-b"><span class="eyebrow">Next party · ${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}</span><h3>${e.t.replace(/-/g,'‑')}</h3><p class="promo-cd" data-pcd></p><p>${e.v} · ${e.c.replace(', MD','')}</p><div class="offer-go"><a class="btn btn-lav" href="${L}" target="_blank" rel="noopener">Get tickets</a></div></div></article>`)}
- const hrs=SHOP_HRS[nowET().getDay()];
+ const hrs=shopHrsOn(nowET());
  if(ONLINE_SALE())offers.push(`<article class="offer offer-sale"><a class="offer-v" href="#shop" tabindex="-1" aria-hidden="true"><span class="offer-big">${salePct()}%<small>Off</small></span></a><div class="offer-b"><span class="eyebrow">${Date.now()<BF_END?'Through Cyber Monday':'Shop sale'}</span><h3>${salePct()}% off everything in the shop</h3><p>Online and at 109 Gibralter Ave. Open today ${hrs}.</p><div class="offer-go"><a class="btn btn-lav" href="#shop">Shop the sale</a></div></div></article>`);
  else if(STORE_SALE)offers.push(`<article class="offer offer-sale"><div class="offer-v" aria-hidden="true"><span class="offer-big">30%<small>Off</small></span></div><div class="offer-b"><span class="eyebrow">In store only</span><h3>30% off everything in the shop</h3><p>At 109 Gibralter Ave while stock lasts. Open today ${hrs}.</p><div class="offer-go"><a class="btn btn-lav" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions</a></div></div></article>`);
  if(inSeason())offers.push(`<article class="offer offer-hol"><a class="offer-v" href="#book" data-preset="holiday" tabindex="-1" aria-hidden="true">${imgT('hol_family','')}</a><div class="offer-b"><span class="eyebrow">Through Dec 31</span><h3>Holiday photoshoot special</h3><p>1 hour with a GVO photographer. 10 edited photos in 2–5 days.</p><div class="offer-go"><a class="btn btn-lav" href="#book" data-preset="holiday">Book for $175</a></div></div></article>`);
@@ -3201,7 +3208,7 @@ function wireRoom(slug){
 const B={room:'rec',hrs:2,staff:'any',photog:'none',day:null,slot:null,add:new Map(),done:null,scope:'all'};
 const BROOMS=[{k:'pod',n:'Content studio',s:'Podcasts, voiceovers, video · quote',img:'pod_set',quote:1},{k:'rec',n:'Recording session',s:'Engineer and mix included',img:'s_artist2'},{k:'photo',n:'Photo studio',s:'Room, lights, 1 backdrop',img:'photo_cyc'},{k:'holiday',n:'Holiday photo special',s:'1 hr, photographer, 10 edits',img:'hol_family'}];
 const ADDONS=['gvo-beanie','world-tour-tee-black','prove-a-point-tee','world-tour-cozy-hoodie'];
-const POLICY='Paid in full when you book. No refunds. Need to switch? Call or text (443) 292-6753 no later than 2 hours before your session.';
+let POLICY='Paid in full when you book. No refunds. Need to switch? Call or text (443) 292-6753 no later than 2 hours before your session.';
 const addOf=id=>[...B.add.values()].find(x=>x.id===id);
 let D=null;
 /* live booking data: the services menu, open times per service and team member, and Square's price for the ticket */
@@ -3746,6 +3753,20 @@ function batIntro(){
   };
  };
 }
+/* site manager: Cory and Ashley's edits in the Sheet (functions/_lib/site-sheet.js puts them in window.GVO_SHEET).
+   Each section the Sheet sends replaces the one written above; a section it leaves out keeps the code's copy. */
+const EXTRAS={};
+function applyExtras(list){list.forEach(p=>{const x=EXTRAS[p.n];if(!x)return;if(x.flag)p.flag=x.flag;else delete p.flag;if(x.desc)PDESC[p.id]=x.desc})}
+(function(){const S=window.GVO_SHEET;if(!S||typeof S!=='object')return;
+ const put=(arr,list)=>{if(Array.isArray(list)&&list.length){arr.length=0;arr.push(...list)}};
+ try{put(EVENTS,S.events)}catch(e){console.warn('sheet events',e)}
+ try{put(TEAM,S.team)}catch(e){console.warn('sheet team',e)}
+ try{if(S.music&&S.music.rel){put(REL,S.music.rel);metaRel();if(relById(S.music.featured))FEATURED=S.music.featured;if(relById(S.music.hero))HERO_TRACK=S.music.hero}}catch(e){console.warn('sheet music',e)}
+ try{if(S.faq)Object.entries(S.faq).forEach(([k,l])=>{if(ROOMS[k]&&l.length)ROOMS[k].faq=l})}catch(e){console.warn('sheet faq',e)}
+ try{if(S.shopHrs)Object.assign(SHOP_HRS,S.shopHrs);if(Array.isArray(S.dates))SPECIAL_DATES=S.dates}catch(e){console.warn('sheet hours',e)}
+ try{if(S.extras){S.extras.forEach(x=>EXTRAS[x.n]=x);applyExtras(PRODUCTS)}}catch(e){console.warn('sheet extras',e)}
+ try{if(S.info){if(S.info.policy)POLICY=S.info.policy;if(S.info.travelEmail)TRAVEL_EMAIL=S.info.travelEmail}}catch(e){console.warn('sheet info',e)}
+})();
 /* boot */
 try{if(sessionStorage.getItem('gvo-intro'))$('.intro')?.remove();else sessionStorage.setItem('gvo-intro','1')}catch(e){}
 batIntro();

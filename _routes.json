@@ -3,6 +3,7 @@
   "include": [
     "/api/*",
     "/sitemap.xml",
+    "/",
     "/book",
     "/shop",
     "/shop/*",

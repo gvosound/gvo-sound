@@ -55,6 +55,15 @@ Fixes for what has gone wrong before or is likely to. Newest lessons first in ea
 | A new tab is needed | Add it to `FORMS` in the script; `makeTab` creates it on first use |
 | Reviews part missing from `/api/reviews` | The `reviews` action isn't in the deployed script, or `setupReviews` never ran |
 
+## Site manager
+
+| Symptom | Fix |
+| --- | --- |
+| A Sheet change isn't on the site | The site keeps the Sheet for 5 minutes. Check gvosound.com/api/site: it shows what the site read. A section missing there means its tab couldn't be used (no ticked rows, a renamed column, or a song without a cover), and the page shows the copy in its own code |
+| /api/site says ok false | The Apps Script isn't on the version with the site manager read, or FORMS_URL / FORMS_SECRET aren't set. Pages keep their own copy, so nothing looks broken |
+| A Drive photo doesn't show | The file must be an image inside the "GVO site photos" folder, and the cell must hold its exact file name. setupSiteManager opens the folder to the website; run it again if the folder was made by hand |
+| A new song has no preview or Apple, YouTube, Amazon, TIDAL links | Those live in `LISTEN` and `/aud/` in the code. Add them by hand |
+
 ## Feeds
 
 | Symptom | Fix |

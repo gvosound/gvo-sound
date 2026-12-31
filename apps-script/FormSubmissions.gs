@@ -1,8 +1,6 @@
 // SETUP FOR THIS VERSION: after pasting it, Deploy > Manage deployments > edit > Version: New version.
-// (Jan 2027: adds the Campaign comments and Campaign ideas tabs for the team ad page at /campaigns/.
-// Both tabs make themselves on the first comment or idea. Nothing to run.)
-// (Earlier: adds the Team info tab for /team/. The tab makes itself on the first answer, and new questions on that
-// form add their own columns, so this script doesn't need a new version when the form changes. setupReviews only if never run.)
+// (Jan 2027: reads the site manager Sheet for the website, and adds the Campaign comments and Campaign ideas tabs
+// for the team ad page at /campaigns/. Run setupSiteManager once, step 7 below. The two campaign tabs make themselves.)
 /**
  * GVO Website Form Submissions: receives each form from gvosound.com, adds a row to the right tab,
  * and emails the GVO Gmail.
@@ -22,6 +20,12 @@
  *      It adds an hourly trigger that asks the site to read @gvo.sound, so new posts land in the tab
  *      even when nobody visits. Tick Approved on a row and pick Show on (Music, Podcast or Both).
  *      The post shows on the site within the hour.
+ *
+ * Site manager (the separate "GVO site manager" Sheet, id in SITE_MANAGER_ID below):
+ *   7. Pick "setupSiteManager" and click Run, once. Approve the new permissions (Drive, and reading the site manager Sheet). It makes the
+ *      "GVO site photos" folder in Drive and lets the website show the photos in it.
+ *      The site reads these tabs every 5 minutes. Row 1 of each tab says what it does, row 2 holds the
+ *      column names, and rows start on row 3. The site finds columns by name, so keep the names as they are.
  *
  * Reviews on the site (Reviews tab):
  *   6. Pick "setupReviews" and click Run, once. It makes the Reviews tab with today's six site reviews, all ticked.
@@ -83,6 +87,7 @@ function doPost(e) {
   if (body.action === 'social') return out(social(body));
   if (body.action === 'reviews') return out(reviews());
   if (body.action === 'campaigns') return out(campaignNotes());
+  if (body.action === 'site') return out(siteTabs());
   const form = FORMS[body.form];
   if (!form) return out({ ok: false, error: 'unknown form' });
   const f = body.fields || {};
@@ -341,6 +346,61 @@ function campaignNotes() {
       });
   };
   return { ok: true, comments: rows(FORMS.comment.tab, FORMS.comment.cols), ideas: rows(FORMS.idea.tab, FORMS.idea.cols) };
+}
+
+// ---------- Site manager ----------
+const MANAGER_TABS = ['Events', 'Specials', 'Team', 'Music', 'Artists', 'FAQs', 'Hours', 'Special dates', 'Shop extras', 'Studio info',
+  'Campaigns', 'Campaign checklist'];
+// The site manager is its own Sheet ("GVO site manager"). Its file id stays the same when ownership moves to GVO.
+const SITE_MANAGER_ID = '1LrPRKfhX71mtYG32VA1kcsafRIGQgrsoolZFSKAttsg';
+const PHOTO_FOLDER = 'GVO site photos';
+
+// Every manager tab as rows keyed by column name (row 2), plus the photos in the Drive folder by file name.
+// Dates come back as yyyy-MM-dd, checkboxes as true or false, everything else as the cell shows it.
+function siteTabs() {
+  const ss = SpreadsheetApp.openById(SITE_MANAGER_ID), tz = Session.getScriptTimeZone(), tabs = {};
+  MANAGER_TABS.forEach(name => {
+    const sh = ss.getSheetByName(name);
+    if (!sh || sh.getLastRow() < 3) return;
+    const width = sh.getLastColumn(), range = sh.getRange(2, 1, sh.getLastRow() - 1, width);
+    const vals = range.getValues(), shown = range.getDisplayValues();
+    const head = shown[0].map(h => String(h).trim());
+    tabs[name] = vals.slice(1).map((row, i) => {
+      const o = {};
+      head.forEach((h, c) => {
+        if (!h) return;
+        const v = row[c];
+        o[h] = v instanceof Date ? (v.getFullYear() < 1950 ? shown[i + 1][c] : Utilities.formatDate(v, tz, 'yyyy-MM-dd')) : typeof v === 'boolean' ? v : shown[i + 1][c];
+      });
+      return o;
+    }).filter(o => Object.keys(o).some(k => o[k] !== '' && o[k] !== false));
+  });
+  return { ok: true, tabs: tabs, photos: sitePhotos() };
+}
+
+function sitePhotos() {
+  const map = {};
+  try {
+    const it = DriveApp.getFoldersByName(PHOTO_FOLDER);
+    if (!it.hasNext()) return map;
+    const files = it.next().getFiles();
+    while (files.hasNext()) {
+      const f = files.next();
+      if (!/^image\//.test(f.getMimeType())) continue;
+      if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      map[f.getName().toLowerCase()] = f.getId();
+    }
+  } catch (e) { console.log('site photos: ' + e.message); }
+  return map;
+}
+
+// Run once: makes the photo folder (or finds it) and opens it to the website. Photos there show on the site.
+function setupSiteManager() {
+  const it = DriveApp.getFoldersByName(PHOTO_FOLDER);
+  const folder = it.hasNext() ? it.next() : DriveApp.createFolder(PHOTO_FOLDER);
+  folder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  console.log('Photo folder ready: ' + folder.getUrl());
+  console.log(JSON.stringify(siteTabs()).slice(0, 500));
 }
 
 function doGet() { return out({ ok: true, service: 'GVO form submissions' }); }
