@@ -112,8 +112,6 @@ header.top.solid,body:not([data-view="home"]) header.top{background:rgba(7,6,10,
 .srch-btn:hover{border-color:var(--lav)}
 @media (max-width:1180px){.srch-btn span{display:none}.srch-btn{width:44px;padding:0;justify-content:center}}
 @media (max-width:960px){.nav .srch-btn{margin-left:auto}.nav .srch-btn+.cart-btn{margin-left:0}}
-/* The smallest phones: tighter gaps and a narrower logo so Menu stays inside the screen. */
-@media (max-width:360px){.nav{gap:10px}.nav .logo .mark{width:52px}}
 .sheet-srch{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--ink-2);color:var(--mute);font:500 1rem var(--body,inherit);text-align:left;cursor:pointer}
 .srch{position:fixed;inset:0;z-index:90;background:rgba(7,6,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;justify-content:center;align-items:flex-start;padding:calc(72px + env(safe-area-inset-top,0px)) 16px 16px}
 .srch[hidden]{display:none}
@@ -1077,13 +1075,9 @@ a.trk-play .go::before{content:"\2197";border:0;margin:0;color:var(--lav);font-s
 .trk-sp .sp-ic{width:20px;height:20px}
 .trk-sp:hover{color:var(--lav)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pb{position:fixed;z-index:58;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 32px));display:block;padding:10px 12px 12px 10px;border:1px solid rgba(185,178,255,.35);border-radius:14px;background:rgba(14,12,19,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.55);animation:pbIn .45s var(--ease)}
+.pb{position:fixed;z-index:58;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 32px));display:grid;grid-template-columns:44px 1fr auto auto auto auto;gap:12px;align-items:center;padding:10px 12px 10px 10px;border:1px solid rgba(185,178,255,.35);border-radius:14px;background:rgba(14,12,19,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.55);animation:pbIn .45s var(--ease)}
 @keyframes pbIn{from{opacity:0;transform:translate(-50%,16px)}}
 .pb .cv{width:44px;border-radius:6px}
-.pb-h{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center}
-.pb-e{margin-top:10px;border-radius:12px;overflow:hidden;background:#121212}
-.pb-e iframe{display:block;width:100%;height:100%;border:0}
-.pb-sp{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-decoration:none;white-space:nowrap;width:auto;height:auto;padding:8px 4px}
 .pb-i{min-width:0;display:grid;gap:2px}
 .pb-i b{font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb-i small{font:.7rem var(--mono);color:var(--mute);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1091,13 +1085,12 @@ a.trk-play .go::before{content:"\2197";border:0;margin:0;color:var(--lav);font-s
 .pb-p span{display:block;height:100%;width:0;background:var(--lav)}
 .pb-tm{font:600 .7rem var(--mono);color:var(--mute);letter-spacing:.06em}
 .pb .pv{position:static;width:40px;height:40px;box-shadow:none}
-.pb-sp{display:grid;place-items:center}
+.pb-sp{color:var(--mute);display:grid;place-items:center;width:36px;height:36px}
 .pb-sp .sp-ic{width:20px;height:20px}
 .pb-sp:hover{color:var(--lav)}
 .pb-x{background:none;border:0;color:var(--mute);width:32px;height:32px;font-size:.9rem}
 .pb-x:hover{color:var(--bone)}
-@media (max-width:760px){.pb{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.pb-h{grid-template-columns:40px minmax(0,1fr) auto auto;gap:10px}.pb .cv{width:40px}.pb-sp{font-size:.62rem}}
-@media (max-width:360px){.pb-sp{display:none}}
+@media (max-width:760px){.pb{bottom:calc(84px + env(safe-area-inset-bottom,0px));grid-template-columns:40px 1fr auto auto}.pb-tm,.pb-sp{display:none}.pb .cv{width:40px}}
 body:has(.pb:not([hidden])) .notes-toggle{bottom:96px}
 /* ---- events ---- */
 .evhero{position:relative;isolation:isolate;overflow:hidden;padding:calc(110px + env(safe-area-inset-top,0px)) 0 clamp(44px,6vw,80px);border-bottom:1px solid var(--line);background:radial-gradient(60% 80% at 85% 10%,rgba(185,178,255,.18),transparent 60%),radial-gradient(40% 60% at 10% 100%,rgba(228,52,44,.10),transparent 60%)}
@@ -1599,7 +1592,7 @@ body:has(.pb:not([hidden])) .notes-toggle{bottom:96px}
   <div class="drawer-f" id="cartFoot"></div>
 </aside>
 <div class="sim" id="sim" hidden role="dialog" aria-modal="true" aria-label="Checkout"></div>
-<div class="pb" id="pb" hidden role="region" aria-label="Music player"><div class="pb-h"><span class="cv"><img id="pbImg" alt=""></span><div class="pb-i"><b id="pbT"></b><small id="pbA"></small></div><a class="pb-sp" id="pbSp" target="_blank" rel="noopener"></a><button class="pb-x" type="button" id="pbX" aria-label="Close player">✕</button></div><div class="pb-e" id="pbE"></div></div>
+<div class="pb" id="pb" hidden role="region" aria-label="Preview player"><span class="cv"><img id="pbImg" alt=""></span><div class="pb-i"><b id="pbT"></b><small id="pbA"></small><div class="pb-p"><span id="pbP"></span></div></div><span class="pb-tm" id="pbTm"></span><button class="pv" type="button" id="pbBtn" data-play="" aria-pressed="false" aria-label="Pause"><i></i></button><a class="pb-sp" id="pbSp" target="_blank" rel="noopener" aria-label="Full song on Spotify"></a><button class="pb-x" type="button" id="pbX" aria-label="Close player">✕</button></div>
 <div class="lsn" id="lsn" hidden role="dialog" aria-modal="true" aria-label="Listen on"><div class="lsn-in"><div class="lsn-top"><span class="eyebrow">Listen on</span><button type="button" class="srch-x" id="lsnX">Close</button></div><div id="lsnBody"></div></div></div>
 <div class="iglb" id="iglb" hidden role="dialog" aria-modal="true" aria-label="Instagram post"><div class="iglb-in"><button class="x" type="button" id="iglbX" aria-label="Close">✕</button><div class="iglb-f" id="iglbF"></div><a class="btn btn-ghost" id="iglbA" target="_blank" rel="noopener">Open on Instagram ↗</a></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -1875,7 +1868,7 @@ function openListen(sp){const m=lsnMeta(sp),L=LISTEN[sp]||{},k=m.k==='album'?'al
 let lsnBack=null;
 function closeListen(){const el=$('#lsn');if(el.hidden)return;el.hidden=true;document.body.classList.remove('srch-on');lsnBack&&lsnBack.focus&&lsnBack.focus()}
 const SPIC='<svg class="sp-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".18"/><path d="M6.5 9.2c3.8-1.1 8-.8 11.2 1M7.1 12.4c3.1-.9 6.6-.6 9.3.9M7.7 15.4c2.5-.7 5.1-.5 7.3.7" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>';
-const pvBtn=(x,cls='')=>canPlay(x)?`<button class="pv${cls?' '+cls:''}" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Listen to ${x.t}"><i></i></button>`:'';
+const pvBtn=(x,cls='')=>x.pv?`<button class="pv${cls?' '+cls:''}" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Play a preview of ${x.t}"><i></i></button>`:'';
 const ext=(u,label,cls='')=>`<a ${cls?`class="${cls}" `:''}href="${u}" target="_blank" rel="noopener">${label}</a>`;
 
 /* Reviews. These are the fallback: the page paints from them first, then /api/reviews swaps in the live
@@ -2158,7 +2151,7 @@ function viewHome(){
      <div class="deck-top"><span>Recorded at GVO</span><a href="#music">All music →</a></div>
      ${(()=>{const f=relById(HERO_TRACK);return `<div class="dk-trk"><span class="cv">${imgT(f.c,`${f.t} cover art`)}</span><div><b>${f.t}</b><small>${f.a}</small></div>${pvBtn(f)}</div>`})()}
      <canvas id="viz" aria-hidden="true"></canvas>
-     <div class="dk-time" data-feat="${HERO_TRACK}"><span id="dkT">Tap play to listen</span><span id="dkD"></span></div>
+     <div class="dk-time" data-feat="${HERO_TRACK}"><span id="dkT">Tap play for a preview</span><span id="dkD"></span></div>
      <div class="specs"><div><b>$75</b><small>Per hour, 2-hr session</small></div><div><b>24/7</b><small>By appointment</small></div><div><b>5</b><small>People per session</small></div></div>
     </div>
    </div>
@@ -2188,8 +2181,8 @@ function viewHome(){
   ${(()=>{const f=relById(FEATURED);return `<div class="np">
    <div class="np-feat rv"><div class="cvw"><a class="cv" href="#music/${f.id}">${imgT(f.c,`${f.t} cover art`)}</a>${pvBtn(f)}</div>
     <div><span class="eyebrow">Out now · ${f.tag}</span><h3>${f.t}</h3><p>${f.a}</p>
-     <div class="plat">${canPlay(f)?`<button class="btn btn-lav" type="button" data-play="${f.id}" data-lbl="1" aria-pressed="false">Listen</button>`:''}${ext(spUrl(f),SPIC+'Spotify','btn btn-ghost')}${lsnBtn(f.sp,'btn btn-ghost')}</div></div></div>
-   <div><div class="np-list">${REL.filter(x=>x.id!==f.id).slice(0,4).map(x=>`<div class="trk">${canPlay(x)?`<button class="trk-play" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Listen to ${x.t}">`:`<a class="trk-play" href="${spUrl(x)}" target="_blank" rel="noopener">`}<span class="cv">${imgT(x.c,'')}</span><span><b>${x.t}</b><small>${x.a}</small></span><span class="go" aria-hidden="true"></span>${x.pv?'</button>':'</a>'}${ext(spUrl(x),SPIC+'<span class="sr">Open '+x.t+' on Spotify</span>','trk-sp')}</div>`).join('')}</div>
+     <div class="plat">${f.pv?`<button class="btn btn-lav" type="button" data-play="${f.id}" data-lbl="1" aria-pressed="false">Play preview</button>`:''}${ext(spUrl(f),SPIC+'Spotify','btn btn-ghost')}${lsnBtn(f.sp,'btn btn-ghost')}</div></div></div>
+   <div><div class="np-list">${REL.filter(x=>x.id!==f.id).slice(0,4).map(x=>`<div class="trk">${x.pv?`<button class="trk-play" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Play a preview of ${x.t}">`:`<a class="trk-play" href="${spUrl(x)}" target="_blank" rel="noopener">`}<span class="cv">${imgT(x.c,'')}</span><span><b>${x.t}</b><small>${x.a}</small></span><span class="go" aria-hidden="true"></span>${x.pv?'</button>':'</a>'}${ext(spUrl(x),SPIC+'<span class="sr">Open '+x.t+' on Spotify</span>','trk-sp')}</div>`).join('')}</div>
     <div class="np-more"><span class="plat-note">Studio artists: ${ARTISTS.slice(1).map(a=>a.n).join(', ')}</span><a class="link" href="#music?to=artists">See the studio artists →</a></div></div>
   </div>`})()}
  </div></section>
@@ -2269,7 +2262,7 @@ function viewRoom(slug){
  </div></section>
  ${r.k==='rec'?`<section class="heard" id="heard"><canvas aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head rv"><div class="hd"><span class="eyebrow">Recorded here</span><h2>Hear the room</h2><p class="lede">Two records cut on Gibralter Ave. Same booth, same desk you'd book. Press play on either one.</p></div></div>
-  <div class="heard-row">${['need-to-know','ride-for-me'].map((id,i)=>{const x=relById(id);return `${i===1?'<div class="heard-mid" aria-live="polite"><div><span data-w="k">Listen</span><b data-w="t">Press play</b><span data-w="s">On either song</span></div></div>':''}<div class="hcard rv" data-side="${i?1:-1}" data-id="${x.id}"><span class="cv">${imgT(x.c,`${x.t} cover art`)}${pvBtn(x)}</span><div><h3>${x.t}</h3><p>${x.a}</p><div class="pbar" data-prog="${x.id}"><span></span></div><div class="ln">${ext(spUrl(x),SPIC+'Full song on Spotify')}${lsnBtn(x.sp)}</div></div></div>`}).join('')}</div>
+  <div class="heard-row">${['need-to-know','ride-for-me'].map((id,i)=>{const x=relById(id);return `${i===1?'<div class="heard-mid" aria-live="polite"><div><span data-w="k">Preview</span><b data-w="t">Press play</b><span data-w="s">On either song</span></div></div>':''}<div class="hcard rv" data-side="${i?1:-1}" data-id="${x.id}"><span class="cv">${imgT(x.c,`${x.t} cover art`)}${pvBtn(x)}</span><div><h3>${x.t}</h3><p>${x.a}</p><div class="pbar" data-prog="${x.id}"><span></span></div><div class="ln">${ext(spUrl(x),SPIC+'Full song on Spotify')}${lsnBtn(x.sp)}</div></div></div>`}).join('')}</div>
  </div></section>`:''}
  <section style="padding-top:0"><div class="wrap">${r.k==='rec'
   ?`<div class="grow-h"><span class="eyebrow">Inside the booth</span><div class="igb-nav"><button type="button" data-grow="-1" aria-label="Scroll back">←</button><button type="button" data-grow="1" aria-label="Scroll forward">→</button></div></div><div class="grow" id="grow">${r.gallery.map(([f,c])=>`<figure>${media(f,`${c}, GVO Sound recording studio`)}<figcaption>${c}</figcaption></figure>`).join('')}<span class="grow-g" data-vids="garden">${gardenTiles(SESS.filter(v=>/garden/i.test(v.s)).map(v=>({id:v.y,t:v.t,s:v.s,img:v.img})))}</span></div>`
@@ -2307,8 +2300,8 @@ function viewMusic(slug){
     <span class="eyebrow">Out now · ${f.tag}</span>
     <h1>${f.t}</h1>
     <p class="by">by <b>${f.a}</b></p>
-    <div class="plat">${canPlay(f)?`<button class="btn btn-lav" type="button" data-play="${f.id}" data-lbl="1" aria-pressed="false">Listen</button>`:''}${ext(spUrl(f),SPIC+'Full song on Spotify','btn btn-ghost')}${lsnBtn(f.sp,'btn btn-ghost')}</div>
-    <p class="plat-note">Songs play right here through Spotify, Apple Music or YouTube. All platforms lists every service carrying the song.</p>
+    <div class="plat">${f.pv?`<button class="btn btn-lav" type="button" data-play="${f.id}" data-lbl="1" aria-pressed="false">Play preview</button>`:''}${ext(spUrl(f),SPIC+'Full song on Spotify','btn btn-ghost')}${lsnBtn(f.sp,'btn btn-ghost')}</div>
+    <p class="plat-note">Previews play right here. All platforms lists Apple Music, YouTube, Amazon Music and TIDAL for every song.</p>
     ${seoNote(META[metaKey])}
     ${note('Ad landing page',`Every release has its own link, like <b>gvosound.com/music/${f.id}</b>. Point an Instagram or TikTok ad there and that song takes this top slot. UTM tags pass through to analytics. New releases are one line in the site's music list.`)}
    </div>
@@ -3047,55 +3040,39 @@ function wireHome(){
  cleanup.push(()=>clearInterval(iv));
 }
 
-/* ================= shared music player =================
-   Every song plays through its own streaming service, in one player panel that looks the same for every song:
-   Spotify first, then Apple Music, then YouTube, whichever link the song has. Every [data-play] button opens it,
-   and it stays open across pages until it's closed. The services' players run inside their own frames, so the
-   page can't hear them: the hero bars and the recording-page wave show their idle motion while a song plays. */
+/* ================= shared preview player =================
+   One audio element for the whole site. Every [data-play] button drives it, it keeps playing across pages,
+   and the hero bars and the recording-page wave read the same analyser. */
 const P={au:new Audio(),ac:null,an:null,data:null,id:null};P.au.preload='none';
 const mmss=v=>`${Math.floor(v/60)}:${String(Math.floor((v||0)%60)).padStart(2,'0')}`;
-const pOn=id=>!!id&&P.id===id;
-function pWave(){return null}
-function pLevel(){return null}
-// The song's player: which service, its embed address and the frame height that service needs.
-function embedOf(x){
- if(!x)return null;
- if(x.sp)return{svc:'Spotify',src:`https://open.spotify.com/embed/${x.k||'track'}/${x.sp}?utm_source=generator&theme=0`,h:152,open:spUrl(x)};
- const am=String(x.am||'').match(/^https:\/\/music\.apple\.com\/(.+)$/);
- if(am)return{svc:'Apple Music',src:'https://embed.music.apple.com/'+am[1],h:175,open:x.am};
- const yt=String(x.yt||'').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);
- if(yt)return{svc:'YouTube',src:`https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`,h:200,open:x.yt};
- return null;
-}
-const canPlay=x=>!!embedOf(x);
+function pAnalyser(){if(P.ac)return;try{P.ac=new(window.AudioContext||window.webkitAudioContext)();P.an=P.ac.createAnalyser();P.an.fftSize=1024;P.an.smoothingTimeConstant=.8;P.ac.createMediaElementSource(P.au).connect(P.an);P.an.connect(P.ac.destination);P.data=new Uint8Array(P.an.frequencyBinCount)}catch(e){P.an=null}}
+const pOn=id=>P.id===id&&!P.au.paused;
+P.wave=null;function pWave(){if(!P.an||P.au.paused)return null;if(!P.wave)P.wave=new Uint8Array(P.an.fftSize);P.an.getByteTimeDomainData(P.wave);return P.wave}
+function pLevel(){if(!P.an||P.au.paused)return null;P.an.getByteFrequencyData(P.data);return P.data}
 function pToggle(id){
- const x=relById(id),e=embedOf(x);if(!e)return;
- if(P.id===id){pClose();return}
- P.id=id;
- const f=document.createElement('iframe');
- f.src=e.src;f.title=`${x.t} by ${x.a} on ${e.svc}`;f.height=e.h;f.loading='eager';
- f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
- const box=$('#pbE');box.innerHTML='';box.style.height=e.h+'px';box.appendChild(f);
- pSync();
- // Keep the pressed button in view on phones, where the panel covers the bottom of the screen.
- $('#pbX').focus({preventScroll:true});
+ const x=relById(id);if(!x||!x.pv)return;
+ if(P.id===id){if(P.au.paused)P.au.play().catch(()=>{});else P.au.pause();return}
+ P.id=id;P.au.src=`aud/${x.pv}.mp3`;pAnalyser();if(P.ac&&P.ac.state==='suspended')P.ac.resume();
+ P.au.play().catch(()=>toast('Tap play again to hear it'));pSync();
 }
-function pClose(){P.id=null;$('#pbE').innerHTML='';pSync()}
 function pSync(){
- const x=relById(P.id),e=embedOf(x);
- $$('[data-play]').forEach(b=>{const id=b.dataset.play,on=pOn(id),t=(relById(id)||{}).t||'';b.setAttribute('aria-pressed',on);if(b.dataset.lbl)b.textContent=on?'Close player':'Listen';else b.setAttribute('aria-label',(on?'Close the player for ':'Listen to ')+t)});
+ const x=relById(P.id);
+ $$('[data-play]').forEach(b=>{const id=b.dataset.play||P.id,on=pOn(id),t=(relById(id)||{}).t||'';b.setAttribute('aria-pressed',on);if(b.dataset.lbl)b.textContent=on?'Pause preview':'Play preview';else if(b.id!=='pbBtn')b.setAttribute('aria-label',(on?'Pause ':'Play a preview of ')+t)});
  $$('.hcard').forEach(c=>c.classList.toggle('playing',pOn(c.dataset.id)));
- const bar=$('#pb');document.body.classList.toggle('pb-on',!!e);
- if(!e){bar.hidden=true;pTime();return}
- bar.hidden=false;$('#pbImg').src=imgSrc(x.c);$('#pbT').textContent=x.t;$('#pbA').textContent=e.svc+' · '+x.a;
- const sp=$('#pbSp');sp.href=e.open;sp.textContent='Open in '+e.svc;
+ const bar=$('#pb');if(!x){bar.hidden=true;return}
+ bar.hidden=false;$('#pbImg').src=`/img/${x.c}.webp`;$('#pbT').textContent=x.t;$('#pbA').textContent=(P.au.paused?'Paused · ':'Preview · ')+x.a;$('#pbBtn').dataset.play=x.id;$('#pbBtn').setAttribute('aria-pressed',!P.au.paused);$('#pbBtn').setAttribute('aria-label',(P.au.paused?'Play ':'Pause ')+x.t);
+ const sp=$('#pbSp');sp.href=spUrl(x);sp.innerHTML=SPIC;
  pTime();
 }
 function pTime(){
- const dk=$('.dk-time');if(dk){const mine=pOn(dk.dataset.feat);$('#dkT').textContent=mine?'Playing in the player below':'Tap play to listen';$('#dkD').textContent=''}
- $$('[data-prog]').forEach(el=>{const s=$('span',el);if(s)s.style.width=(el.dataset.prog===P.id?100:0)+'%'});
- document.dispatchEvent(new Event('gvo-play'));
+ const d=P.au.duration||30,c=P.au.currentTime||0,pct=c/d*100;
+ $('#pbP').style.width=pct+'%';$('#pbTm').textContent=mmss(c)+' / '+mmss(d);
+ $$('[data-prog]').forEach(el=>{$('span',el).style.width=(el.dataset.prog===P.id?pct:0)+'%'});
+ const dk=$('.dk-time');if(dk){const mine=dk.dataset.feat===P.id&&(c>0);$('#dkT').textContent=mine?(P.au.paused?'Paused · ':'Preview · ')+mmss(c):'Tap play for a preview';$('#dkD').textContent=mine?mmss(d):''}
 }
+['play','pause'].forEach(ev=>P.au.addEventListener(ev,pSync));
+P.au.addEventListener('timeupdate',pTime);
+P.au.addEventListener('ended',()=>{P.au.currentTime=0;pSync()});
 // Sound on a credited clip: tap to unmute it; every other clip goes back to muted.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-msnd]');if(!b)return;e.preventDefault();e.stopPropagation();
  const v=b.parentNode.querySelector('video');if(!v)return;const on=b.getAttribute('aria-pressed')!=='true';
@@ -3112,7 +3089,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-msnd]');if
   v.muted=false;v.play().catch(()=>{});b.setAttribute('aria-pressed','true');return}
  v.muted=!on;b.setAttribute('aria-pressed',String(on));b.textContent=on?'Sound off':'Sound';if(on)v.play().catch(()=>{})});
 // Click-to-play for every YouTube tile, including ones filled in after the page drew.
-document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;e.preventDefault();if(P.id)pClose();const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0`;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;e.preventDefault();if(!P.au.paused)P.au.pause();const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0`;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){e.preventDefault();pToggle(b.dataset.play||P.id)}});
 document.addEventListener('click',e=>{
  const rb=e.target.closest('[data-row]');if(rb){const box=rb.closest('.rowbox,.art-strip,section'),r=box&&$('.fam,.sess,.pday-row,.trips,.worn,.looks,.evrack',box);if(r)r.scrollBy({left:+rb.dataset.row*r.clientWidth*.9,behavior:reduce?'auto':'smooth'});return}
@@ -3122,11 +3099,11 @@ document.addEventListener('click',e=>{
  const cb=e.target.closest('[data-cats]');if(cb){const c=$('#cat');if(c)c.scrollBy({left:+cb.dataset.cats*c.clientWidth*.8,behavior:reduce?'auto':'smooth'});return}
  const gb=e.target.closest('[data-grow]');if(gb){const c=$('#grow');c.scrollBy({left:+gb.dataset.grow*c.clientWidth*.8,behavior:reduce?'auto':'smooth'});return}
  const sb=e.target.closest('[data-igs]');if(sb){const c=sb.closest('.igb').querySelector('.igb-c');c.scrollBy({left:+sb.dataset.igs*c.clientWidth*.8,behavior:reduce?'auto':'smooth'});return}
- const a=e.target.closest('a[data-ig]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();const id=a.dataset.ig,r=a.dataset.igr==='1';$('#iglbF').innerHTML=`<iframe src="https://www.instagram.com/${r?'reel':'p'}/${id}/embed/" title="Instagram ${r?'reel':'post'}" allow="autoplay; encrypted-media" loading="lazy"></iframe>`;$('#iglbA').href=a.href;$('#iglb').hidden=false;$('#iglbX').focus();if(P.id)pClose()}
+ const a=e.target.closest('a[data-ig]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();const id=a.dataset.ig,r=a.dataset.igr==='1';$('#iglbF').innerHTML=`<iframe src="https://www.instagram.com/${r?'reel':'p'}/${id}/embed/" title="Instagram ${r?'reel':'post'}" allow="autoplay; encrypted-media" loading="lazy"></iframe>`;$('#iglbA').href=a.href;$('#iglb').hidden=false;$('#iglbX').focus();if(!P.au.paused)P.au.pause()}
 });
 const igClose=()=>{$('#iglb').hidden=true;$('#iglbF').innerHTML=''};
 $('#iglbX').addEventListener('click',igClose);$('#iglb').addEventListener('click',e=>{if(e.target.id==='iglb')igClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#iglb').hidden)igClose()});
-$('#pbX').addEventListener('click',pClose);
+$('#pbX').addEventListener('click',()=>{P.au.pause();P.id=null;pSync()});
 
 /* hero deck bars */
 function startViz(){
@@ -3160,8 +3137,8 @@ function mountWave(sec){
  const LAV=[185,178,255],BONE=[243,240,234],mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
  const ring=()=>{const a=mid.getBoundingClientRect(),b=sec.getBoundingClientRect();return{cx:a.left-b.left+a.width/2,cy:a.top-b.top+a.height/2,r:a.width*.36}};
- const label=()=>{const mine=ids.includes(P.id);if(!mine){wk.textContent='Listen';wt.textContent='Press play';ws.textContent='On either song';return}wk.textContent='Now playing';wt.textContent=relById(P.id).t;ws.textContent='In the player below'};
- document.addEventListener('gvo-play',label);label();
+ const label=()=>{const mine=ids.includes(P.id)&&P.au.currentTime>0;if(!mine){wk.textContent='Preview';wt.textContent='Press play';ws.textContent='On either song';return}wk.textContent=P.au.paused?'Paused':'Now playing';wt.textContent=relById(P.id).t;ws.textContent=mmss(P.au.currentTime)+' / '+mmss(P.au.duration||30)};
+ P.au.addEventListener('timeupdate',label);P.au.addEventListener('pause',label);P.au.addEventListener('play',label);label();
  cards.forEach(c=>{c.addEventListener('pointerenter',()=>hoverT=1);c.addEventListener('pointerleave',()=>hoverT=0)});
  /* log-spaced bands across ~40 Hz to 16 kHz */
  const edges=Array.from({length:B+1},(_,i)=>Math.round(1+Math.pow(370,i/B)));
@@ -3221,7 +3198,7 @@ function mountWave(sec){
  size();draw(performance.now());
  const ro=new ResizeObserver(()=>{size();draw(performance.now())});ro.observe(sec);
  const io=new IntersectionObserver(([en])=>{on=en.isIntersecting;cancelAnimationFrame(raf);raf=0;if(on&&!reduce)raf=requestAnimationFrame(draw)},{threshold:0});io.observe(sec);
- cleanup.push(()=>{on=false;cancelAnimationFrame(raf);io.disconnect();ro.disconnect();document.removeEventListener('gvo-play',label)});
+ cleanup.push(()=>{on=false;cancelAnimationFrame(raf);io.disconnect();ro.disconnect();P.au.removeEventListener('timeupdate',label);P.au.removeEventListener('pause',label);P.au.removeEventListener('play',label)});
 }
 
 function wireRoom(slug){
@@ -3788,8 +3765,8 @@ function applyExtras(list){list.forEach(p=>{const x=EXTRAS[p.n];if(!x)return;if(
  const put=(arr,list)=>{if(Array.isArray(list)&&list.length){arr.length=0;arr.push(...list)}};
  try{put(EVENTS,S.events)}catch(e){console.warn('sheet events',e)}
  try{put(TEAM,S.team)}catch(e){console.warn('sheet team',e)}
- // A song keeps its page address when its Spotify id matches one the code knows, so shared links keep working.
- try{if(S.music&&S.music.rel){const old=REL.slice();put(REL,S.music.rel.map(x=>{const o=old.find(r=>(x.sp&&r.sp===x.sp)||r.id===x.id);return o?Object.assign({},x,{id:o.id}):x}));metaRel();
+ // A song keeps its page address (and its old preview, for now) when its Spotify id matches one the code knows.
+ try{if(S.music&&S.music.rel){const old=REL.slice();put(REL,S.music.rel.map(x=>{const o=old.find(r=>(x.sp&&r.sp===x.sp)||r.id===x.id);return o?Object.assign({},x,{id:o.id,pv:o.pv}):x}));metaRel();
   const fid=id=>{const x=S.music.rel.find(r=>r.id===id),o=x&&REL.find(r=>(x.sp&&r.sp===x.sp)||r.t===x.t);return o?o.id:''};
   const f=fid(S.music.featured),h=fid(S.music.hero);if(relById(f))FEATURED=f;else if(!relById(FEATURED))FEATURED=REL[0].id;if(relById(h))HERO_TRACK=h;else if(!relById(HERO_TRACK))HERO_TRACK=FEATURED}}catch(e){console.warn('sheet music',e)}
  try{if(Array.isArray(S.artists)&&S.artists.length){const old=ARTISTS.slice();put(ARTISTS,S.artists.map(a=>{const o=old.find(x=>x.n===a.n);return o&&o.cover&&!a.cover?Object.assign({},a,{cover:o.cover}):a}))}}catch(e){console.warn('sheet artists',e)}
