@@ -1,0 +1,1397 @@
+{
+ "ok": true,
+ "at": "2027-01-01T23:00:00Z",
+ "tabs": {
+  "Events": [
+   {
+    "Show": true,
+    "Event name": "Baltimore vs. AA County: Trap All Night",
+    "Date": "Jan 16, 2027",
+    "Starts": "10:00 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Ikonic Live",
+    "Street address": "316 Guilford Ave",
+    "City, state": "Baltimore, MD",
+    "Ticket or RSVP link": "https://www.instagram.com/p/DhQiWzPsbsR/",
+    "Button says": "More info",
+    "Top line": "Trap All Night · Baltimore",
+    "Details line": "Main room sections $150 · Side room sections $100 · 1 bottle minimum · Tables: call or text (443) 600-7737",
+    "Tags": "Bottle sections · Main room and side room · Tables by call or text",
+    "Presented by": "GVO Sound Events x Javonbond007 x King Kellz",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_trap-jan16"
+   },
+   {
+    "Show": true,
+    "Event name": "One Last Vibe: NYE 2027",
+    "Date": "Dec 31, 2026",
+    "Starts": "9:30 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Sidelines Sports Bar & Grill",
+    "Street address": "105 Chesapeake Center Court",
+    "City, state": "Glen Burnie, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-one-last-vibe-nye-2027-tickets-2006673180501",
+    "Button says": "",
+    "Top line": "New Year's Eve · Glen Burnie",
+    "Details line": "DJ Mo · Hosted by Bud x Flawless x El · Tickets from $7.18",
+    "Tags": "New Year's Eve · Tickets from $7.18",
+    "Presented by": "",
+    "Hosts": "Bud x Flawless x El",
+    "Sounds": "DJ Mo",
+    "Photos": "DymArchives",
+    "Note under the details": "",
+    "Flyer photo": "f_nye-2027"
+   },
+   {
+    "Show": true,
+    "Event name": "R&B & Vibes: Buddy B-Day Bash (All Black)",
+    "Date": "Nov 27, 2026",
+    "Starts": "9:30 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Sidelines Sports Bar & Grill",
+    "Street address": "105 Chesapeake Center Court",
+    "City, state": "Glen Burnie, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-rb-vibes-buddy-b-day-bash-all-black-event-tickets-2004232974780",
+    "Button says": "",
+    "Top line": "R&B & Vibes · Black Friday",
+    "Details line": "DJ Mo · Buddy's birthday · All black dress code · Free parking",
+    "Tags": "25 and up · All black dress code · Buddy's birthday · Free parking",
+    "Presented by": "",
+    "Hosts": "Bud x Flawless x El",
+    "Sounds": "DJ Mo",
+    "Photos": "DymArchives",
+    "Note under the details": "",
+    "Flyer photo": "f_buddy-nov27"
+   },
+   {
+    "Show": true,
+    "Event name": "GVO Sound 4-Year Anniversary: Networking Night",
+    "Date": "Oct 30, 2026",
+    "Starts": "6:30 PM",
+    "Ends": "2:00 AM",
+    "Venue": "GVO Sound Studios",
+    "Street address": "109 Gibralter Ave",
+    "City, state": "Annapolis, MD",
+    "Ticket or RSVP link": "https://posh.vip/e/gvo-sound-anniversary-networking-event",
+    "Button says": "RSVP",
+    "Top line": "Halloween Weekend · At the studio",
+    "Details line": "Free food · Discounted clothing · Discounted pre-booked studio time · Cash bar",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_anniv"
+   },
+   {
+    "Show": true,
+    "Event name": "The Day After: Ravens Watch Party",
+    "Date": "Nov 1, 2026",
+    "Starts": "1:00 PM",
+    "Ends": "6:00 PM",
+    "Venue": "Mugshots",
+    "Street address": "31 E Cross St",
+    "City, state": "Baltimore, MD",
+    "Ticket or RSVP link": "https://posh.vip/e/the-day-after-ravens-watch-party",
+    "Button says": "RSVP",
+    "Top line": "Halloween Weekend · Day party",
+    "Details line": "",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_ravens"
+   },
+   {
+    "Show": true,
+    "Event name": "Trick or Freak! Halloween Costume Party",
+    "Date": "Oct 31, 2026",
+    "Starts": "9:30 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Sidelines Sports Bar & Grill",
+    "Street address": "105 Chesapeake Center Court",
+    "City, state": "Glen Burnie, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-trick-or-freak-halloween-costume-party-tickets-2002808913374",
+    "Button says": "",
+    "Top line": "Halloween Weekend",
+    "Details line": "DJ Mo @moxlloyd · Hosted by @flawlessbreezyy, @moxlloyd and @rvre.form_ · MC @dmanspop1128",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "Costumes encouraged, not required.",
+    "Flyer photo": "f_trick"
+   },
+   {
+    "Show": true,
+    "Event name": "R&B & Vibes: AAC Homecoming",
+    "Date": "Sep 19, 2026",
+    "Starts": "9:30 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Sidelines Sports Bar & Grill",
+    "Street address": "105 Chesapeake Center Court",
+    "City, state": "Glen Burnie, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-rb-vibes-aac-homecoming-tickets-1999025510113",
+    "Button says": "",
+    "Top line": "R&B & Vibes",
+    "Details line": "",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_aac"
+   },
+   {
+    "Show": true,
+    "Event name": "Skyline: All White Affair",
+    "Date": "Aug 29, 2026",
+    "Starts": "8:00 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Rooftop",
+    "Street address": "1818 Maryland Avenue",
+    "City, state": "Baltimore, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-skyline-all-white-affair-tickets-1996918289359",
+    "Button says": "",
+    "Top line": "Rooftop",
+    "Details line": "",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_skyline"
+   },
+   {
+    "Show": true,
+    "Event name": "Downroad vs. Uproad: Lovers Meet Vibes",
+    "Date": "Jul 10, 2026",
+    "Starts": "9:30 PM",
+    "Ends": "2:00 AM",
+    "Venue": "",
+    "Street address": "4314 Curtis Avenue",
+    "City, state": "Baltimore, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-downroad-vs-uproad-lovers-meet-vibes-tickets-1991275409353",
+    "Button says": "",
+    "Top line": "Battle",
+    "Details line": "",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_downroad"
+   },
+   {
+    "Show": true,
+    "Event name": "YMCMB vs MMG Night",
+    "Date": "May 29, 2026",
+    "Starts": "10:00 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Sidelines Sports Bar & Grill",
+    "Street address": "105 Chesapeake Center Court",
+    "City, state": "Glen Burnie, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-ymcmb-vs-mmg-night-tickets-1989083321760",
+    "Button says": "",
+    "Top line": "Battle",
+    "Details line": "",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_ymcmb"
+   },
+   {
+    "Show": true,
+    "Event name": "AAC vs Baltimore Pt. 2: R&B vs. Trap",
+    "Date": "May 2, 2026",
+    "Starts": "10:00 PM",
+    "Ends": "2:00 AM",
+    "Venue": "",
+    "Street address": "316 Guilford Avenue",
+    "City, state": "Baltimore, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-aac-vs-baltimore-pt2-rb-vs-trap-tickets-1986485306025",
+    "Button says": "",
+    "Top line": "Battle",
+    "Details line": "",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_aacbal"
+   },
+   {
+    "Show": true,
+    "Event name": "R&B & Vibes / GoGo",
+    "Date": "Apr 17, 2026",
+    "Starts": "10:00 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Sidelines Sports Bar & Grill",
+    "Street address": "105 Chesapeake Center Court",
+    "City, state": "Glen Burnie, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-rb-vibes-gogo-tickets-1986168817399",
+    "Button says": "",
+    "Top line": "R&B & Vibes",
+    "Details line": "",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_gogo"
+   },
+   {
+    "Show": true,
+    "Event name": "R&B & Vibes: Buddy B-Day Bash (All Black)",
+    "Date": "Nov 28, 2025",
+    "Starts": "10:00 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Sidelines Sports Bar & Grill",
+    "Street address": "105 Chesapeake Center Court",
+    "City, state": "Glen Burnie, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-rb-vibes-buddy-b-day-bash-all-black-event-tickets-1954612130499",
+    "Button says": "",
+    "Top line": "R&B & Vibes",
+    "Details line": "",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_buddy"
+   },
+   {
+    "Show": true,
+    "Event name": "R&B & Vibes",
+    "Date": "Aug 23, 2025",
+    "Starts": "9:00 PM",
+    "Ends": "2:00 AM",
+    "Venue": "Vibe",
+    "Street address": "2072 Somerville Road",
+    "City, state": "Annapolis, MD",
+    "Ticket or RSVP link": "https://www.eventbrite.com/e/gvo-sound-presents-rb-vibes-tickets-1515809199119",
+    "Button says": "",
+    "Top line": "R&B & Vibes",
+    "Details line": "",
+    "Tags": "",
+    "Presented by": "",
+    "Hosts": "",
+    "Sounds": "",
+    "Photos": "",
+    "Note under the details": "",
+    "Flyer photo": "f_rbv"
+   }
+  ],
+  "Specials": [
+   {
+    "Show": true,
+    "Special": "Holiday photoshoot special",
+    "Where it shows": "Photo studio",
+    "Price": "$175",
+    "What's included": "1-hour shoot with a GVO photographer, 10 edited photos, 2–5 day turnaround",
+    "Extra time": "$25 per 30 minutes",
+    "Starts": "Nov 23, 2026",
+    "Ends": "Dec 31, 2026",
+    "In pop-up": true,
+    "Photo": "hol_family.jpg",
+    "Square service name": "Holiday Photoshoot Special",
+    "Notes": "To settle before it returns Nov 23: this row says 1 hour, 10 photos, $175. The team form told photographers 30 minutes, 5–10 photos, $150, with $100 to the photographer."
+   },
+   {
+    "Show": true,
+    "Special": "Girls Night Out",
+    "Where it shows": "Recording studio",
+    "Price": "From $799",
+    "What's included": "4 hours for up to 8 guests. Your own engineer to record a song, and a photographer for photos and a recap video.",
+    "Extra time": "$150 per extra hour. Extra guests $40 each.",
+    "Starts": "Jan 1, 2027",
+    "Ends": "",
+    "In pop-up": true,
+    "Photo": "",
+    "Square service name": "Girls Night / Birthday",
+    "Notes": "$200 deposit at booking, balance due 48 hours before. Add-ons: decor $150–$250, food through a partner, soda or mocktail package about $75, extra edited reel $75, song mixed and ready to post $100. Photo: a still from the ad, once it's in the photos folder."
+   }
+  ],
+  "Team": [
+   {
+    "Show": true,
+    "Order": "1",
+    "Name on the site": "Cory McGhee",
+    "Also known as": "",
+    "Role": "Owner / CEO",
+    "Room": "All",
+    "Also works in": "",
+    "Instagram": "@flawlessbreezyy",
+    "Photo": "t_cory",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "2",
+    "Name on the site": "Dym Archives",
+    "Also known as": "",
+    "Role": "Photographer",
+    "Room": "Photo",
+    "Also works in": "",
+    "Instagram": "@dymarchives",
+    "Photo": "t_dym",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "3",
+    "Name on the site": "Smooth",
+    "Also known as": "",
+    "Role": "Photographer",
+    "Room": "Photo",
+    "Also works in": "",
+    "Instagram": "@smoozus",
+    "Photo": "t_smooth",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "4",
+    "Name on the site": "JCX Beats",
+    "Also known as": "",
+    "Role": "Engineer · Producer",
+    "Room": "Recording",
+    "Also works in": "",
+    "Instagram": "@jcxbeats_",
+    "Photo": "t_jcx",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "5",
+    "Name on the site": "Michael Agbeja",
+    "Also known as": "KingMag Prod",
+    "Role": "Photo · Video",
+    "Room": "Photo",
+    "Also works in": "Content",
+    "Instagram": "@kingmagprod",
+    "Photo": "t_mike-v2",
+    "Their own booking link": "https://kingmagproductions.as.me/",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "6",
+    "Name on the site": "Bob Almighty",
+    "Also known as": "",
+    "Role": "Video · Content",
+    "Room": "Content",
+    "Also works in": "",
+    "Instagram": "@bobalmighty",
+    "Photo": "t_bob",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "7",
+    "Name on the site": "ShotByNa",
+    "Also known as": "",
+    "Role": "Photo · Video",
+    "Room": "Photo",
+    "Also works in": "Content",
+    "Instagram": "@shotbyna",
+    "Photo": "t_shotbyna",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "8",
+    "Name on the site": "El (RvreForm)",
+    "Also known as": "",
+    "Role": "Photographer",
+    "Room": "Photo",
+    "Also works in": "Content",
+    "Instagram": "@rvre.form",
+    "Photo": "t_el",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "9",
+    "Name on the site": "Ike",
+    "Also known as": "",
+    "Role": "Sound engineer",
+    "Room": "Recording",
+    "Also works in": "",
+    "Instagram": "",
+    "Photo": "t_ike",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "10",
+    "Name on the site": "AurahBeats",
+    "Also known as": "",
+    "Role": "Sound engineer",
+    "Room": "Recording",
+    "Also works in": "",
+    "Instagram": "@aurahbeats",
+    "Photo": "t_aurah",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "11",
+    "Name on the site": "Spain",
+    "Also known as": "",
+    "Role": "Photographer",
+    "Room": "Photo",
+    "Also works in": "",
+    "Instagram": "@spain_15",
+    "Photo": "t_spain",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "12",
+    "Name on the site": "Nelly AEXO",
+    "Also known as": "",
+    "Role": "Engineer · Producer",
+    "Room": "Recording",
+    "Also works in": "",
+    "Instagram": "@vvsaexo",
+    "Photo": "t_nelly",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "13",
+    "Name on the site": "Boob Black",
+    "Also known as": "",
+    "Role": "Sound engineer",
+    "Room": "Recording",
+    "Also works in": "",
+    "Instagram": "@boobiecaldwell",
+    "Photo": "t_boob",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "14",
+    "Name on the site": "Mooki",
+    "Also known as": "",
+    "Role": "Sound engineer",
+    "Room": "Recording",
+    "Also works in": "",
+    "Instagram": "@mooki2x",
+    "Photo": "",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "15",
+    "Name on the site": "Bryce",
+    "Also known as": "",
+    "Role": "Sound engineer",
+    "Room": "Recording",
+    "Also works in": "",
+    "Instagram": "",
+    "Photo": "",
+    "Their own booking link": "",
+    "Notes": ""
+   },
+   {
+    "Show": true,
+    "Order": "16",
+    "Name on the site": "Skandle",
+    "Also known as": "",
+    "Role": "Video · Content",
+    "Room": "Content",
+    "Also works in": "",
+    "Instagram": "@skandlethetruth",
+    "Photo": "",
+    "Their own booking link": "",
+    "Notes": ""
+   }
+  ],
+  "Hours": [
+   {
+    "Day": "Sunday",
+    "Shop opens": "12:00 PM",
+    "Shop closes": "8:00 PM"
+   },
+   {
+    "Day": "Monday",
+    "Shop opens": "3:30 PM",
+    "Shop closes": "8:00 PM"
+   },
+   {
+    "Day": "Tuesday",
+    "Shop opens": "3:30 PM",
+    "Shop closes": "8:00 PM"
+   },
+   {
+    "Day": "Wednesday",
+    "Shop opens": "3:30 PM",
+    "Shop closes": "8:00 PM"
+   },
+   {
+    "Day": "Thursday",
+    "Shop opens": "3:30 PM",
+    "Shop closes": "8:00 PM"
+   },
+   {
+    "Day": "Friday",
+    "Shop opens": "3:30 PM",
+    "Shop closes": "8:00 PM"
+   },
+   {
+    "Day": "Saturday",
+    "Shop opens": "12:00 PM",
+    "Shop closes": "8:00 PM"
+   }
+  ],
+  "Special dates": [],
+  "Music": [
+   {
+    "Show": true,
+    "Order": "1",
+    "Song or project": "Ride for Me",
+    "Artist": "David Correy & Flawless Breezyy",
+    "Type": "Single",
+    "Cover photo": "c_ride",
+    "Spotify link": "https://open.spotify.com/track/46EFAEtDZauJRc5V4Q11Jc",
+    "Top of the music page": true,
+    "Home page player": false,
+    "Made at GVO for another artist": false,
+    "Apple Music link": "",
+    "YouTube link": ""
+   },
+   {
+    "Show": true,
+    "Order": "2",
+    "Song or project": "I'M FROM THE A!",
+    "Artist": "Flawless Breezyy",
+    "Type": "Single",
+    "Cover photo": "c_froma",
+    "Spotify link": "https://open.spotify.com/album/64zHn9UlzHifFe735UhdYP",
+    "Top of the music page": false,
+    "Home page player": false,
+    "Made at GVO for another artist": false,
+    "Apple Music link": "",
+    "YouTube link": ""
+   },
+   {
+    "Show": true,
+    "Order": "3",
+    "Song or project": "Wont Change",
+    "Artist": "Flawless Breezyy, Only1BamaBoy",
+    "Type": "Single",
+    "Cover photo": "c_wont",
+    "Spotify link": "https://open.spotify.com/album/7xxu9twRBbVzZyFpj8ea5l",
+    "Top of the music page": false,
+    "Home page player": false,
+    "Made at GVO for another artist": false,
+    "Apple Music link": "",
+    "YouTube link": ""
+   },
+   {
+    "Show": true,
+    "Order": "4",
+    "Song or project": "You Said!",
+    "Artist": "Flawless Breezyy, BoobBlack",
+    "Type": "Single",
+    "Cover photo": "c_yousaid",
+    "Spotify link": "https://open.spotify.com/album/4CJvWJFuQVcUW7fgM2h0fP",
+    "Top of the music page": false,
+    "Home page player": false,
+    "Made at GVO for another artist": false,
+    "Apple Music link": "",
+    "YouTube link": ""
+   },
+   {
+    "Show": true,
+    "Order": "5",
+    "Song or project": "Need to know",
+    "Artist": "A. Brooks & Flawless Breezyy",
+    "Type": "Single",
+    "Cover photo": "c_need",
+    "Spotify link": "https://open.spotify.com/album/2DPjHXoZAXKYbiFMDumEOL",
+    "Top of the music page": false,
+    "Home page player": false,
+    "Made at GVO for another artist": false,
+    "Apple Music link": "",
+    "YouTube link": ""
+   },
+   {
+    "Show": true,
+    "Order": "6",
+    "Song or project": "Savage!",
+    "Artist": "Flawless Breezyy",
+    "Type": "Single",
+    "Cover photo": "c_savage",
+    "Spotify link": "https://open.spotify.com/album/0YsngE5Rw4PLRHrnwgVOJz",
+    "Top of the music page": false,
+    "Home page player": false,
+    "Made at GVO for another artist": false,
+    "Apple Music link": "",
+    "YouTube link": ""
+   },
+   {
+    "Show": true,
+    "Order": "7",
+    "Song or project": "SIXTEEN",
+    "Artist": "Flawless Breezyy",
+    "Type": "Project",
+    "Cover photo": "c_sixteen",
+    "Spotify link": "https://open.spotify.com/album/2GjLf9BPCE8ed5Y4JhB5rL",
+    "Top of the music page": false,
+    "Home page player": false,
+    "Made at GVO for another artist": false,
+    "Apple Music link": "",
+    "YouTube link": ""
+   },
+   {
+    "Show": true,
+    "Order": "8",
+    "Song or project": "Holy Father",
+    "Artist": "Mannywellz",
+    "Type": "Small Chops",
+    "Cover photo": "c_holy",
+    "Spotify link": "https://open.spotify.com/track/00vCyoqwYo7JmwjCzDTjyy",
+    "Top of the music page": false,
+    "Home page player": true,
+    "Made at GVO for another artist": true,
+    "Apple Music link": "",
+    "YouTube link": ""
+   }
+  ],
+  "Artists": [
+   {
+    "Show": true,
+    "Order": "1",
+    "Artist": "Flawless Breezyy",
+    "One line about them": "GVO founder",
+    "Photo": "t_cory",
+    "Spotify link": "https://open.spotify.com/artist/5eZfmZxf0hNUuC3GERdI2A",
+    "Apple Music link": "https://music.apple.com/us/artist/1465299968",
+    "YouTube channel": "https://www.youtube.com/@FlawlessBreezyy",
+    "Instagram": "@flawlessbreezyy",
+    "Live at GVO video": "",
+    "Live video title": "",
+    "Songs made at GVO": "",
+    "Album for those songs": ""
+   },
+   {
+    "Show": true,
+    "Order": "2",
+    "Artist": "BoobBlack",
+    "One line about them": "GVO team engineer. Never Change, Broken Heart, Bad with Mooki2x",
+    "Photo": "c_boob",
+    "Spotify link": "https://open.spotify.com/artist/3VwxQRxPn86ZKj3YjqpXVp",
+    "Apple Music link": "https://music.apple.com/us/artist/1438057644",
+    "YouTube channel": "",
+    "Instagram": "@boobiecaldwell",
+    "Live at GVO video": "",
+    "Live video title": "",
+    "Songs made at GVO": "",
+    "Album for those songs": ""
+   },
+   {
+    "Show": true,
+    "Order": "3",
+    "Artist": "A. Brooks",
+    "One line about them": "Need to know, with Flawless Breezyy",
+    "Photo": "c_need",
+    "Spotify link": "https://open.spotify.com/artist/6StxpIJIGQ2lnawter7Tem",
+    "Apple Music link": "",
+    "YouTube channel": "https://www.youtube.com/@a.brooks",
+    "Instagram": "",
+    "Live at GVO video": "",
+    "Live video title": "",
+    "Songs made at GVO": "",
+    "Album for those songs": ""
+   },
+   {
+    "Show": true,
+    "Order": "4",
+    "Artist": "Tmcthedon",
+    "One line about them": "Rap. The Garden, Ep. 7",
+    "Photo": "https://i.scdn.co/image/ab67616100005174e3473c843ec26adb695dcb25",
+    "Spotify link": "https://open.spotify.com/artist/2Oq48y2ccWDR5IepmZnnXH",
+    "Apple Music link": "https://music.apple.com/us/artist/1451364553",
+    "YouTube channel": "https://www.youtube.com/@tmcthedon",
+    "Instagram": "@tmcthedon",
+    "Live at GVO video": "",
+    "Live video title": "",
+    "Songs made at GVO": "",
+    "Album for those songs": ""
+   },
+   {
+    "Show": true,
+    "Order": "5",
+    "Artist": "Young Dylan",
+    "One line about them": "Rap. It's On Me, live at GVO",
+    "Photo": "https://i.scdn.co/image/ab6761610000517460879571f65f9e7df25293dc",
+    "Spotify link": "https://open.spotify.com/artist/3anDcxiJBxxXhrdwZqx7vl",
+    "Apple Music link": "https://music.apple.com/us/artist/1588805724",
+    "YouTube channel": "https://www.youtube.com/@officialyoungdylan953",
+    "Instagram": "@officialyoungdylan",
+    "Live at GVO video": "https://www.youtube.com/watch?v=xMfY35F94r0",
+    "Live video title": "It's On Me",
+    "Songs made at GVO": "",
+    "Album for those songs": ""
+   },
+   {
+    "Show": true,
+    "Order": "6",
+    "Artist": "Mannywellz",
+    "One line about them": "R&B and Afropop",
+    "Photo": "https://i.scdn.co/image/ab6761610000517431aba4501a2e10e383e3e33b",
+    "Spotify link": "https://open.spotify.com/artist/3fP3g1UvspOUHoeT4QUoLL",
+    "Apple Music link": "https://music.apple.com/us/artist/899607814",
+    "YouTube channel": "https://www.youtube.com/@Mannywellzz",
+    "Instagram": "@mannywellz",
+    "Live at GVO video": "",
+    "Live video title": "",
+    "Songs made at GVO": "Holy Father: https://open.spotify.com/track/00vCyoqwYo7JmwjCzDTjyy\nZeze: https://open.spotify.com/track/7tmcpNYsAgxNzKVjITVYsj\nYou Are From God: https://open.spotify.com/track/75g0Gi8OvZSICyl6Ej7yAf\nCry On You: https://open.spotify.com/track/488d0odzx7GHa427jIvnDv",
+    "Album for those songs": "Small Chops"
+   },
+   {
+    "Show": true,
+    "Order": "7",
+    "Artist": "Bob Almighty",
+    "One line about them": "Rap. Laurel, MD",
+    "Photo": "https://i.scdn.co/image/ab6761610000517492c58476109aa45a77b7d269",
+    "Spotify link": "https://open.spotify.com/artist/0J38ffljsVv5PGERCPr0Cv",
+    "Apple Music link": "https://music.apple.com/us/artist/1457789194",
+    "YouTube channel": "https://www.youtube.com/@BobAlmighty",
+    "Instagram": "@bobalmighty",
+    "Live at GVO video": "",
+    "Live video title": "",
+    "Songs made at GVO": "",
+    "Album for those songs": ""
+   }
+  ],
+  "Trips": [
+   {
+    "Show": true,
+    "Kind of trip": "Valentine's cruise",
+    "Place": "Love Sets Sail, Miami, Grand Turk, Bimini",
+    "Country": "Bahamas",
+    "When": "Feb 6–11, 2027",
+    "Last day": "Feb 11, 2027",
+    "One line about it": "Travel insurance, Sea-view stateroom, upgrades on request, Food at 20+ specialty eateries, Basic Wi-Fi",
+    "Instagram post": "https://www.instagram.com/p/DdO6XF3PYcB/",
+    "Upcoming or past": "Upcoming",
+    "Price per person": "$1,009",
+    "More info link": "/travel"
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Next group trip",
+    "Place": "Africa",
+    "Country": "",
+    "When": "Dates coming",
+    "Last day": "",
+    "One line about it": "Sign up for trip details on the travel page.",
+    "Instagram post": "",
+    "Upcoming or past": "Upcoming",
+    "Price per person": "",
+    "More info link": ""
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Birthday trip",
+    "Place": "Puerto Rico",
+    "Country": "Puerto Rico",
+    "When": "Sep 2026",
+    "Last day": "",
+    "One line about it": "A birthday run for two travelers and their crew.",
+    "Instagram post": "https://www.instagram.com/reel/Ddrm_vAT4fm/",
+    "Upcoming or past": "Past",
+    "Price per person": "",
+    "More info link": ""
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Group trip · Part 2",
+    "Place": "Tokyo, Japan",
+    "Country": "Japan",
+    "When": "Sep 2026",
+    "Last day": "",
+    "One line about it": "Tokyo after dark, round two.",
+    "Instagram post": "https://www.instagram.com/reel/Dc7JX4cNj6x/",
+    "Upcoming or past": "Past",
+    "Price per person": "",
+    "More info link": ""
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Group trip · Part 1",
+    "Place": "Tokyo, Japan",
+    "Country": "Japan",
+    "When": "Aug 2026",
+    "Last day": "",
+    "One line about it": "Shinjuku signs, street cars and the first week in Japan.",
+    "Instagram post": "https://www.instagram.com/reel/Dcbav8yJ_Zq/",
+    "Upcoming or past": "Past",
+    "Price per person": "",
+    "More info link": ""
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Quick 2-day stop",
+    "Place": "Hong Kong",
+    "Country": "Hong Kong",
+    "When": "Jul 2026",
+    "Last day": "",
+    "One line about it": "Two days and a lot of double-decker buses.",
+    "Instagram post": "https://www.instagram.com/reel/DbbEbMWt6Hl/",
+    "Upcoming or past": "Past",
+    "Price per person": "",
+    "More info link": ""
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Asia group trip · Part 4",
+    "Place": "Krabi, Thailand",
+    "Country": "Thailand",
+    "When": "May 2026",
+    "Last day": "",
+    "One line about it": "Palm roads and island days, with hosts and guides who live there.",
+    "Instagram post": "https://www.instagram.com/reel/DY5Ngq8N_9T/",
+    "Upcoming or past": "Past",
+    "Price per person": "",
+    "More info link": ""
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Asia group trip",
+    "Place": "South Korea",
+    "Country": "South Korea",
+    "When": "May 2026",
+    "Last day": "",
+    "One line about it": "The Korea photo dump, one full table at a time.",
+    "Instagram post": "https://www.instagram.com/p/DYZmwk0FoBG/",
+    "Upcoming or past": "Past",
+    "Price per person": "",
+    "More info link": ""
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Asia group trip · Part 3",
+    "Place": "Bangkok, Thailand",
+    "Country": "Thailand",
+    "When": "May 2026",
+    "Last day": "",
+    "One line about it": "Temples, river views and Bangkok at full speed.",
+    "Instagram post": "https://www.instagram.com/reel/DX9VnqktCtV/",
+    "Upcoming or past": "Past",
+    "Price per person": "",
+    "More info link": ""
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Asia group trip · Part 1",
+    "Place": "Boracay, Philippines",
+    "Country": "Philippines",
+    "When": "Mar 2026",
+    "Last day": "",
+    "One line about it": "Where the Asia trip started: white sand and clear water.",
+    "Instagram post": "https://www.instagram.com/reel/DWJwUqoN7m1/",
+    "Upcoming or past": "Past",
+    "Price per person": "",
+    "More info link": ""
+   },
+   {
+    "Show": true,
+    "Kind of trip": "Flawless abroad",
+    "Place": "Ibadan and Lagos, Nigeria",
+    "Country": "Nigeria",
+    "When": "Jan 2025",
+    "Last day": "",
+    "One line about it": "The grand opening of New Empire Hotel in Ibadan, and the trip that started the Africa plans.",
+    "Instagram post": "https://www.instagram.com/reel/DEfrQLySHaQ/",
+    "Upcoming or past": "Past",
+    "Price per person": "",
+    "More info link": ""
+   }
+  ],
+  "FAQs": [
+   {
+    "Show": true,
+    "Page": "Recording studio",
+    "Order": "1",
+    "Question": "When can I book?",
+    "Answer": "Any time. The studio runs 24/7 by appointment. Book at least 2 hours before you want to start.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Recording studio",
+    "Order": "2",
+    "Question": "Is mixing included?",
+    "Answer": "Yes. Every recording session includes your engineer and mixing.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Recording studio",
+    "Order": "3",
+    "Question": "Can I book just 1 hour?",
+    "Answer": "Sessions book online from 2 hours. For 1 hour, call or text the studio at (443) 292-6753 and ask. It depends on what the engineers have open.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Recording studio",
+    "Order": "4",
+    "Question": "How do I pay?",
+    "Answer": "You pay the full session price when you book, by card or Google Pay. That holds your time slot. No refunds.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Recording studio",
+    "Order": "5",
+    "Question": "How many people can come?",
+    "Answer": "Up to 5 people per session, including the artist. Everyone waits in reception until your engineer comes to get you.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Recording studio",
+    "Order": "6",
+    "Question": "What happens if I'm late?",
+    "Answer": "Your session starts at the time you booked and ends on time. If nobody is booked after you, you can ask your engineer for more time at the regular rate.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Recording studio",
+    "Order": "7",
+    "Question": "Who keeps my files?",
+    "Answer": "You do. Collect your files before your session ends.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Recording studio",
+    "Order": "8",
+    "Question": "Can I smoke in the studio?",
+    "Answer": "No smoking. Vape pens are fine.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Recording studio",
+    "Order": "9",
+    "Question": "What is the cancellation policy?",
+    "Answer": "Full price is paid up front, and there are no refunds. To switch to another time, call or text (443) 292-6753 no later than 2 hours before your session.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Photo studio",
+    "Order": "1",
+    "Question": "Does the rental include a photographer?",
+    "Answer": "No. Rates are for the room and the gear. Add one of GVO's photographers when you book, or bring your own. GVO photographers set their own rates, paid to them separately.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Photo studio",
+    "Order": "2",
+    "Question": "How many backdrops do I get?",
+    "Answer": "One backdrop color is included. Extra colors cost more.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Photo studio",
+    "Order": "3",
+    "Question": "How fast do I get edited photos?",
+    "Answer": "The holiday special delivers 10 edited photos in 2 to 5 days.",
+    "Holiday season only": true
+   },
+   {
+    "Show": true,
+    "Page": "Photo studio",
+    "Order": "4",
+    "Question": "Can I add time during the shoot?",
+    "Answer": "Extra time on the holiday special is $25 per 30 minutes, when nobody is booked after you.",
+    "Holiday season only": true
+   },
+   {
+    "Show": true,
+    "Page": "Photo studio",
+    "Order": "5",
+    "Question": "What is the cancellation policy?",
+    "Answer": "Full price is paid up front, and there are no refunds. To switch to another time, call or text (443) 292-6753 no later than 2 hours before your session.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Content studio",
+    "Order": "1",
+    "Question": "How is content work priced?",
+    "Answer": "Every project is quoted. Send a request and the team calls you back.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Content studio",
+    "Order": "2",
+    "Question": "Can I record a voiceover here?",
+    "Answer": "Yes. Voiceovers, ads and narration are quoted like any other project. Send a request and the team calls you back.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Content studio",
+    "Order": "3",
+    "Question": "Do I have to use your video team?",
+    "Answer": "No. Bring your own crew, or have GVO's videographers and editors shoot and edit for you.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Content studio",
+    "Order": "4",
+    "Question": "Can you publish the episodes?",
+    "Answer": "The team can launch your show on multiple platforms.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Content studio",
+    "Order": "5",
+    "Question": "What else do you produce?",
+    "Answer": "Social media content and commercials.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Girls Night",
+    "Order": "1",
+    "Question": "How many people can come?",
+    "Answer": "Up to 8 guests are included. Extra guests are $40 each.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Girls Night",
+    "Order": "2",
+    "Question": "How do I pay?",
+    "Answer": "A $200 deposit holds your date when you book. The balance is due 48 hours before the party.",
+    "Holiday season only": false
+   },
+   {
+    "Show": true,
+    "Page": "Girls Night",
+    "Order": "3",
+    "Question": "What do we leave with?",
+    "Answer": "Your song, photos from the night and a recap video.",
+    "Holiday season only": false
+   },
+   {
+    "Show": false,
+    "Page": "Girls Night",
+    "Order": "4",
+    "Question": "Can we change the date?",
+    "Answer": "Cory to confirm: move your party once at no charge with 7 days' notice.",
+    "Holiday season only": false
+   },
+   {
+    "Show": false,
+    "Page": "Girls Night",
+    "Order": "5",
+    "Question": "Can we bring food and drinks?",
+    "Answer": "Cory to confirm: bring your own food, or add a catering package. Drinks policy to come.",
+    "Holiday season only": false
+   }
+  ],
+  "Studio info": [
+   {
+    "Setting": "Booking policy",
+    "Value": "Paid in full when you book. No refunds. Need to switch? Call or text (443) 292-6753 no later than 2 hours before your session.",
+    "Where it shows": "Booking desk, under the price, and the booking confirmation"
+   },
+   {
+    "Setting": "Travel email",
+    "Value": "travel@gvosound.com",
+    "Where it shows": "Travel page, under the trip question form"
+   }
+  ],
+  "Shop extras": [
+   {
+    "Product, as named in Square": "GVO x Ace Distressed Tee",
+    "Badge": "New",
+    "Description": "A distressed tee made with For Aces Only (@ForAcesOnly). Worn in and printed loud, so it looks like you've had it for years.\n\n- Distressed finish\n- GVO x Ace print\n- XS to 2XL\n- 100% cotton\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "Prove A Point Tee",
+    "Badge": "Restocked",
+    "Description": "Don't lose a point trying to prove a point.\n\n- Prove A Point print\n- XS to 3XL\n- 100% cotton\n\nLimited run.\n\nDesigned by Coop, GVO's lead designer (@CooperMcFly)."
+   },
+   {
+    "Product, as named in Square": "World Tour Tee, White",
+    "Badge": "New",
+    "Description": "The signature tee of the studio. Flawless takes GVO everywhere he goes. 27 countries and counting, with a goal of a brand worn around the world. The print carries that map, with the fashion capitals of the world across the shirt.\n\nCut oversized and vintage washed, so it hangs loose and feels broken in from the first wear. Throw it over anything.\n\n- Oversized fit\n- Vintage wash\n- World Tour graphic with the world's fashion capitals\n- Black or White, XS to 4XL\n- 100% cotton\n\nThe oversized cut is the point, so order your usual size for the drape in the photos. Size down for a closer fit. It wears well with the World Tour Tracksuit Pants or the Cozy Pants."
+   },
+   {
+    "Product, as named in Square": "World Tour Tee, Black",
+    "Badge": "Restocked",
+    "Description": "The signature tee of the studio. Flawless takes GVO everywhere he goes. 27 countries and counting, with a goal of a brand worn around the world. The print carries that map, with the fashion capitals of the world across the shirt.\n\nCut oversized and vintage washed, so it hangs loose and feels broken in from the first wear. Throw it over anything.\n\n- Oversized fit\n- Vintage wash\n- World Tour graphic with the world's fashion capitals\n- Black or White, XS to 4XL\n- 100% cotton\n\nThe oversized cut is the point, so order your usual size for the drape in the photos. Size down for a closer fit. It wears well with the World Tour Tracksuit Pants or the Cozy Pants."
+   },
+   {
+    "Product, as named in Square": "GVO Muscle Tee",
+    "Badge": "New",
+    "Description": "No sleeves, big GVO logo on the front, detailed art across the back. Made for warm sessions and for the gym.\n\n- Sleeveless cut\n- GVO logo on the front\n- Full back print\n- XS to 4XL\n- 100% cotton\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "No Art For Today Tee",
+    "Badge": "New",
+    "Description": "A collage tee covered front to back in hand-drawn art and scraps of type. It's the most detailed print on the rack, and it reads different every time you look at it.\n\n- All-over collage print, front and back\n- XS to 4XL\n- 100% cotton\n\nLimited run.\n\nDesigned by Coop, GVO's lead designer (@CooperMcFly)."
+   },
+   {
+    "Product, as named in Square": "Pain Is Temporary Dirtbike Jersey",
+    "Badge": "New",
+    "Description": "A moto jersey made for the street. Black and white, GV★SD down the sleeve, cut big enough to wear over a hoodie. It's built to be noticed.\n\n- Dirtbike-style jersey\n- GV★SD sleeve graphics\n- Bold black and white print, front and back\n- XS to 4XL\n\nLimited run.\n\nDesigned by Coop, GVO's lead designer (@CooperMcFly)."
+   },
+   {
+    "Product, as named in Square": "World Tour Cheetah Hoodie",
+    "Badge": "New",
+    "Description": "The loudest piece in the World Tour line. All-over cheetah print that carries an outfit on its own. Keep everything else simple and let it talk.\n\n- All-over cheetah print\n- Full zip\n- S to 2XL\n- The hoodie the whole crew wore for the Worn at GVO shoot\n\nLimited run.\n\nDesigned by Coop, GVO's lead designer (@CooperMcFly)."
+   },
+   {
+    "Product, as named in Square": "GVO Skater Shorts",
+    "Badge": "New",
+    "Description": "- GVO logo\n- S to 2XL\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "GVO Golf Set, Shorts",
+    "Badge": "New",
+    "Description": "A polo and short made as a pair. Same color, same logo, one easy look from the course to the cookout. Wear the set. Split it when you want to.\n\n- Polo collar with the GVO logo on the chest\n- Drawstring shorts with the GVO logo on the leg\n- Black, Gray or Khaki\n- Shirt and shorts each in S to 2XL\n\nThe shirt and shorts come in the same three colors, so any pairing matches.\n\nThe bottom half of the Golf Set. Pair them with the Golf Set shirt in the same color.\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "GVO Golf Set, Shirt",
+    "Badge": "New",
+    "Description": "A polo and short made as a pair. Same color, same logo, one easy look from the course to the cookout. Wear the set. Split it when you want to.\n\n- Polo collar with the GVO logo on the chest\n- Drawstring shorts with the GVO logo on the leg\n- Black, Gray or Khaki\n- Shirt and shorts each in S to 2XL\n\nThe shirt and shorts come in the same three colors, so any pairing matches.\n\nThe top half of the Golf Set. Pair it with the Golf Set shorts in the same color.\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "The Collective Set, Shirt",
+    "Badge": "New",
+    "Description": "A matching shirt and pant cut as one look. Black or Gray, top to bottom. Put it on and the outfit is finished.\n\n- Shirt and pants in matching colors\n- Black or Gray\n- Shirt and pants each in S to 2XL\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "The Collective Set, Pants",
+    "Badge": "New",
+    "Description": "A matching shirt and pant cut as one look. Black or Gray, top to bottom. Put it on and the outfit is finished.\n\n- Shirt and pants in matching colors\n- Black or Gray\n- Shirt and pants each in S to 2XL\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "Never See The Haters Here! Tee",
+    "Badge": "",
+    "Description": "Phone on airplane mode. Group chat on mute. Haters nowhere in sight. The Vacation tee is for the trip you earned.\n\n- Pink Vacation graphic over a resort scene\n- Never See The Haters Here! across the bottom\n- White tee\n- XS to 3XL\n- 100% cotton\n\nIt started as Flawless's caption on airport pics, and the GVO Travel crew made it a habit. Wear it through the terminal, on the beach, and on the first day back when everybody asks where you went.\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "Music Is A Drug Long Sleeve",
+    "Badge": "",
+    "Description": "For the ones who need music every day. GVO Sound across the back, the line underneath, made by a studio that runs on it 24/7.\n\n- GVO Sound back print with hand-drawn art\n- Music Is A Drug line\n- XS to 2XL\n- 100% cotton\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "No Deadbeats Oversized Tee, Pink",
+    "Badge": "",
+    "Description": "Wear it and you're backing the No Deadbeats Club, Flawless's nonprofit giving underprivileged kids the childhood they deserve. Tee sales help fund the club's yearly Back to School Bash in Annapolis.\n\n- No Deadbeats Club print\n- Oversized fit\n- Pink or Gray, S to 2XL\n- Sales help fund the Back to School Bash\n- 100% cotton\n\nThe Back to School Bash gives families free uniforms and school supplies, and it's seven years running. The club also runs experiences and mentorship for kids, from youth parties to a photography program. The tee is cut oversized, so order your usual size for a loose fit. Follow @no.deadbeats.club for the next event."
+   },
+   {
+    "Product, as named in Square": "No Deadbeats Oversized Tee, Grey",
+    "Badge": "",
+    "Description": "Wear it and you're backing the No Deadbeats Club, Flawless's nonprofit giving underprivileged kids the childhood they deserve. Tee sales help fund the club's yearly Back to School Bash in Annapolis.\n\n- No Deadbeats Club print\n- Oversized fit\n- Pink or Gray, S to 2XL\n- Sales help fund the Back to School Bash\n- 100% cotton\n\nThe Back to School Bash gives families free uniforms and school supplies, and it's seven years running. The club also runs experiences and mentorship for kids, from youth parties to a photography program. The tee is cut oversized, so order your usual size for a loose fit. Follow @no.deadbeats.club for the next event."
+   },
+   {
+    "Product, as named in Square": "World Tour Cozy Hoodie",
+    "Badge": "",
+    "Description": "The set you won't want to take off. A matching hoodie and pant in four colors, made to wear together or apart. Soft enough for the couch. Clean enough for the city.\n\n- Hoodie and pants sold separately\n- Olive, Pink, Navy or Light Blue\n- Both pieces in S to 2XL\n- GVO logo\n\nEach color matches top to bottom, so a set is the hoodie and pants in the same shade."
+   },
+   {
+    "Product, as named in Square": "World Tour Cozy Pants",
+    "Badge": "",
+    "Description": "The set you won't want to take off. A matching hoodie and pant in four colors, made to wear together or apart. Soft enough for the couch. Clean enough for the city.\n\n- Hoodie and pants sold separately\n- Olive, Pink, Navy or Light Blue\n- Both pieces in S to 2XL\n- GVO logo\n\nEach color matches top to bottom, so a set is the hoodie and pants in the same shade."
+   },
+   {
+    "Product, as named in Square": "Worker Jacket",
+    "Badge": "",
+    "Description": "Mas Vida means more life. The jacket started as a collab with Flawless's cousin, who planned to launch Mas Vida as his own brand and later stepped away from it. This run is the only one. When it's gone, it's gone.\n\nA work jacket made for everyday wear. GVO and Mas Vida signed across the chest, a clean zip front, and four colors to build around. Throw it on over a hoodie or a white tee and you're done.\n\n- GVO x Mas Vida logo on the chest\n- Zip front with a zip chest pocket\n- Contrast collar\n- Black, Purple, Tan or Cream, S to XL\n\nThe cut is a classic work jacket, boxy through the body and easy to layer. Each color has its own spin video on the product page, so you can see it turn before you pick."
+   },
+   {
+    "Product, as named in Square": "World Tour Tracksuit Jacket",
+    "Badge": "",
+    "Description": "A full-zip track jacket and a track pant with the World Tour stripe running down the arms and legs. Wear the set for the full look. Break it up with a white tee and the jacket open.\n\n- Full-zip jacket with striped sleeves\n- Track pant with striped legs and World Tour lettering on the leg\n- Jacket in Black or Gray, M to XL\n- Pants in Black, White or Gray, S to XL\n\nThe pieces sell separately, so you can pick your jacket and pant sizes on their own. The jacket runs M to XL only."
+   },
+   {
+    "Product, as named in Square": "World Tour Tracksuit Pants",
+    "Badge": "",
+    "Description": "A full-zip track jacket and a track pant with the World Tour stripe running down the arms and legs. Wear the set for the full look. Break it up with a white tee and the jacket open.\n\n- Full-zip jacket with striped sleeves\n- Track pant with striped legs and World Tour lettering on the leg\n- Jacket in Black or Gray, M to XL\n- Pants in Black, White or Gray, S to XL\n\nThe pieces sell separately, so you can pick your jacket and pant sizes on their own. The jacket runs M to XL only."
+   },
+   {
+    "Product, as named in Square": "GVO Bodysuit",
+    "Badge": "",
+    "Description": "One piece, sculpted seams, the GVO logo low on the hip. It fits close and holds its shape, so it works on its own or under a jacket.\n\n- One-piece bodysuit with contour seams\n- GVO logo on the hip\n- Brown, Grey, Black, Navy, Khaki or Beige\n- S to L\n\nIt shares five colors with the Body Set, so the pieces mix.\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "GVO Body Set, Top",
+    "Badge": "",
+    "Description": "A fitted two-piece in five colors, made to move with you. Wear the top and bottoms together, or pair either half with what you already own.\n\n- Fitted top and bottoms sold separately\n- Brown, Grey, Black, Navy or Beige\n- Each piece in S to L\n- GVO logo\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "GVO Body Set, Bottoms",
+    "Badge": "",
+    "Description": "A fitted two-piece in five colors, made to move with you. Wear the top and bottoms together, or pair either half with what you already own.\n\n- Fitted top and bottoms sold separately\n- Brown, Grey, Black, Navy or Beige\n- Each piece in S to L\n- GVO logo\n\nLimited run."
+   },
+   {
+    "Product, as named in Square": "GVO Beanie",
+    "Badge": "",
+    "Description": "The easiest GVO piece to own. A cuffed knit beanie with the GVO logo on the cuff, in nine colors, at a price that makes it easy to grab two.\n\n- Cuffed knit beanie\n- GVO logo on the cuff\n- Brown, Navy Blue, Black, Olive, Gray, Maroon, Mustard, Tan or Pearl\n- One size"
+   },
+   {
+    "Product, as named in Square": "World Tour GVO Socks",
+    "Badge": "",
+    "Description": "White ribbed crew socks with the GVO World Tour star knit in black on the leg. One size.\n\n$12 a pair. Buy 3 and they drop to $10 each. Buy 5 and they drop to $8 each. The bag and checkout take care of the math."
+   }
+  ],
+  "Campaigns": [
+   {
+    "Show": true,
+    "Order": "1",
+    "Campaign": "Girls Night Out",
+    "Status": "Ready for review",
+    "Tagline": "Sing It. Shoot It. Keep It.",
+    "Summary": "A 4-hour studio party for birthdays and girls nights: the group records a song with a GVO engineer, a photographer shoots the night, and they leave with the recap.",
+    "Offer": "From $799 for 4 hours, up to 8 guests. Engineer, photographer and recap included.",
+    "Add-ons": "Extra guests $40 each, extra hour $150, decor $150–$250, food through a partner, soda or mocktail package about $75, extra edited reel $75, song mixed and ready to post $100.",
+    "Deposit": "$200 at booking. The balance is due 48 hours before the party.",
+    "Runs": "Galentine’s push now through Feb 10 (Galentine’s weekend is Sat Feb 13). After that it runs as the everyday birthday ad.",
+    "Who sees it": "Women 21–45 within about 25 miles of Annapolis.",
+    "Budget": "$15 a day for 14 days to start, about $210. Keep going only if it books.",
+    "Working means": "A booking for every $150 or less in ad spend. One $799 party covers the whole first test.",
+    "Ad 1 video": "girls-night-20s.mp4",
+    "Ad 1 label": "20-second cut",
+    "Ad 1 for": "For people who don’t know GVO yet. This is the main ad.",
+    "Ad 2 video": "girls-night-40s.mp4",
+    "Ad 2 label": "40-second cut",
+    "Ad 2 for": "For people who already follow GVO or visited the site. It tells the whole story, from the party back to the phone call.",
+    "Primary text": "Her birthday. Her song. Book 4 hours at GVO Sound with your own engineer and a photographer, and leave with the song and the recap. Up to 8 guests, from $799.",
+    "Headline": "Girls Night Out at GVO Sound",
+    "Description": "",
+    "Button": "Book now → gvosound.com",
+    "Notes": "Nothing with alcohol is in either cut, on purpose. Ads that show drinking are treated as alcohol ads and get held to stricter rules. At the next party, film a wide shot of the lounge before anything is on the table, a birthday moment, the photographer working, and the group hearing their song back.",
+    "Results": ""
+   },
+   {
+    "Show": true,
+    "Order": "2",
+    "Campaign": "Pain Is Temporary Dirtbike Jersey",
+    "Status": "Ready for review",
+    "Tagline": "Pain is temporary. Pride is forever.",
+    "Summary": "GVO’s first ad: the GV★SD dirt bike jersey, cut down to 10 seconds with no wheelies or burnouts so Meta approves it.",
+    "Offer": "The jersey, $65, sizes XS–4XL. Shop online or pick up free at 109 Gibralter Ave.",
+    "Add-ons": "",
+    "Deposit": "",
+    "Runs": "7 days to start.",
+    "Who sees it": "",
+    "Budget": "$10–15 a day, about $70–105 for the test.",
+    "Working means": "Jersey sales tracked from the ad link. After 7 days, decide whether to spend more.",
+    "Ad 1 video": "jersey-10s.mp4",
+    "Ad 1 label": "10-second cut",
+    "Ad 1 for": "The ad version. The full edit with the stunts still goes up as a regular post.",
+    "Ad 2 video": "",
+    "Ad 2 label": "",
+    "Ad 2 for": "",
+    "Primary text": "Pain is temporary. Pride is forever. The GV★SD dirt bike jersey is out now. Shop online or pull up to 109 Gibralter Ave.",
+    "Headline": "Pain Is Temporary Dirtbike Jersey",
+    "Description": "$65 · Sizes XS–4XL",
+    "Button": "Shop now → gvosound.com/shop/pain-is-temporary-dirtbike-jersey",
+    "Notes": "Meta doesn’t allow ads that show dangerous driving or stunts outside professional or fictional settings, and a rejection on a new ad account can get the account restricted. That’s why the ad is the clean cut.",
+    "Results": ""
+   }
+  ],
+  "Campaign checklist": [
+   {
+    "Campaign": "Girls Night Out",
+    "Item": "Price approved by Cory: $799 for up to 8",
+    "Done": true
+   },
+   {
+    "Campaign": "Girls Night Out",
+    "Item": "Package listed in Square with the $200 deposit and add-ons",
+    "Done": false
+   },
+   {
+    "Campaign": "Girls Night Out",
+    "Item": "Booking link for the package on gvosound.com",
+    "Done": false
+   },
+   {
+    "Campaign": "Girls Night Out",
+    "Item": "Written OK from every woman who appears in the ad",
+    "Done": true
+   },
+   {
+    "Campaign": "Girls Night Out",
+    "Item": "Song confirmed as licensed or a GVO artist’s",
+    "Done": false
+   },
+   {
+    "Campaign": "Girls Night Out",
+    "Item": "A game for the package that isn’t a drinking game",
+    "Done": false
+   },
+   {
+    "Campaign": "Girls Night Out",
+    "Item": "Decide on the $749 early-bird price for parties booked by Jan 31 (needs its own end card)",
+    "Done": false
+   },
+   {
+    "Campaign": "Pain Is Temporary Dirtbike Jersey",
+    "Item": "10-second cut with no stunts",
+    "Done": true
+   },
+   {
+    "Campaign": "Pain Is Temporary Dirtbike Jersey",
+    "Item": "Song confirmed as licensed or a GVO artist’s",
+    "Done": false
+   },
+   {
+    "Campaign": "Pain Is Temporary Dirtbike Jersey",
+    "Item": "Written OK from every rider who appears",
+    "Done": false
+   }
+  ]
+ }
+}
