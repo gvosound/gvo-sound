@@ -71,7 +71,7 @@ export function descHTML(v) {
 
 const ROOM = { all: 'all', photo: 'photo', recording: 'rec', rec: 'rec', content: 'pod', podcast: 'pod' };
 const roomKey = v => ROOM[clean(v).toLowerCase().split(/\s/)[0]] || '';
-const PAGE = { recording: 'recording-studio', photo: 'photo-studio', content: 'content-studio', podcast: 'content-studio' };
+const PAGE = { recording: 'recording-studio', photo: 'photo-studio', content: 'content-studio', podcast: 'content-studio', studio: 'studio-party' };
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
 export function normalize(raw) {
@@ -118,16 +118,26 @@ export function normalize(raw) {
     });
   if (team.length) out.team = team;
 
-  // Music: ticked rows with a cover and a Spotify link, in Order.
+  // Music: ticked rows with a cover and at least one streaming link (Spotify, Apple Music or YouTube), in Order.
+  // Every song plays through its streaming link, so there's no audio file to add.
   let featured = '', hero = '';
+  const spOf = r => clean(r['Spotify link']).match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album)\/(\w{22})/);
+  const amOf = r => (/^https:\/\/music\.apple\.com\//i.test(clean(r['Apple Music link'])) ? clean(r['Apple Music link']) : '');
+  const ytOf = r => (/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(clean(r['YouTube link'])) ? clean(r['YouTube link']) : '');
   // A song needs its cover photo: the music page and the song's own page are built around it.
-  const rel = rows('Music').filter(r => yes(r['Show']) && clean(r['Song or project']) && clean(r['Cover photo']) && /open\.spotify\.com\/(track|album)\/\w+/.test(clean(r['Spotify link'])))
+  const ids = new Set();
+  const rel = rows('Music').filter(r => yes(r['Show']) && clean(r['Song or project']) && clean(r['Cover photo']) && (spOf(r) || amOf(r) || ytOf(r)))
     .sort((a, b) => num(a['Order']) - num(b['Order'])).map(r => {
-      const sp = clean(r['Spotify link']).match(/open\.spotify\.com\/(track|album)\/(\w+)/);
-      const x = { id: slug(r['Song or project']), t: safe(r['Song or project']), a: safe(r['Artist']) };
+      const sp = spOf(r);
+      let id = slug(r['Song or project']) || 'song';
+      while (ids.has(id)) id += '-2';
+      ids.add(id);
+      const x = { id, t: safe(r['Song or project']), a: safe(r['Artist']) };
       const c = photo(r['Cover photo'], photos); if (c) x.c = c;
-      x.k = sp[1]; x.sp = sp[2]; x.tag = safe(r['Type']) || 'Single';
-      if (clean(r['Preview clip'])) x.pv = clean(r['Preview clip']).replace(/[^\w-]/g, '');
+      if (sp) { x.k = sp[1]; x.sp = sp[2]; }
+      if (amOf(r)) x.am = amOf(r);
+      if (ytOf(r)) x.yt = ytOf(r);
+      x.tag = safe(r['Type']) || 'Single';
       if (yes(r['Made at GVO for another artist'])) x.ext = 1;
       if (yes(r['Top of the music page']) && !featured) featured = x.id;
       if (yes(r['Home page player']) && !hero) hero = x.id;
@@ -180,8 +190,63 @@ export function normalize(raw) {
     if (k === 'travel email' && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) info.travelEmail = v.toLowerCase();
   });
   if (Object.keys(info).length) out.info = info;
+
+  // Artists on the music page: ticked rows, in Order. Full links from Spotify, Apple Music and YouTube.
+  const artists = rows('Artists').filter(r => yes(r['Show']) && clean(r['Artist'])).sort((a, b) => num(a['Order']) - num(b['Order'])).map(r => {
+    const a = { n: safe(r['Artist']), r: safe(r['One line about them']) };
+    const sp = clean(r['Spotify link']).match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?artist\/(\w{22})/); if (sp) a.sp = 'artist/' + sp[1];
+    const am = clean(r['Apple Music link']).match(/music\.apple\.com\/.*?\/(\d{5,})(?:[/?#]|$)/); if (am) a.am = am[1];
+    const yt = clean(r['YouTube channel']).match(/youtube\.com\/(@[\w.\-]+)/); if (yt) a.yt = yt[1];
+    const ig = handle(r['Instagram']); if (ig) a.ig = ig;
+    const img = /^https:\/\//i.test(clean(r['Photo'])) ? clean(r['Photo']) : photo(r['Photo'], photos); if (img) a.img = img;
+    const live = clean(r['Live at GVO video']).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    if (live) a.live = { id: live[1], t: safe(r['Live video title']) || 'Live at GVO', s: 'Live performance at GVO' };
+    const songs = clean(r['Songs made at GVO']).split(/\n+/).map(l => {
+      const m = l.match(/^(.*?):\s*https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/(\w{22})/);
+      return m ? [safe(m[1]), m[2]] : null;
+    }).filter(Boolean);
+    if (songs.length) { a.songs = songs; if (clean(r['Album for those songs'])) a.songsFrom = safe(r['Album for those songs']); }
+    return a;
+  });
+  if (artists.length) out.artists = artists;
+
+  // Specials and packages (the Studio Party, the holiday special): read now, shown on the site in a later round.
+  const specials = rows('Specials').filter(r => yes(r['Show']) && clean(r['Special'])).map(r => ({
+    t: safe(r['Special']), where: safe(r['Where it shows']), price: safe(r['Price']), incl: safe(r["What's included"]),
+    extra: safe(r['Extra time']), from: isoDate(r['Starts']), to: isoDate(r['Ends']), popup: yes(r['In pop-up']),
+    img: photo(r['Photo'], photos), square: clean(r['Square service name']),
+  }));
+  if (specials.length) out.specials = specials;
+
+  // Campaigns for the team ad page (/campaigns/). Team-only: never sent to the public page (see publicSite).
+  const STATUS_KEY = { idea: 'idea', 'ready for review': 'review', 'approved, getting set up': 'ready', running: 'running', finished: 'done' };
+  const checks = rows('Campaign checklist');
+  const cids = new Set();
+  const campaigns = rows('Campaigns').filter(r => yes(r['Show']) && clean(r['Campaign'])).sort((a, b) => num(a['Order']) - num(b['Order'])).map(r => {
+    const title = clean(r['Campaign']);
+    let id = slug(title) || 'campaign';
+    while (cids.has(id)) id += '-2';
+    cids.add(id);
+    const file = v => clean(v).replace(/[^\w.\-]/g, '');
+    const ads = [1, 2, 3].map(i => {
+      const f = file(r[`Ad ${i} video`]);
+      return /\.mp4$/i.test(f) ? { file: f, poster: f.replace(/\.mp4$/i, '.jpg'), label: clean(r[`Ad ${i} label`]) || `Ad ${i}`, for: clean(r[`Ad ${i} for`]) } : null;
+    }).filter(Boolean);
+    const pairs = keys => keys.map(k => [k, clean(r[k])]).filter(x => x[1]);
+    return {
+      id, title, tagline: clean(r['Tagline']), status: STATUS_KEY[clean(r['Status']).toLowerCase()] || 'idea', summary: clean(r['Summary']),
+      facts: pairs(['Offer', 'Add-ons', 'Deposit', 'Runs', 'Who sees it', 'Budget', 'Working means']),
+      ads, copy: pairs(['Primary text', 'Headline', 'Description', 'Button']),
+      checks: checks.filter(c => clean(c['Campaign']).toLowerCase() === title.toLowerCase() && clean(c['Item'])).map(c => [clean(c['Item']), yes(c['Done'])]),
+      notes: clean(r['Notes']), results: clean(r['Results']),
+    };
+  });
+  if (campaigns.length) out.campaigns = campaigns;
   return out;
 }
+
+// What the public page and /api/site may see: everything except the team-only campaigns.
+export const publicSite = data => { if (!data) return data; const { campaigns, ...pub } = data; return pub; };
 
 async function readSheet(env) {
   if (!env.FORMS_URL || !env.FORMS_SECRET) return null;
@@ -221,4 +286,4 @@ export async function getSite(env, waitUntil) {
 }
 
 // For the page: a script tag that hands the content to the page before its own code runs.
-export const siteScript = data => data ? `<script>window.GVO_SHEET=${JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, '')}</script>` : '';
+export const siteScript = data => data ? `<script>window.GVO_SHEET=${JSON.stringify(publicSite(data)).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, '')}</script>` : '';

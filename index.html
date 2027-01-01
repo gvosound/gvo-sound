@@ -1840,8 +1840,9 @@ function pickArt(i){$$('.fam [data-art]',main).forEach(c=>c.setAttribute('aria-s
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lsn').hidden){closeListen();return}const c=e.target.closest&&e.target.closest('.fam [data-art]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickArt(+c.dataset.art)}});
 const artLinks=a=>`<span class="art-l">${[a.sp&&ext(SPO+a.sp,'Spotify'),a.am&&ext('https://music.apple.com/us/artist/'+a.am,'Apple Music'),a.yt&&ext('https://www.youtube.com/'+a.yt,'YouTube'),a.ig&&ext('https://www.instagram.com/'+a.ig+'/','Instagram')].filter(Boolean).join('')}</span>`;
 const relById=id=>REL.find(x=>x.id===id);
-const spUrl=x=>SPO+x.k+'/'+x.sp;
-const allUrl=x=>(x.k==='track'?'https://song.link/s/':'https://album.link/s/')+x.sp;
+// A song added in the Sheet may have only an Apple Music or YouTube link: then that link stands in for Spotify's.
+const spUrl=x=>x.sp?SPO+x.k+'/'+x.sp:(x.am||x.yt||'#music');
+const allUrl=x=>x.sp?(x.k==='track'?'https://song.link/s/':'https://album.link/s/')+x.sp:(x.am||x.yt||'#music');
 /* Listen links, checked by hand Nov 2, 2026, keyed by the Spotify id. Apple Music from Apple's own catalog, YouTube
    the artist's official upload, Amazon Music and TIDAL as song.link matched them. A service left out has no match.
    The All platforms button opens a GVO sheet with these; song.link stays as the "More services" fallback. */
@@ -2457,7 +2458,7 @@ function viewTravel(){
     <div class="cruise-p"><div><b>$${c.room.toLocaleString()}</b><small>Per room</small></div><div><b>$${c.pp.toLocaleString()}</b><small>Per person, two to a room</small></div></div>
     <div class="cruise-cols"><div><h3>Included</h3><ul class="incl">${c.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div>
     <div><h3>Bar tab add-ons</h3><ul class="cruise-bar">${c.bar.map(([t,cr])=>`<li><b>$${t} tab</b><span>+ $${cr} credit</span></li>`).join('')}</ul><p class="fine dark-fine">Optional. Add one when you reserve.</p></div></div>
-    <div class="ctas" style="margin:0"><a class="btn btn-lav" href="#plan" data-trip="Valentine's cruise">Reserve a room</a><a class="btn btn-ghost" href="mailto:travel@gvosound.com?subject=Love%20Sets%20Sail%20cruise">Email travel@gvosound.com</a></div>
+    <div class="ctas" style="margin:0"><a class="btn btn-lav" href="#plan" data-trip="Valentine's cruise">Reserve a room</a><a class="btn btn-ghost" href="mailto:${TRAVEL_EMAIL}?subject=Love%20Sets%20Sail%20cruise">Email travel@gvosound.com</a></div>
     <p class="dark-fine" style="margin:0">Spots are limited.</p>
    </div>
   </div>
@@ -2845,6 +2846,7 @@ function cleanUrl(r){const q=qs().toString();const want=urlFor(r,q);if(location.
  const abs='https://gvosound.com'+(want.includes('#')?'/':want.split('?')[0]);const c=$('link[rel="canonical"]');if(c)c.href=abs;const u=$('meta[property="og:url"]');if(u)u.content=abs}
 // Moves to a page the way a link click does, as a new history step.
 function nav(h){const [r0,q]=h.split('?');const r=r0===''?'home':MOVED[r0]||r0;try{history.pushState({gvo:++navIdx},'',urlFor(r,q))}catch(e){location.hash=h;return}if(r!==route)render(r);else{window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});cleanUrl(r)}}
+let renderSeq=0;
 function render(r,opts={}){
  if(r.startsWith('product-')&&SQ.live&&!prodById(r.slice(8))){lost();return}
  cleanup.forEach(f=>f());cleanup=[];
@@ -2852,7 +2854,9 @@ function render(r,opts={}){
  route=r;document.body.dataset.view=r.startsWith('product-')?'product':r.startsWith('music')?'music':r;
  const html=r==='home'?viewHome():ROOMS[r]?viewRoom(r):r==='book'?viewBook():r==='shop'?viewShop():r==='events'?viewEvents():r==='travel'?viewTravel():r.startsWith('music')?viewMusic(r.slice(6)):viewProduct(r.slice(8));
  const y0=!opts.keep?(popNav&&scrollMem[r]!=null?scrollMem[r]:0):null;
- const swap=()=>{main.innerHTML=html;wire(r);if(y0!==null){window.scrollTo({top:y0,behavior:'instant'});if(y0)setTimeout(()=>window.scrollTo({top:y0,behavior:'instant'}),80)}const to=qs().get('to');if(to)setTimeout(()=>{const el=document.getElementById(to);if(el)el.scrollIntoView({behavior:'instant'})},120)};
+ const seq=++renderSeq;
+ // A page change animates, so its swap can run late. If a newer render has started since, this one is stale: skip it.
+ const swap=()=>{if(seq!==renderSeq)return;main.innerHTML=html;wire(r);if(y0!==null){window.scrollTo({top:y0,behavior:'instant'});if(y0)setTimeout(()=>window.scrollTo({top:y0,behavior:'instant'}),80)}const to=qs().get('to');if(to)setTimeout(()=>{const el=document.getElementById(to);if(el)el.scrollIntoView({behavior:'instant'})},120)};
  if(document.startViewTransition&&!reduce&&!opts.first)document.startViewTransition(swap);else swap();
  const m=META[r]||META.home;document.title=m.title;cleanUrl(r);$('#metaDesc').setAttribute('content',m.desc);$('#ldPage').textContent=JSON.stringify(ldFor(r));
  $$('header nav a').forEach(a=>{if((a.dataset.h!=null?'#'+a.dataset.h:a.getAttribute('href'))==='#'+(r.startsWith('product-')?'shop':r.startsWith('music')?'music':r))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -3761,7 +3765,11 @@ function applyExtras(list){list.forEach(p=>{const x=EXTRAS[p.n];if(!x)return;if(
  const put=(arr,list)=>{if(Array.isArray(list)&&list.length){arr.length=0;arr.push(...list)}};
  try{put(EVENTS,S.events)}catch(e){console.warn('sheet events',e)}
  try{put(TEAM,S.team)}catch(e){console.warn('sheet team',e)}
- try{if(S.music&&S.music.rel){put(REL,S.music.rel);metaRel();if(relById(S.music.featured))FEATURED=S.music.featured;if(relById(S.music.hero))HERO_TRACK=S.music.hero}}catch(e){console.warn('sheet music',e)}
+ // A song keeps its page address (and its old preview, for now) when its Spotify id matches one the code knows.
+ try{if(S.music&&S.music.rel){const old=REL.slice();put(REL,S.music.rel.map(x=>{const o=old.find(r=>(x.sp&&r.sp===x.sp)||r.id===x.id);return o?Object.assign({},x,{id:o.id,pv:o.pv}):x}));metaRel();
+  const fid=id=>{const x=S.music.rel.find(r=>r.id===id),o=x&&REL.find(r=>(x.sp&&r.sp===x.sp)||r.t===x.t);return o?o.id:''};
+  const f=fid(S.music.featured),h=fid(S.music.hero);if(relById(f))FEATURED=f;else if(!relById(FEATURED))FEATURED=REL[0].id;if(relById(h))HERO_TRACK=h;else if(!relById(HERO_TRACK))HERO_TRACK=FEATURED}}catch(e){console.warn('sheet music',e)}
+ try{if(Array.isArray(S.artists)&&S.artists.length){const old=ARTISTS.slice();put(ARTISTS,S.artists.map(a=>{const o=old.find(x=>x.n===a.n);return o&&o.cover&&!a.cover?Object.assign({},a,{cover:o.cover}):a}))}}catch(e){console.warn('sheet artists',e)}
  try{if(S.faq)Object.entries(S.faq).forEach(([k,l])=>{if(ROOMS[k]&&l.length)ROOMS[k].faq=l})}catch(e){console.warn('sheet faq',e)}
  try{if(S.shopHrs)Object.assign(SHOP_HRS,S.shopHrs);if(Array.isArray(S.dates))SPECIAL_DATES=S.dates}catch(e){console.warn('sheet hours',e)}
  try{if(S.extras){S.extras.forEach(x=>EXTRAS[x.n]=x);applyExtras(PRODUCTS)}}catch(e){console.warn('sheet extras',e)}

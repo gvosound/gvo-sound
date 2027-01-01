@@ -23,7 +23,7 @@ export const CAMPAIGNS = [
     status: 'review',
     summary: 'A 4-hour studio party for birthdays and girls nights: the group records a song with a GVO engineer, a photographer shoots the night, and they leave with the recap.',
     facts: [
-      ['Offer', 'From $799 for 4 hours, up to 8 guests. Engineer, photographer and recap included.'],
+      ['Offer', 'The Studio Party package: from $799 for 4 hours, up to 8 guests. Engineer, photographer and recap included. Open to everyone; this ad speaks to girls nights and birthdays.'],
       ['Add-ons', 'Extra guests $40 each, extra hour $150, decor $150–$250, food through a partner, soda or mocktail package about $75, extra edited reel $75, song mixed and ready to post $100.'],
       ['Deposit', '$200 at booking. The balance is due 48 hours before the party.'],
       ['Runs', 'Galentine’s push now through Feb 10 (Galentine’s weekend is Sat Feb 13). After that it runs as the everyday birthday ad.'],
@@ -42,7 +42,7 @@ export const CAMPAIGNS = [
     ],
     checks: [
       ['Price approved by Cory: $799 for up to 8', true],
-      ['Package listed in Square with the $200 deposit and add-ons', false],
+      ['Studio Party listed in Square with the $200 deposit and add-ons', false],
       ['Booking link for the package on gvosound.com', false],
       ['Written OK from every woman who appears in the ad', true],
       ['Song confirmed as licensed or a GVO artist’s', false],
