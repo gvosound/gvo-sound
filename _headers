@@ -28,3 +28,11 @@
 # Developer notes: readable, never in search
 /docs/*
   X-Robots-Tag: noindex, nofollow
+
+# Team ad campaign page: never in search
+/campaigns/*
+  X-Robots-Tag: noindex, nofollow
+
+/campaigns/media/*
+  Cache-Control: public, max-age=86400
+  X-Robots-Tag: noindex, nofollow

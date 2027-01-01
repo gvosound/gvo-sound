@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>GVO ad campaigns · Team only</title>
+<meta property="og:title" content="GVO ad campaigns">
+<meta property="og:description" content="Team only. Watch the ads, read the plan, leave your take.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f2f5;--surface:#fff;--fg:#17151c;--muted:#615d6b;--line:#dcd9e2;--accent:#5b2a86;--ok:#1f6b45;--warn:#9a5a00;--bad:#a3262a;--onaccent:#fff;--field:#fff;
+--display:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#131117;--surface:#1c1a22;--fg:#efedf3;--muted:#a19cab;--line:#2f2c37;--accent:#c3a4ea;--ok:#6cc596;--warn:#e3a54a;--bad:#ef7b7f;--onaccent:#17151c;--field:#15131a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--display);overflow-wrap:anywhere}
+img,video{max-width:100%;display:block}
+[hidden]{display:none!important}
+p,li,dd{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left));display:grid;gap:36px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:grid;gap:12px;max-width:66ch}
+h1{font-size:clamp(30px,6vw,48px)}
+.lead{margin:0;color:var(--muted)}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left)));padding:0 max(16px,env(safe-area-inset-left));display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;font-size:14px}
+nav.jump a{flex:none;color:var(--fg);text-decoration:none;padding:12px 0;min-height:44px;border-bottom:2px solid transparent}
+nav.jump a:hover,nav.jump a:focus-visible{border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:22px;scroll-margin-top:60px}
+.head{display:grid;gap:6px}
+.status{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.status[data-s="running"],.status[data-s="ready"]{color:var(--ok)}
+.status[data-s="done"]{color:var(--muted)}
+.status[data-s="idea"]{color:var(--accent)}
+h2{font-size:clamp(24px,4vw,34px)}
+.tag{margin:0;color:var(--accent);font-weight:700}
+.summary{margin:0;max-width:66ch}
+.approved{margin:0;font-size:14px;color:var(--ok)}
+.approved:empty{display:none}
+.tocomments{font-size:15px;font-weight:500;justify-self:start;padding:10px 0;min-height:44px}
+.copyline{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.copyline dd{grid-column:1/-1}
+.cp{font:inherit;font-size:14px;font-weight:500;min-height:36px;padding:6px 12px;background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:8px;justify-self:end}
+.cp[data-done]{color:var(--ok)}
+.thread{scroll-margin-top:60px}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+@media (min-width:700px){.ads{grid-template-columns:repeat(auto-fill,minmax(180px,230px));gap:18px}}
+.ad{display:grid;gap:8px;align-content:start}
+.ad video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000}
+.ad b{font-size:15px}
+.ad span{font-size:14px;color:var(--muted)}
+.two{display:grid;gap:22px}
+@media (min-width:860px){.two{grid-template-columns:1.15fr 1fr;align-items:start}}
+h3{font-size:18px;margin-bottom:10px}
+dl{margin:0;display:grid;gap:10px}
+dl div{display:grid;gap:2px}
+dt{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+dd{margin:0}
+.copy{background:var(--bg);border-radius:10px;padding:14px 16px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start}
+.checks li::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:4px;border:2px solid var(--muted)}
+.checks li.done{color:var(--muted)}
+.checks li.done::before{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--surface)}
+.note{margin:0;color:var(--muted);font-size:15px}
+/* Comments */
+.thread{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.comments{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.comments li{display:grid;gap:2px;padding-left:14px;border-left:3px solid var(--line)}
+.comments li[data-take="Approve"]{border-left-color:var(--ok)}
+.comments li[data-take="Needs changes"]{border-left-color:var(--warn)}
+.comments li[data-take="Question"]{border-left-color:var(--accent)}
+.who{font-size:14px;color:var(--muted)}
+.who strong{color:var(--fg);font-weight:700}
+.kind{font-weight:700}
+.kind[data-take="Approve"]{color:var(--ok)}.kind[data-take="Needs changes"]{color:var(--warn)}.kind[data-take="Question"]{color:var(--accent)}
+.comments p{margin:0}
+.empty{margin:0;color:var(--muted);font-size:15px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.req{color:var(--bad)}
+input,textarea,select{font:inherit;font-size:16px;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.takes label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.takes{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.takes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.takes legend{font-size:14px;font-weight:500;margin-bottom:4px;padding:0}
+.takes label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;font-weight:500}
+.takes input{position:absolute;opacity:0;width:1px;height:1px}
+.takes label:has(input:checked){border-color:var(--accent);background:var(--accent);color:var(--onaccent)}
+.row2{display:grid;gap:12px}
+@media (min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:8px;padding:12px 18px;min-height:46px;background:var(--accent);color:var(--onaccent);cursor:pointer;justify-self:start}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{margin:0;font-size:14px}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Gate */
+.gate{max-width:440px}
+.gate form{margin-top:6px}
+/* Ideas */
+.ideas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ideas li{background:var(--bg);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.ideas b{font-size:17px}
+.ideas p{margin:0}
+.ideas .who{margin-top:2px}
+details.how{font-size:15px;color:var(--muted)}
+details.how summary{cursor:pointer;color:var(--fg);font-weight:500}
+details.how p{margin:8px 0 0}
+footer{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+.by{display:inline-flex;align-items:center;gap:6px}
+.by img{height:14px;width:auto}
+.by img{filter:invert(1) brightness(.3)}
+@media (prefers-color-scheme:dark){.by img{filter:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span class="eyebrow">GVO Sound · Team only</span>
+    <h1>Ad campaigns</h1>
+    <p class="lead">Every ad GVO is planning or running, in one place. Watch the ads, read the plan, and leave your take under each one. Comments go to the studio and to Siani.</p>
+  </header>
+
+  <section class="gate" id="gate" hidden>
+    <h2>Enter the team code</h2>
+    <p class="lead" id="gateMsg">Cory or Siani can give it to you.</p>
+    <form id="gateForm" novalidate>
+      <label>Team code <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <button type="submit">Open campaigns</button>
+    </form>
+  </section>
+
+  <p class="empty" id="loading">Loading campaigns…</p>
+
+  <div id="app" hidden>
+    <nav class="jump" id="jump" aria-label="Campaigns"></nav>
+    <div id="list" style="display:grid;gap:28px;margin-top:24px"></div>
+
+    <section class="card" id="ideas" style="margin-top:28px">
+      <div class="head">
+        <span class="status" data-s="idea">Open to everyone on the team</span>
+        <h2>Pitch a campaign</h2>
+        <p class="summary">Got an idea for an ad, a package or a promo? Put it here. The good ones get a plan, a budget and a spot on this page.</p>
+      </div>
+      <ul class="ideas" id="ideaList"></ul>
+      <form id="ideaForm" novalidate>
+        <div class="row2">
+          <label><span>Your name <span class="req" aria-hidden="true">*</span></span><input name="name" autocomplete="name" required></label>
+          <label><span>Name the idea <span class="req" aria-hidden="true">*</span></span><input name="title" placeholder="Valentine’s couples session" required></label>
+        </div>
+        <label><span>What it’s for <span class="req" aria-hidden="true">*</span></span><input name="goal" placeholder="Fill weeknights in February" required></label>
+        <div class="row2">
+          <label>The offer<input name="offer" placeholder="2 hours, song and photos, $299"></label>
+          <label>When it would run<input name="when" placeholder="Feb 1–14"></label>
+        </div>
+        <label>Anything else<textarea name="notes" placeholder="Who it’s for, footage we already have, who’d shoot it"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Leave empty <input name="hp" tabindex="-1" autocomplete="off"></label></div>
+        <p class="note"><span class="req">*</span> Required</p>
+        <button type="submit">Send the idea</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <details class="how" style="margin-top:28px">
+      <summary>How this page works</summary>
+      <p>Campaigns are added by Siani. Comments and ideas save to the GVO form sheet, in the Campaign comments and Campaign ideas tabs, and email the studio and Siani. To take one off this page, delete its row in the sheet. Only people with the team code can open this page, and search engines never list it.</p>
+    </details>
+  </div>
+
+  <footer>
+    <span>GVO Sound LLC · 109 Gibralter Ave, Annapolis, MD</span>
+    <span class="by">Site by <img src="/img/siani-creates.png" alt="Siani Creates" width="37" height="14"></span>
+  </footer>
+</main>
+
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const CODE_KEY = 'gvo-campaigns-code', NAME_KEY = 'gvo-campaigns-name';
+const opened = Date.now();
+
+// A link with ?code=... opens the page straight away, then the code comes off the address bar.
+const u = new URL(location.href);
+if (u.searchParams.get('code')) {
+  store.set(CODE_KEY, u.searchParams.get('code').trim());
+  u.searchParams.delete('code');
+  history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+}
+
+let data = null;
+const when = iso => {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+};
+
+async function load() {
+  const code = store.get(CODE_KEY);
+  if (!code) return showGate();
+  $('#loading').hidden = false;
+  let r, j = {};
+  try { r = await fetch('/api/campaigns', { headers: { 'X-Team-Code': code } }); j = await r.json(); } catch (e) { j = { error: 'Couldn’t reach the site. Check your connection and reload.' }; }
+  $('#loading').hidden = true;
+  if (!j.ok) return showGate(j.error, j.code === 'CODE');
+  data = j;
+  $('#gate').hidden = true;
+  render();
+}
+
+function showGate(msg, wrong) {
+  $('#loading').hidden = true;
+  $('#app').hidden = true;
+  $('#gate').hidden = false;
+  if (msg) $('#gateMsg').textContent = msg;
+  if (wrong) store.set(CODE_KEY, '');
+  $('#code').focus();
+}
+
+$('#gateForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('#code').value.trim();
+  if (!v) { $('#gateMsg').textContent = 'Type the team code first.'; return; }
+  store.set(CODE_KEY, v);
+  load();
+});
+
+function takesFor(id) { return (data.comments || []).filter(c => c.campaign === id); }
+
+function commentHTML(c) {
+  const kind = c.take && c.take !== 'Comment' ? `<span class="kind" data-take="${esc(c.take)}">${c.take === 'Approve' ? 'Approved' : esc(c.take)}</span> · ` : '';
+  return `<li data-take="${esc(c.take)}"><span class="who">${kind}<strong>${esc(c.name)}</strong> · ${esc(when(c.received))}</span>${c.comment ? `<p>${esc(c.comment)}</p>` : ''}</li>`;
+}
+
+function approvedLine(id) {
+  const names = [...new Set(takesFor(id).filter(c => c.take === 'Approve').map(c => c.name))];
+  return names.length ? `Approved by ${names.map(esc).join(', ')}` : '';
+}
+
+function render() {
+  const { campaigns, status, takes } = data;
+  $('#jump').innerHTML = campaigns.map(c => `<a href="#${c.id}">${esc(c.title)}</a>`).join('') + '<a href="#ideas">Pitch a campaign</a>';
+  const name = esc(store.get(NAME_KEY));
+  $('#list').innerHTML = campaigns.map(c => {
+    const list = takesFor(c.id);
+    return `<article class="card" id="${c.id}">
+      <div class="head">
+        <span class="status" data-s="${c.status}">${esc(status[c.status] || c.status)}</span>
+        <h2>${esc(c.title)}</h2>
+        ${c.tagline ? `<p class="tag">${esc(c.tagline)}</p>` : ''}
+        <p class="summary">${esc(c.summary)}</p>
+        <p class="approved" data-approved="${c.id}">${approvedLine(c.id)}</p>
+        <a class="tocomments" href="#c-${c.id}" data-count="${c.id}">${list.length ? `Read ${list.length} comment${list.length > 1 ? 's' : ''} or add yours` : 'Leave a comment'}</a>
+      </div>
+      <div class="ads">${c.ads.map(a => `<figure class="ad" style="margin:0">
+        <video src="/campaigns/media/${esc(a.file)}" poster="/campaigns/media/${esc(a.poster)}" controls playsinline preload="none" aria-label="${esc(c.title)}, ${esc(a.label)}"></video>
+        <figcaption style="display:grid;gap:2px"><b>${esc(a.label)}</b><span>${esc(a.for)}</span></figcaption></figure>`).join('')}</div>
+      <div class="two">
+        <div><h3>The plan</h3><dl>${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+        <div style="display:grid;gap:22px">
+          <div><h3>Ad copy</h3><dl class="copy">${c.copy.map(([k, v]) => `<div class="copyline"><dt>${esc(k)}</dt><button type="button" class="cp" data-copy="${esc(v)}" aria-label="Copy the ${esc(k.toLowerCase())}">Copy</button><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+          <div><h3>Before it runs</h3><ul class="checks">${c.checks.map(([t, d]) => `<li class="${d ? 'done' : ''}"><span><span class="sr">${d ? 'Done: ' : 'Not done: '}</span>${esc(t)}</span></li>`).join('')}</ul></div>
+        </div>
+      </div>
+      ${c.notes ? `<p class="note">${esc(c.notes)}</p>` : ''}
+      ${c.results ? `<div><h3>Results</h3><p class="summary">${esc(c.results)}</p></div>` : ''}
+      <div class="thread" id="c-${c.id}">
+        <h3 style="margin:0">Team comments${list.length ? ` (${list.length})` : ''}</h3>
+        <ul class="comments" data-list="${c.id}">${list.length ? list.map(commentHTML).join('') : ''}</ul>
+        ${list.length ? '' : `<p class="empty" data-none="${c.id}">No comments yet. ${data.comments === null ? 'Comments couldn’t load right now. Reload in a minute.' : 'Be the first.'}</p>`}
+        <form data-campaign="${c.id}" novalidate>
+          <fieldset class="takes"><legend>What kind of note?</legend>
+            ${takes.map((t, i) => `<label><input type="radio" name="take" value="${esc(t)}"${i === 0 ? ' checked' : ''}>${t === 'Approve' ? 'I approve' : esc(t)}</label>`).join('')}
+          </fieldset>
+          <label>Your comment<textarea name="comment" placeholder="What works, what to change, what’s missing"></textarea></label>
+          <label><span>Your name <span class="req" aria-hidden="true">*</span></span><input name="name" autocomplete="name" value="${name}" required></label>
+          <div class="hp" aria-hidden="true"><label>Leave empty <input name="hp" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit">Post comment</button>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('form[data-campaign]').forEach(f => f.addEventListener('submit', sendComment));
+  document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', async () => {
+    const v = b.dataset.copy;
+    try { await navigator.clipboard.writeText(v); }
+    catch (e) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (x) {} t.remove(); }
+    b.textContent = 'Copied'; b.dataset.done = '1';
+    setTimeout(() => { b.textContent = 'Copy'; delete b.dataset.done; }, 1800);
+  }));
+  renderIdeas();
+  $('#app').hidden = false;
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+}
+
+function renderIdeas() {
+  const ideas = data.ideas || [];
+  $('#ideaList').innerHTML = ideas.slice().reverse().map(i => `<li><b>${esc(i.title)}</b><p>${esc(i.goal)}</p>
+    ${i.offer ? `<p><span class="who">Offer:</span> ${esc(i.offer)}</p>` : ''}${i.when ? `<p><span class="who">When:</span> ${esc(i.when)}</p>` : ''}
+    ${i.notes ? `<p>${esc(i.notes)}</p>` : ''}<span class="who"><strong>${esc(i.name)}</strong> · ${esc(when(i.received))}</span></li>`).join('');
+  const nm = $('#ideaForm [name=name]');
+  if (!nm.value) nm.value = store.get(NAME_KEY);
+}
+
+async function post(kind, fields, form) {
+  const btn = form.querySelector('button'), msg = form.querySelector('.msg');
+  btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
+  let j = {};
+  try {
+    const r = await fetch('/api/campaigns', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Team-Code': store.get(CODE_KEY) },
+      body: JSON.stringify({ kind, fields, hp: form.querySelector('[name=hp]').value, t: Date.now() - opened }) });
+    j = await r.json();
+  } catch (e) { j = { error: 'That didn’t send. Check your connection and try again.' }; }
+  btn.disabled = false;
+  if (!j.ok) { msg.className = 'msg err'; msg.textContent = j.error || 'That didn’t send. Try again.'; if (j.code === 'CODE') showGate(j.error, true); return null; }
+  store.set(NAME_KEY, fields.name);
+  document.querySelectorAll('input[name=name]').forEach(i => { if (!i.value) i.value = fields.name; });
+  return j.saved;
+}
+
+async function sendComment(e) {
+  e.preventDefault();
+  const form = e.currentTarget, id = form.dataset.campaign, msg = form.querySelector('.msg');
+  const fields = { campaign: id, take: (form.querySelector('[name=take]:checked') || {}).value || 'Comment', comment: form.elements.comment.value.trim(), name: form.elements.name.value.trim() };
+  if (!fields.name) { msg.className = 'msg err'; msg.textContent = 'Add your name so the team knows who said it.'; form.elements.name.focus(); return; }
+  if (!fields.comment && fields.take !== 'Approve') { msg.className = 'msg err'; msg.textContent = 'Write your comment first.'; form.elements.comment.focus(); return; }
+  const saved = await post('comment', fields, form);
+  if (!saved) return;
+  data.comments = (data.comments || []).concat([saved]);
+  const ul = document.querySelector(`[data-list="${id}"]`);
+  ul.insertAdjacentHTML('beforeend', commentHTML(saved));
+  const none = document.querySelector(`[data-none="${id}"]`); if (none) none.remove();
+  document.querySelector(`[data-approved="${id}"]`).textContent = approvedLine(id);
+  const n = takesFor(id).length, cnt = document.querySelector(`[data-count="${id}"]`);
+  if (cnt) cnt.textContent = `Read ${n} comment${n > 1 ? 's' : ''} or add yours`;
+  form.elements.comment.value = '';
+  form.querySelector('[name=take]').checked = true;
+  msg.className = 'msg ok'; msg.textContent = 'Posted. The studio and Siani got an email.';
+}
+
+$('#ideaForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.currentTarget, msg = form.querySelector('.msg');
+  const fields = Object.fromEntries(['name', 'title', 'goal', 'offer', 'when', 'notes'].map(k => [k, form.elements[k].value.trim()]));
+  const miss = ['name', 'title', 'goal'].find(k => !fields[k]);
+  if (miss) { msg.className = 'msg err'; msg.textContent = { name: 'Add your name.', title: 'Give the idea a short name.', goal: 'Say what the campaign is for.' }[miss]; form.elements[miss].focus(); return; }
+  const saved = await post('idea', fields, form);
+  if (!saved) return;
+  data.ideas = (data.ideas || []).concat([saved]);
+  ['title', 'goal', 'offer', 'when', 'notes'].forEach(k => { form.elements[k].value = ''; });
+  renderIdeas();
+  msg.className = 'msg ok'; msg.textContent = 'Sent. It’s on the list above, and the studio and Siani got an email.';
+});
+
+load();
+})();
+</script>
+</body>
+</html>

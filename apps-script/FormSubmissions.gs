@@ -1,5 +1,7 @@
 // SETUP FOR THIS VERSION: after pasting it, Deploy > Manage deployments > edit > Version: New version.
-// (Adds the Team info tab for /team/. The tab makes itself on the first answer, and new questions on that
+// (Jan 2027: adds the Campaign comments and Campaign ideas tabs for the team ad page at /campaigns/.
+// Both tabs make themselves on the first comment or idea. Nothing to run.)
+// (Earlier: adds the Team info tab for /team/. The tab makes itself on the first answer, and new questions on that
 // form add their own columns, so this script doesn't need a new version when the form changes. setupReviews only if never run.)
 /**
  * GVO Website Form Submissions: receives each form from gvosound.com, adds a row to the right tab,
@@ -48,7 +50,14 @@ const FORMS = {
   // Team info (/team/): columns come with each answer from functions/_lib/team-form.js, so new questions
   // add their own column. Nothing to change here when the form changes.
   team:   { tab: 'Team info',         label: 'Team info',              cols: [], dynamic: true },
+  // Team ad campaign page (/campaigns/): comments under each campaign, and new campaign ideas.
+  comment: { tab: 'Campaign comments', label: 'Campaign comment',      cols: ['campaign', 'title', 'name', 'take', 'comment'],
+             heads: ['Campaign ID', 'Campaign', 'From', 'Type', 'Comment'] },
+  idea:    { tab: 'Campaign ideas',    label: 'Campaign idea',         cols: ['name', 'title', 'goal', 'offer', 'when', 'notes'],
+             heads: ['From', 'Idea', 'What it’s for', 'Offer', 'When', 'Notes'] },
 };
+// Forms whose alert also goes to Siani.
+const SIANI_TOO = ['review', 'comment', 'idea'];
 // Review answers also go to Siani, who updates the site from them.
 const REVIEW_TO = 'sianibutler@gmail.com';
 // Status column to start as "New", by tab (1-based column number), so new rows stand out.
@@ -63,7 +72,8 @@ const LABELS = { name: 'Name', phone: 'Phone', email: 'Email', type: 'Type', det
   extras: 'Extra costs', deposit: 'Deposit', location: 'Location and event rates', payment: 'Gets paid by',
   holiday: 'Holiday special', holidaynotes: 'Holiday availability', days: 'Usually free', notice: 'Notice needed',
   monthly: 'GVO shoots a month', listing: 'On gvosound.com', contactby: 'Clients reach them by', booking: 'Booking link',
-  public: 'Contact info public', usage: 'GVO can use photos', credit: 'Credit as' };
+  public: 'Contact info public', usage: 'GVO can use photos', credit: 'Credit as',
+  campaign: 'Campaign ID', take: 'Type', comment: 'Comment', goal: 'What it’s for', offer: 'Offer' };
 
 function doPost(e) {
   let body;
@@ -72,6 +82,7 @@ function doPost(e) {
   if (!secret || body.secret !== secret) return out({ ok: false, error: 'forbidden' });
   if (body.action === 'social') return out(social(body));
   if (body.action === 'reviews') return out(reviews());
+  if (body.action === 'campaigns') return out(campaignNotes());
   const form = FORMS[body.form];
   if (!form) return out({ ok: false, error: 'unknown form' });
   const f = body.fields || {};
@@ -98,9 +109,11 @@ function doPost(e) {
   }
 
   try {
-    const who = body.form === 'review' ? (f.who || 'Cory') + ' on ' + f.item : (f.name || f.artist || f.contact || 'Someone');
+    const who = body.form === 'review' ? (f.who || 'Cory') + ' on ' + f.item
+      : body.form === 'comment' ? (f.name || 'Someone') + ' on ' + (f.title || f.campaign)
+      : (f.name || f.artist || f.contact || 'Someone');
     const lines = form.dynamic && Array.isArray(body.columns) ? body.columns.filter(c => f[c[0]]).map(c => c[1] + ': ' + f[c[0]])
-      : form.cols.filter(k => f[k]).map(k => LABELS[k] + ': ' + f[k]);
+      : form.cols.map((k, i) => [k, form.heads ? form.heads[i] : LABELS[k]]).filter(c => f[c[0]]).map(c => c[1] + ': ' + f[c[0]]);
     const url = SpreadsheetApp.getActive().getUrl() + '#gid=' + SpreadsheetApp.getActive().getSheetByName(form.tab).getSheetId();
     const opts = { name: 'GVO Sound website' };
     if (f.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) opts.replyTo = f.email;
@@ -108,7 +121,7 @@ function doPost(e) {
     // and the GVO Gmail are accepted; anything else falls back to the Gmail.
     const ok = a => /^[^\s@,]+@gvosound\.com$/i.test(a) || a === ALERT_TO;
     const routed = Array.isArray(body.alertTo) ? body.alertTo.map(String).filter(ok).slice(0, 5) : [];
-    const to = body.form === 'review' ? ALERT_TO + ',' + REVIEW_TO : (routed.length ? routed.join(',') : ALERT_TO);
+    const to = SIANI_TOO.indexOf(body.form) >= 0 ? ALERT_TO + ',' + REVIEW_TO : (routed.length ? routed.join(',') : ALERT_TO);
     MailApp.sendEmail(to, `${form.label}: ${who}`,
       `${form.label} from gvosound.com\n\n${lines.join('\n')}\n\nRow ${row} in "${form.tab}": ${url}\n` +
       (opts.replyTo ? '\nReply to this email to answer them.' : ''), opts);
@@ -131,7 +144,7 @@ function makeTab(form, columns) {
     head.setValues([['Received'].concat(cols.map(c => c[1]))]).setFontWeight('bold');
     head.setNotes([[''].concat(cols.map(c => c[0]))]);
   } else {
-    sh.getRange(2, 1, 1, form.cols.length + 1).setValues([['Received'].concat(form.cols.map(k => LABELS[k] || k))]).setFontWeight('bold');
+    sh.getRange(2, 1, 1, form.cols.length + 1).setValues([['Received'].concat(form.heads || form.cols.map(k => LABELS[k] || k))]).setFontWeight('bold');
   }
   sh.setFrozenRows(2);
   return sh;
@@ -310,6 +323,24 @@ function setupReviews() {
   sh.setColumnWidth(5, 80); sh.setColumnWidth(6, 260); sh.setColumnWidth(7, 100); sh.setColumnWidth(8, 60);
   sh.getRange(2, 1, ROWS + 1, 8).setVerticalAlignment('top');
   console.log('Reviews tab made with ' + seed.length + ' reviews, all ticked.');
+}
+
+// The team campaign page reads its comments and ideas back. Rows start on row 3 (title, then headers).
+// Delete a row in the sheet to take a comment or idea off the page.
+function campaignNotes() {
+  const ss = SpreadsheetApp.getActive();
+  const rows = (tab, keys) => {
+    const sh = ss.getSheetByName(tab);
+    if (!sh || sh.getLastRow() < 3) return [];
+    return sh.getRange(3, 1, sh.getLastRow() - 2, keys.length + 1).getValues()
+      .filter(r => r.slice(1).some(v => v !== ''))
+      .map(r => {
+        const o = { received: r[0] instanceof Date ? r[0].toISOString() : String(r[0]) };
+        keys.forEach((k, i) => { o[k] = String(r[i + 1]).replace(/^'/, ''); });
+        return o;
+      });
+  };
+  return { ok: true, comments: rows(FORMS.comment.tab, FORMS.comment.cols), ideas: rows(FORMS.idea.tab, FORMS.idea.cols) };
 }
 
 function doGet() { return out({ ok: true, service: 'GVO form submissions' }); }

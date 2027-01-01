@@ -45,9 +45,10 @@ Texts:  functions/_lib/sms.js ──► Twilio (one text per booking, from the t
 | `legal-src/build.py` | Builds `privacy.html`, `terms.html`, `sms-alerts.html` and `accessibility.html` (the accessibility statement, WCAG 2.2 AA). Run `python3 legal-src/build.py` after editing. Every page's footer opens with the accessibility bar linking to the statement. Before pushing changes, run axe-core (wcag2a, wcag2aa, wcag21aa, wcag22aa) on every page and keep the statement's "What's built in" list true |
 | `review/` | The team-only shop photo review page at `/review/` (noindex in `_headers`) |
 | `team/` | The team info form at `/team/` for photographers and videographers (noindex; `/photographers/` redirects here). Draws itself from `functions/_lib/team-form.js` via `GET /api/form?schema=team`; posts form `team`; rows land on the Team info tab, which adds a column for any new question. To change the form, edit `team-form.js` only |
+| `campaigns/` | The team-only ad campaign page at `/campaigns/` (noindex). Locked by the team code (`CAMPAIGNS_CODE` secret); a link with `?code=` opens it. Campaigns live in `functions/_lib/campaigns.js` (add one there, videos in `campaigns/media/`). `GET/POST /api/campaigns` serves them and saves comments and ideas to the Campaign comments and Campaign ideas tabs, which also email the GVO Gmail and Siani. Delete a row in the sheet to take a comment off the page |
 | `img/`, `vid/`, `aud/` | WebP images, MP4 clips with WebP posters, audio previews. Cached 7 days |
 | `_redirects` | Old Wix URLs to the clean page paths |
-| `_headers` | Security headers, cache rules, and the `/review/*` and `/team/*` noindex |
+| `_headers` | Security headers, cache rules, and the `/review/*`, `/team/*` and `/campaigns/*` noindex |
 
 ## Data written into `index.html`
 
