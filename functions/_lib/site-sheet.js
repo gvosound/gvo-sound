@@ -263,6 +263,10 @@ async function readSheet(env) {
   finally { clearTimeout(timer); }
 }
 
+async function miss() {
+  await caches.default.put(new Request(KEY_FRESH), new Response(JSON.stringify({ at: Date.now(), data: null, miss: 1 }), { headers: { 'Cache-Control': `max-age=${FRESH}` } }));
+}
+
 async function store(data) {
   const body = JSON.stringify({ at: Date.now(), data });
   await Promise.all([
@@ -275,9 +279,11 @@ async function store(data) {
 export async function getSite(env, waitUntil) {
   try {
     const fresh = await caches.default.match(new Request(KEY_FRESH));
-    if (fresh) return (await fresh.json()).data;
     const stale = await caches.default.match(new Request(KEY_STALE));
-    const refresh = readSheet(env).then(d => (d ? store(d).then(() => d) : null));
+    if (fresh) { const f = await fresh.json(); if (!f.miss) return f.data; return stale ? (await stale.json()).data : null; }
+    // A failed read is remembered for 5 minutes too, so pages don't wait on a Sheet that isn't answering
+    // (before setup, or while Google is down). The last good copy, if any, is still served meanwhile.
+    const refresh = readSheet(env).then(d => (d ? store(d).then(() => d) : miss().then(() => null)));
     waitUntil && waitUntil(refresh.catch(() => null));
     if (stale) return (await stale.json()).data;
     // Nothing kept yet: wait a moment for Google, then let the page use its own copy. The read carries on.
