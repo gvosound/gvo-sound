@@ -112,6 +112,8 @@ header.top.solid,body:not([data-view="home"]) header.top{background:rgba(7,6,10,
 .srch-btn:hover{border-color:var(--lav)}
 @media (max-width:1180px){.srch-btn span{display:none}.srch-btn{width:44px;padding:0;justify-content:center}}
 @media (max-width:960px){.nav .srch-btn{margin-left:auto}.nav .srch-btn+.cart-btn{margin-left:0}}
+/* The smallest phones: tighter gaps and a narrower logo so Menu stays inside the screen. */
+@media (max-width:360px){.nav{gap:10px}.nav .logo .mark{width:52px}}
 .sheet-srch{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--ink-2);color:var(--mute);font:500 1rem var(--body,inherit);text-align:left;cursor:pointer}
 .srch{position:fixed;inset:0;z-index:90;background:rgba(7,6,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;justify-content:center;align-items:flex-start;padding:calc(72px + env(safe-area-inset-top,0px)) 16px 16px}
 .srch[hidden]{display:none}
@@ -1841,6 +1843,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lsn').hidden){
 const artLinks=a=>`<span class="art-l">${[a.sp&&ext(SPO+a.sp,'Spotify'),a.am&&ext('https://music.apple.com/us/artist/'+a.am,'Apple Music'),a.yt&&ext('https://www.youtube.com/'+a.yt,'YouTube'),a.ig&&ext('https://www.instagram.com/'+a.ig+'/','Instagram')].filter(Boolean).join('')}</span>`;
 const relById=id=>REL.find(x=>x.id===id);
 // A song added in the Sheet may have only an Apple Music or YouTube link: then that link stands in for Spotify's.
+// The service a song's main link goes to, for button labels.
+const svcOf=x=>x.sp?'Spotify':x.am?'Apple Music':x.yt?'YouTube':'Spotify';
+const svcIc=x=>x.sp?SPIC:'';
 const spUrl=x=>x.sp?SPO+x.k+'/'+x.sp:(x.am||x.yt||'#music');
 const allUrl=x=>x.sp?(x.k==='track'?'https://song.link/s/':'https://album.link/s/')+x.sp:(x.am||x.yt||'#music');
 /* Listen links, checked by hand Nov 2, 2026, keyed by the Spotify id. Apple Music from Apple's own catalog, YouTube
@@ -1868,7 +1873,7 @@ function openListen(sp){const m=lsnMeta(sp),L=LISTEN[sp]||{},k=m.k==='album'?'al
 let lsnBack=null;
 function closeListen(){const el=$('#lsn');if(el.hidden)return;el.hidden=true;document.body.classList.remove('srch-on');lsnBack&&lsnBack.focus&&lsnBack.focus()}
 const SPIC='<svg class="sp-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".18"/><path d="M6.5 9.2c3.8-1.1 8-.8 11.2 1M7.1 12.4c3.1-.9 6.6-.6 9.3.9M7.7 15.4c2.5-.7 5.1-.5 7.3.7" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>';
-const pvBtn=(x,cls='')=>x.pv?`<button class="pv${cls?' '+cls:''}" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Play a preview of ${x.t}"><i></i></button>`:'';
+const pvBtn=(x,cls='')=>hasPv(x)?`<button class="pv${cls?' '+cls:''}" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Play a preview of ${x.t}"><i></i></button>`:'';
 const ext=(u,label,cls='')=>`<a ${cls?`class="${cls}" `:''}href="${u}" target="_blank" rel="noopener">${label}</a>`;
 
 /* Reviews. These are the fallback: the page paints from them first, then /api/reviews swaps in the live
@@ -2181,8 +2186,8 @@ function viewHome(){
   ${(()=>{const f=relById(FEATURED);return `<div class="np">
    <div class="np-feat rv"><div class="cvw"><a class="cv" href="#music/${f.id}">${imgT(f.c,`${f.t} cover art`)}</a>${pvBtn(f)}</div>
     <div><span class="eyebrow">Out now · ${f.tag}</span><h3>${f.t}</h3><p>${f.a}</p>
-     <div class="plat">${f.pv?`<button class="btn btn-lav" type="button" data-play="${f.id}" data-lbl="1" aria-pressed="false">Play preview</button>`:''}${ext(spUrl(f),SPIC+'Spotify','btn btn-ghost')}${lsnBtn(f.sp,'btn btn-ghost')}</div></div></div>
-   <div><div class="np-list">${REL.filter(x=>x.id!==f.id).slice(0,4).map(x=>`<div class="trk">${x.pv?`<button class="trk-play" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Play a preview of ${x.t}">`:`<a class="trk-play" href="${spUrl(x)}" target="_blank" rel="noopener">`}<span class="cv">${imgT(x.c,'')}</span><span><b>${x.t}</b><small>${x.a}</small></span><span class="go" aria-hidden="true"></span>${x.pv?'</button>':'</a>'}${ext(spUrl(x),SPIC+'<span class="sr">Open '+x.t+' on Spotify</span>','trk-sp')}</div>`).join('')}</div>
+     <div class="plat">${hasPv(f)?`<button class="btn btn-lav" type="button" data-play="${f.id}" data-lbl="1" aria-pressed="false">Play preview</button>`:''}${ext(spUrl(f),svcIc(f)+svcOf(f),'btn btn-ghost')}${lsnBtn(f.sp,'btn btn-ghost')}</div></div></div>
+   <div><div class="np-list">${REL.filter(x=>x.id!==f.id).slice(0,4).map(x=>`<div class="trk">${hasPv(x)?`<button class="trk-play" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Play a preview of ${x.t}">`:`<a class="trk-play" href="${spUrl(x)}" target="_blank" rel="noopener">`}<span class="cv">${imgT(x.c,'')}</span><span><b>${x.t}</b><small>${x.a}</small></span><span class="go" aria-hidden="true"></span>${x.pv?'</button>':'</a>'}${ext(spUrl(x),(svcIc(x)||'\u2197\uFE0E')+'<span class="sr">Open '+x.t+' on '+svcOf(x)+'</span>','trk-sp')}</div>`).join('')}</div>
     <div class="np-more"><span class="plat-note">Studio artists: ${ARTISTS.slice(1).map(a=>a.n).join(', ')}</span><a class="link" href="#music?to=artists">See the studio artists →</a></div></div>
   </div>`})()}
  </div></section>
@@ -2262,7 +2267,7 @@ function viewRoom(slug){
  </div></section>
  ${r.k==='rec'?`<section class="heard" id="heard"><canvas aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head rv"><div class="hd"><span class="eyebrow">Recorded here</span><h2>Hear the room</h2><p class="lede">Two records cut on Gibralter Ave. Same booth, same desk you'd book. Press play on either one.</p></div></div>
-  <div class="heard-row">${['need-to-know','ride-for-me'].map((id,i)=>{const x=relById(id);return `${i===1?'<div class="heard-mid" aria-live="polite"><div><span data-w="k">Preview</span><b data-w="t">Press play</b><span data-w="s">On either song</span></div></div>':''}<div class="hcard rv" data-side="${i?1:-1}" data-id="${x.id}"><span class="cv">${imgT(x.c,`${x.t} cover art`)}${pvBtn(x)}</span><div><h3>${x.t}</h3><p>${x.a}</p><div class="pbar" data-prog="${x.id}"><span></span></div><div class="ln">${ext(spUrl(x),SPIC+'Full song on Spotify')}${lsnBtn(x.sp)}</div></div></div>`}).join('')}</div>
+  <div class="heard-row">${['need-to-know','ride-for-me'].map((id,i)=>{const x=relById(id);return `${i===1?'<div class="heard-mid" aria-live="polite"><div><span data-w="k">Preview</span><b data-w="t">Press play</b><span data-w="s">On either song</span></div></div>':''}<div class="hcard rv" data-side="${i?1:-1}" data-id="${x.id}"><span class="cv">${imgT(x.c,`${x.t} cover art`)}${pvBtn(x)}</span><div><h3>${x.t}</h3><p>${x.a}</p><div class="pbar" data-prog="${x.id}"><span></span></div><div class="ln">${ext(spUrl(x),svcIc(x)+'Full song on '+svcOf(x))}${lsnBtn(x.sp)}</div></div></div>`}).join('')}</div>
  </div></section>`:''}
  <section style="padding-top:0"><div class="wrap">${r.k==='rec'
   ?`<div class="grow-h"><span class="eyebrow">Inside the booth</span><div class="igb-nav"><button type="button" data-grow="-1" aria-label="Scroll back">←</button><button type="button" data-grow="1" aria-label="Scroll forward">→</button></div></div><div class="grow" id="grow">${r.gallery.map(([f,c])=>`<figure>${media(f,`${c}, GVO Sound recording studio`)}<figcaption>${c}</figcaption></figure>`).join('')}<span class="grow-g" data-vids="garden">${gardenTiles(SESS.filter(v=>/garden/i.test(v.s)).map(v=>({id:v.y,t:v.t,s:v.s,img:v.img})))}</span></div>`
@@ -2300,7 +2305,7 @@ function viewMusic(slug){
     <span class="eyebrow">Out now · ${f.tag}</span>
     <h1>${f.t}</h1>
     <p class="by">by <b>${f.a}</b></p>
-    <div class="plat">${f.pv?`<button class="btn btn-lav" type="button" data-play="${f.id}" data-lbl="1" aria-pressed="false">Play preview</button>`:''}${ext(spUrl(f),SPIC+'Full song on Spotify','btn btn-ghost')}${lsnBtn(f.sp,'btn btn-ghost')}</div>
+    <div class="plat">${hasPv(f)?`<button class="btn btn-lav" type="button" data-play="${f.id}" data-lbl="1" aria-pressed="false">Play preview</button>`:''}${ext(spUrl(f),svcIc(f)+'Full song on '+svcOf(f),'btn btn-ghost')}${lsnBtn(f.sp,'btn btn-ghost')}</div>
     <p class="plat-note">Previews play right here. All platforms lists Apple Music, YouTube, Amazon Music and TIDAL for every song.</p>
     ${seoNote(META[metaKey])}
     ${note('Ad landing page',`Every release has its own link, like <b>gvosound.com/music/${f.id}</b>. Point an Instagram or TikTok ad there and that song takes this top slot. UTM tags pass through to analytics. New releases are one line in the site's music list.`)}
@@ -2311,7 +2316,7 @@ function viewMusic(slug){
   <div class="sec-head rv"><div class="hd"><span class="eyebrow">From the GVO family</span><h2>Studio artists</h2><p class="lede">Artists who record and perform at GVO. Pick one to hear their music.</p></div><div class="row-end">${NAV}</div></div>
   <div class="fam" role="tablist" aria-label="Studio artists">${ARTISTS.map((a,i)=>`<div class="art" role="tab" tabindex="0" aria-selected="${i===0}" aria-controls="artp${i}" data-art="${i}"><span class="cv">${imgT(a.img,a.n)}</span><div><b>${a.n}</b><small>${a.r}</small></div></div>`).join('')}</div>
   ${ARTISTS.map((a,i)=>`<div class="art-panel" id="artp${i}" role="tabpanel" aria-label="${esc(a.n)}" data-artp="${i}"${i?' hidden':''}><div class="art-follow"><span class="eyebrow">Follow ${esc(a.n)}</span>${artLinks(a)}</div>${i===0?`<div class="art-songs"><div class="hd"><span class="eyebrow">${esc(a.n)} · The catalog</span><small>Flawless owns GVO and records here. Press play on any cover for a preview.</small><div class="igb-nav cat-nav"><button type="button" data-cats="-1" aria-label="Scroll back">←</button><button type="button" data-cats="1" aria-label="Scroll forward">→</button></div></div>
-  <div class="cat" id="cat">${REL.map(x=>`<div class="rel rv"${x.id===f.id?' aria-current="true"':''}><div class="cvw"><a class="cv" href="#music/${x.id}" aria-label="Feature ${x.t} at the top">${imgT(x.c,`${x.t} cover art`)}${x.id===f.id?'<span class="on">Featured</span>':''}</a>${pvBtn(x)}</div><a class="rel-t" href="#music/${x.id}"><b>${x.t}</b><small>${x.a}</small></a><div class="ln">${ext(spUrl(x),SPIC+'Spotify')}<span aria-hidden="true">·</span>${lsnBtn(x.sp)}</div></div>`).join('')}</div></div>`:a.live?`<div class="art-songs"><div class="hd"><span class="eyebrow">${esc(a.n)} · Live at GVO</span></div><div class="sess">${vCard(a.live)}</div></div>`:a.songs?`<div class="art-songs"><div class="hd"><span class="eyebrow">${esc(a.n)} · Recorded at GVO</span><small>${a.songs.length} songs from ${esc(a.songsFrom)}</small></div><div class="art-songs-r">${a.songs.map(([t,id])=>`<div class="asong"><span class="cv">${imgT(a.cover,`${t} cover art`)}</span><div><b>${esc(t)}</b><span>${ext(SPO+'track/'+id,'Spotify')}${lsnBtn(id)}</span></div></div>`).join('')}</div></div>`:`<p class="art-none">${a.r}. Listen to ${esc(a.n)} on ${ext(SPO+a.sp,'Spotify')}.</p>`}<div class="art-strip" data-vids-artist="${esc(a.n)}" hidden></div></div>`).join('')}
+  <div class="cat" id="cat">${REL.map(x=>`<div class="rel rv"${x.id===f.id?' aria-current="true"':''}><div class="cvw"><a class="cv" href="#music/${x.id}" aria-label="Feature ${x.t} at the top">${imgT(x.c,`${x.t} cover art`)}${x.id===f.id?'<span class="on">Featured</span>':''}</a>${pvBtn(x)}</div><a class="rel-t" href="#music/${x.id}"><b>${x.t}</b><small>${x.a}</small></a><div class="ln">${ext(spUrl(x),svcIc(x)+svcOf(x))}<span aria-hidden="true">·</span>${lsnBtn(x.sp)}</div></div>`).join('')}</div></div>`:a.live?`<div class="art-songs"><div class="hd"><span class="eyebrow">${esc(a.n)} · Live at GVO</span></div><div class="sess">${vCard(a.live)}</div></div>`:a.songs?`<div class="art-songs"><div class="hd"><span class="eyebrow">${esc(a.n)} · Recorded at GVO</span><small>${a.songs.length} songs from ${esc(a.songsFrom)}</small></div><div class="art-songs-r">${a.songs.map(([t,id])=>`<div class="asong"><span class="cv">${imgT(a.cover,`${t} cover art`)}</span><div><b>${esc(t)}</b><span>${ext(SPO+'track/'+id,'Spotify')}${lsnBtn(id)}</span></div></div>`).join('')}</div></div>`:`<p class="art-none">${a.r}. Listen to ${esc(a.n)} on ${ext(SPO+a.sp,'Spotify')}.</p>`}<div class="art-strip" data-vids-artist="${esc(a.n)}" hidden></div></div>`).join('')}
   <div class="submit rv"><div><span class="eyebrow">Made music at GVO?</span><h3>Get your song on this page</h3><p>Send your links from any platform, a single or a whole project. The team reviews every submission before anything goes live.</p></div>
    <form id="subForm" novalidate>
     <input name="artist" placeholder="Artist name *" required autocomplete="nickname" aria-label="Artist name">
@@ -3049,19 +3054,23 @@ function pAnalyser(){if(P.ac)return;try{P.ac=new(window.AudioContext||window.web
 const pOn=id=>P.id===id&&!P.au.paused;
 P.wave=null;function pWave(){if(!P.an||P.au.paused)return null;if(!P.wave)P.wave=new Uint8Array(P.an.fftSize);P.an.getByteTimeDomainData(P.wave);return P.wave}
 function pLevel(){if(!P.an||P.au.paused)return null;P.an.getByteFrequencyData(P.data);return P.data}
+// A song's 30-second clip: its own file when the site has one, otherwise Apple Music's preview, fetched by
+// /api/preview from the song's Apple Music link or by its title and artist. Nothing to upload for a new song.
+const pvSrc=x=>x.pv?`aud/${x.pv}.mp3`:'/api/preview?'+new URLSearchParams(Object.assign(x.am?{am:x.am}:{},{t:x.t,a:x.a})).toString();
+const hasPv=x=>!!x&&!x.nopv&&!!(x.pv||x.am||(x.t&&x.a));
 function pToggle(id){
- const x=relById(id);if(!x||!x.pv)return;
+ const x=relById(id);if(!hasPv(x))return;
  if(P.id===id){if(P.au.paused)P.au.play().catch(()=>{});else P.au.pause();return}
- P.id=id;P.au.src=`aud/${x.pv}.mp3`;pAnalyser();if(P.ac&&P.ac.state==='suspended')P.ac.resume();
- P.au.play().catch(()=>toast('Tap play again to hear it'));pSync();
+ P.id=id;P.au.src=pvSrc(x);pAnalyser();if(P.ac&&P.ac.state==='suspended')P.ac.resume();
+ P.au.play().catch(e=>{if(P.au.error||(e&&e.name==='NotSupportedError'))pNoPreview();else toast('Tap play again to hear it')});pSync();
 }
 function pSync(){
  const x=relById(P.id);
  $$('[data-play]').forEach(b=>{const id=b.dataset.play||P.id,on=pOn(id),t=(relById(id)||{}).t||'';b.setAttribute('aria-pressed',on);if(b.dataset.lbl)b.textContent=on?'Pause preview':'Play preview';else if(b.id!=='pbBtn')b.setAttribute('aria-label',(on?'Pause ':'Play a preview of ')+t)});
  $$('.hcard').forEach(c=>c.classList.toggle('playing',pOn(c.dataset.id)));
  const bar=$('#pb');if(!x){bar.hidden=true;return}
- bar.hidden=false;$('#pbImg').src=`/img/${x.c}.webp`;$('#pbT').textContent=x.t;$('#pbA').textContent=(P.au.paused?'Paused · ':'Preview · ')+x.a;$('#pbBtn').dataset.play=x.id;$('#pbBtn').setAttribute('aria-pressed',!P.au.paused);$('#pbBtn').setAttribute('aria-label',(P.au.paused?'Play ':'Pause ')+x.t);
- const sp=$('#pbSp');sp.href=spUrl(x);sp.innerHTML=SPIC;
+ bar.hidden=false;$('#pbImg').src=imgSrc(x.c);$('#pbT').textContent=x.t;$('#pbA').textContent=(P.au.paused?'Paused · ':'Preview · ')+x.a;$('#pbBtn').dataset.play=x.id;$('#pbBtn').setAttribute('aria-pressed',!P.au.paused);$('#pbBtn').setAttribute('aria-label',(P.au.paused?'Play ':'Pause ')+x.t);
+ const sp=$('#pbSp');sp.href=spUrl(x);sp.innerHTML=svcIc(x)||'\u2197\uFE0E';sp.setAttribute('aria-label','Full song on '+svcOf(x));
  pTime();
 }
 function pTime(){
@@ -3073,6 +3082,11 @@ function pTime(){
 ['play','pause'].forEach(ev=>P.au.addEventListener(ev,pSync));
 P.au.addEventListener('timeupdate',pTime);
 P.au.addEventListener('ended',()=>{P.au.currentTime=0;pSync()});
+// No preview found for a song (Apple doesn't carry it): say so, point to the full song, and hide its play buttons.
+function pNoPreview(){const x=relById(P.id);if(!x||x.pv||x.nopv)return;x.nopv=1;P.id=null;P.au.removeAttribute('src');pSync();
+ const svc=x.sp?'Spotify':x.am?'Apple Music':x.yt?'YouTube':'';toast(svc?`No preview for ${x.t} yet. Tap ${svc} to hear the full song.`:`No preview for ${x.t} yet.`);
+ $$(`[data-play="${x.id}"]`).forEach(b=>{if(b.id!=='pbBtn')b.hidden=true})}
+P.au.addEventListener('error',pNoPreview);
 // Sound on a credited clip: tap to unmute it; every other clip goes back to muted.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-msnd]');if(!b)return;e.preventDefault();e.stopPropagation();
  const v=b.parentNode.querySelector('video');if(!v)return;const on=b.getAttribute('aria-pressed')!=='true';
