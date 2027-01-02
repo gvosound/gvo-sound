@@ -9,6 +9,7 @@
 // The clip is kept in Cloudflare's cache for 7 days; a song with no preview is asked about again after a day.
 // Answer: the audio (audio/mp4), or 404 when there's no preview. The page then shows "Listen on Spotify".
 const WEEK = 7 * 86400, DAY = 86400;
+let LAST = []; // what Apple answered, for ?check=1
 const norm = v => String(v || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 // music.apple.com/us/album/name/123?i=456 -> song 456; /song/name/456 -> 456; /album/name/123 -> album 123
@@ -25,7 +26,8 @@ function appleIds(link) {
 }
 
 async function itunes(path) {
-  const r = await fetch('https://itunes.apple.com/' + path, { headers: { Accept: 'application/json' } });
+  const r = await fetch('https://itunes.apple.com/' + path, { headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (compatible; gvosound.com music player)' } });
+  LAST.push(path.split('?')[0] + ' ' + r.status);
   if (!r.ok) return [];
   const j = await r.json().catch(() => ({}));
   return Array.isArray(j.results) ? j.results : [];
@@ -57,8 +59,13 @@ async function previewUrl(q) {
 export async function onRequestGet({ request, waitUntil }) {
   const url = new URL(request.url), q = url.searchParams;
   if (!q.get('am') && !(q.get('t') && q.get('a'))) return new Response('Not found', { status: 404 });
+  if (q.get('check') === '1') {
+    LAST = [];
+    const src = await previewUrl(q).catch(e => 'error ' + (e && e.message));
+    return new Response(JSON.stringify({ apple: LAST, found: !!src }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  }
   const cache = caches.default;
-  const key = new Request('https://gvo-cache.internal/preview/' + encodeURIComponent([q.get('am') || '', norm(q.get('t')), norm(q.get('a'))].join('|')));
+  const key = new Request('https://gvo-cache.internal/preview2/' + encodeURIComponent([q.get('am') || '', norm(q.get('t')), norm(q.get('a'))].join('|')));
   const hit = await cache.match(key);
   if (hit) return hit;
   let res;
