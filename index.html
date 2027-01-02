@@ -323,6 +323,9 @@ main{min-height:60vh}
 .rates tbody tr{cursor:pointer;transition:background .2s}
 .rates tbody tr:hover{background:var(--panel)}
 .rate-foot{padding:14px 18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--mute)}
+.sp-card .eyebrow{display:block;padding:16px 18px 0}.sp-card h3{border-bottom:0;padding-top:6px;padding-bottom:8px;align-items:baseline}.sp-card h3 small{white-space:nowrap}
+.sp-d,.sp-x{padding:0 18px;margin:0 0 10px;color:#d4cfd9;font-size:.92rem;line-height:1.55}.sp-x{color:var(--mute);font-size:.84rem}
+.sp-card .btn{margin:6px 18px 18px}.sp-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .gear{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
 .gear li{font:500 .8rem var(--mono);border:1px solid var(--line);background:var(--ink-2);border-radius:3px;padding:6px 9px}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}
@@ -1358,7 +1361,7 @@ body:has(.pb:not([hidden])) .notes-toggle{bottom:96px}
 .offer-ev .offer-v img{object-fit:contain}
 .offer-hol .offer-v img{object-position:center 30%}
 .offer-sale .offer-v{display:grid;place-items:center;align-content:center;background:linear-gradient(135deg,rgba(185,178,255,.3),rgba(185,178,255,.04))}
-.offer-big{font:900 3.6rem/.85 var(--display);color:var(--lav);text-align:center}.offer-big small{display:block;margin-top:6px;font:700 .7rem var(--mono);letter-spacing:.2em;text-transform:uppercase}
+.offer-big{font:900 3.6rem/.85 var(--display);color:var(--lav);text-align:center}.offer-big .offer-from{margin:0 0 8px}.offer-big small{display:block;margin-top:6px;font:700 .7rem var(--mono);letter-spacing:.2em;text-transform:uppercase}
 .offer-b{display:flex;flex-direction:column;gap:7px;flex:1;padding:14px 16px 16px}
 .offer-b .eyebrow{font-size:.68rem;line-height:1.3}
 .offer h3{margin:0;font-size:1.08rem;line-height:1.12;text-wrap:balance}
@@ -2022,6 +2025,20 @@ async function loadShop(){
 /* seasonal: holiday photo special runs Nov 23 to Dec 31. Keep in step with HOLIDAY_WINDOW in functions/_lib/booking.js */
 const SEASON={from:[11,23],to:[12,31]};let forceSeason=false;
 function inSeason(){if(forceSeason)return true;const d=nowET(),md=(d.getMonth()+1)*100+d.getDate();return md>=SEASON.from[0]*100+SEASON.from[1]&&md<=SEASON.to[0]*100+SEASON.to[1]}
+
+/* Specials and packages from the site manager's Specials tab (the Studio Party, the holiday special).
+   Each shows on its studio page between Starts and Ends, and in the home pop-up when In pop-up is ticked.
+   Until the Sheet sends the tab, the holiday special above runs from the code as before. */
+let SPECIALS=null,pendingSvc=null;
+const SP_SLUG={rec:'recording-studio',photo:'photo-studio',pod:'content-studio'};
+const spKind=w=>{const n=String(w||'').toLowerCase();return /record|music/.test(n)?'rec':/photo/.test(n)?'photo':/content|podcast|video/.test(n)?'pod':''};
+const spHol=x=>/holiday|christmas|xmas/i.test(x.t);
+function spOn(){if(!SPECIALS)return[];const d=nowET(),t=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ return SPECIALS.filter(x=>x.t&&(!x.from||x.from<=t)&&(!x.to||t<=x.to)).map(x=>Object.assign({k:spKind(x.where)},x))}
+const spThru=x=>{if(!x.to)return'';const [,m,d]=x.to.split('-').map(Number);return `Through ${MON[m-1]} ${d}`};
+const spBook=x=>x.k&&x.k!=='pod'?`href="#book" data-preset="${spHol(x)?'holiday':x.k}" data-svc="${esc(x.square||x.t)}"`:`href="#${SP_SLUG[x.k]||'book'}"`;
+const spBtn=x=>`Book${x.price?' '+esc(/^\$/.test(x.price)?'for '+x.price:x.price.charAt(0).toLowerCase()+x.price.slice(1)):''}`;
+function spCard(x){return `<div class="rate-card rv sp-card">${x.img?`<div class="sp-img">${imgT(x.img,'')}</div>`:''}<span class="eyebrow">${spThru(x)||'Package'}</span><h3>${esc(x.t)} <small>${esc(x.price)}</small></h3><p class="sp-d">${esc(x.incl)}</p>${x.extra?`<p class="sp-x">${esc(x.extra)}</p>`:''}${x.k!=='pod'?`<a class="btn btn-lav" ${spBook(x)}>${spBtn(x)}</a>`:''}</div>`}
 const live=list=>list.filter(x=>!(x[2]==='season'&&!inSeason()));
 
 const ROOMS={
@@ -2261,7 +2278,7 @@ function viewRoom(slug){
    <ul class="gear" aria-label="Gear">${r.gear.map(g=>`<li>${g}</li>`).join('')}</ul></div>
   <div style="display:grid;gap:14px">
    ${r.rates?`<div class="rate-card rv"><h3>Rates <small>Tap a row to book it</small></h3><table class="rates"><thead><tr><th>Length</th><th>Per hour</th><th>Session</th></tr></thead><tbody>${r.rates.map(([h,p])=>`<tr class="${p/h===best?'best':''}" data-hrs="${h}" tabindex="0"><td>${h} ${h===1?'hour':'hours'}</td><td>$${Math.round(p/h)}</td><td>$${p}</td></tr>`).join('')}</tbody></table><div class="rate-foot">${r.rateNote}</div></div>`:''}
-   ${r.extra&&inSeason()?`<div class="rate-card rv"><h3>${r.extra.n} <small>$${r.extra.p}</small></h3><div class="rate-foot" style="border:0;color:#d4cfd9">${r.extra.d}</div></div>`:''}
+   ${SPECIALS?spOn().filter(x=>x.k===r.k&&(!spHol(x)||inSeason())).map(spCard).join(''):r.extra&&inSeason()?`<div class="rate-card rv"><h3>${r.extra.n} <small>$${r.extra.p}</small></h3><div class="rate-foot" style="border:0;color:#d4cfd9">${r.extra.d}</div></div>`:''}
    ${r.k==='pod'?`<a class="rate-card how-link" href="#desk"><h3>How it works</h3><table class="rates"><tbody><tr><td>1. Send a request below</td><td></td><td></td></tr><tr><td>2. The team calls you back</td><td></td><td></td></tr><tr><td>3. Get your quote and book</td><td></td><td></td></tr></tbody></table><span class="how-cta">Request a quote →</span></a>
    <div data-vids="podcasts"><figure class="ytv rv"><button type="button" class="ytv-p" data-yt="Pe17A8f9T4w" aria-label="Play Platform 16¾, Episode 1 with Young Dylan and Dee">${imgT('y_platform','Platform 16¾ podcast set at GVO Sound with Young Dylan and Dee')}<span class="ytv-b" aria-hidden="true"></span><span class="ytv-d">52:06</span></button><figcaption><span class="eyebrow">Shot in this room</span><b>Platform 16¾, Ep. 1: Young Dylan</b><small>With Dee · 4.5K views on YouTube</small><a class="link" href="https://www.youtube.com/watch?v=Pe17A8f9T4w" target="_blank" rel="noopener">Watch on YouTube →</a></figcaption></figure></div>`:''}
   </div>
@@ -2882,7 +2899,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-season]')){forceSeason=!forceSeason;if(!inSeason()&&B.room==='holiday')B.room='photo';render(route,{keep:true});toast(forceSeason?'Showing the site as it looks Nov 23 to Dec 31':'Back to today');return}
  const a=e.target.closest('a[data-h],a[href^="#"]');if(!a)return;
  const h=a.dataset.h!=null?a.dataset.h:a.getAttribute('href').slice(1);
- if(a.dataset.preset){pendingPreset=a.dataset.preset}
+ if(a.dataset.preset){pendingPreset=a.dataset.preset;pendingSvc=a.dataset.svc||null}
  if(h===''){e.preventDefault();nav('');return}
  if(!isRoute(h.split('?')[0])&&!MOVED[h.split('?')[0]]){const el=document.getElementById(h);if(el){e.preventDefault();el.scrollIntoView({behavior:reduce?'auto':'smooth'})}}
  else if(h==='book'&&ROOMS[route]&&ROOMS[route].k!=='pod'&&!a.dataset.preset&&$('#desk')){e.preventDefault();$('#desk').scrollIntoView({behavior:reduce?'auto':'smooth'})}
@@ -2991,12 +3008,14 @@ function promoHTML(e){
  const hrs=shopHrsOn(nowET());
  if(ONLINE_SALE())offers.push(`<article class="offer offer-sale"><a class="offer-v" href="#shop" tabindex="-1" aria-hidden="true"><span class="offer-big">${salePct()}%<small>Off</small></span></a><div class="offer-b"><span class="eyebrow">${Date.now()<BF_END?'Through Cyber Monday':'Shop sale'}</span><h3>${salePct()}% off everything in the shop</h3><p>Online and at 109 Gibralter Ave. Open today ${hrs}.</p><div class="offer-go"><a class="btn btn-lav" href="#shop">Shop the sale</a></div></div></article>`);
  else if(STORE_SALE)offers.push(`<article class="offer offer-sale"><div class="offer-v" aria-hidden="true"><span class="offer-big">30%<small>Off</small></span></div><div class="offer-b"><span class="eyebrow">In store only</span><h3>30% off everything in the shop</h3><p>At 109 Gibralter Ave while stock lasts. Open today ${hrs}.</p><div class="offer-go"><a class="btn btn-lav" href="https://maps.google.com/?q=109+Gibralter+Ave+Annapolis+MD+21401" target="_blank" rel="noopener">Get directions</a></div></div></article>`);
- if(inSeason())offers.push(`<article class="offer offer-hol"><a class="offer-v" href="#book" data-preset="holiday" tabindex="-1" aria-hidden="true">${imgT('hol_family','')}</a><div class="offer-b"><span class="eyebrow">Through Dec 31</span><h3>Holiday photoshoot special</h3><p>1 hour with a GVO photographer. 10 edited photos in 2–5 days.</p><div class="offer-go"><a class="btn btn-lav" href="#book" data-preset="holiday">Book for $175</a></div></div></article>`);
+ if(SPECIALS)spPop().forEach(x=>offers.push(`<article class="offer ${x.img?'offer-hol':'offer-sale'}"><a class="offer-v" href="#${SP_SLUG[x.k]||'book'}" tabindex="-1" aria-hidden="true">${x.img?imgT(x.img,''):`<span class="offer-big">${/^from/i.test(x.price)?'<small class="offer-from">From</small>':''}${esc((x.price.match(/\$[\d,]+/)||[''])[0])}</span>`}</a><div class="offer-b"><span class="eyebrow">${spThru(x)||'New package'}</span><h3>${esc(x.t)}</h3><p>${esc(x.incl.split(/(?<=\.)\s/)[0])}</p><div class="offer-go"><a class="btn btn-lav" ${spBook(x)}>${spBtn(x)}</a></div></div></article>`));
+ else if(inSeason())offers.push(`<article class="offer offer-hol"><a class="offer-v" href="#book" data-preset="holiday" tabindex="-1" aria-hidden="true">${imgT('hol_family','')}</a><div class="offer-b"><span class="eyebrow">Through Dec 31</span><h3>Holiday photoshoot special</h3><p>1 hour with a GVO photographer. 10 edited photos in 2–5 days.</p><div class="offer-go"><a class="btn btn-lav" href="#book" data-preset="holiday">Book for $175</a></div></div></article>`);
  const n=offers.length,pw=n>2?940:n>1?660:400;
  return `<div class="promo" role="dialog" aria-modal="true" aria-labelledby="promoT"><div class="promo-bg" data-pclose></div><div class="promo-card" style="--pn:${n};--pw:${pw}px"><div class="promo-hd"><h2 id="promoT">Happening at GVO</h2><button type="button" class="promo-x" data-pclose aria-label="Close">×</button></div><div class="promo-row">${offers.join('')}</div>${n>1?`<div class="promo-dots" aria-hidden="true">${offers.map((_,i)=>`<span${i?'':' class="on"'}></span>`).join('')}</div>`:''}</div></div>`}
+const spPop=()=>spOn().filter(x=>x.popup&&(!spHol(x)||inSeason()));
 function maybePromo(){
- if(promoShown)return;const e=evUp().find(x=>!x.sample),key=(e?e.d:'sale')+(ONLINE_SALE()?'-online':'')+(inSeason()?'-hol':'');
- if(!e&&!STORE_SALE&&!inSeason())return;
+ if(promoShown)return;const e=evUp().find(x=>!x.sample),sp=SPECIALS?spPop().map(x=>x.t).join('|'):'',key=(e?e.d:'sale')+(ONLINE_SALE()?'-online':'')+(SPECIALS?(sp?'-'+sp:''):inSeason()?'-hol':'');
+ if(!e&&!STORE_SALE&&!(SPECIALS?sp:inSeason()))return;
  try{const v=JSON.parse(localStorage.getItem('gvo-promo')||'null');if(v&&v.k===key&&Date.now()-v.t<3*864e5)return}catch(x){}
  setTimeout(()=>{if(route!=='home'||promoShown||document.querySelector('.promo'))return;promoShown=true;
   const back=document.activeElement,w=document.createElement('div');w.innerHTML=promoHTML(e);const el=w.firstElementChild;document.body.appendChild(el);
@@ -3249,7 +3268,7 @@ function wireRoom(slug){
  if(ROOMS[slug].k==='pod')wireWorn(main);
  const hd=$('#heard',main);if(hd)mountWave(hd);
  const r=ROOMS[slug];
- $$('.rates tbody tr[data-hrs]',main).forEach(tr=>{const go=()=>{const k=B.room==='holiday'&&r.k==='photo'?'photo':r.k;B.hrs=+tr.dataset.hrs;setBookRoom(k,B.room===k);B.slot=null;B.done=null;renderBook();$('#desk').scrollIntoView({behavior:reduce?'auto':'smooth'});toast(`${tr.dataset.hrs}-hour session loaded. Pick a start time.`)};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
+ $$('.rates tbody tr[data-hrs]',main).forEach(tr=>{const go=()=>{const k=B.room==='holiday'&&r.k==='photo'?'photo':r.k;B.hrs=+tr.dataset.hrs;B.svcId=null;setBookRoom(k,B.room===k);B.slot=null;B.done=null;renderBook();$('#desk').scrollIntoView({behavior:reduce?'auto':'smooth'});toast(`${tr.dataset.hrs}-hour session loaded. Pick a start time.`)};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
 }
 
 /* ================= booking desk (one shared state, live from Square Appointments) ================= */
@@ -3270,8 +3289,12 @@ function ensureMenu(){
  BK.menuP=api('availability').then(j=>{BK.menu=j.services;BK.menuErr=''}).catch(e=>{BK.menuErr=e.message;BK.menu=null}).finally(()=>{BK.menuP=null;if(D&&D.host.isConnected){setBookRoom(B.room,true)}});
  return BK.menuP;
 }
-const svcList=k=>(BK.menu||[]).filter(s=>s.kind===k).sort((a,b)=>a.hrs-b.hrs);
-function svc(){const l=svcList(B.room);if(!l.length)return null;return l.find(s=>s.hrs===B.hrs)||l.reduce((a,s)=>Math.abs(s.hrs-B.hrs)<Math.abs(a.hrs-B.hrs)?s:a,l[0])}
+// A package from the Specials tab (like the Studio Party) books as its own Square service: it shows alone once picked
+// from its Book button, and stays out of the regular session lengths otherwise.
+const spNorm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const isPkg=s=>!!SPECIALS&&SPECIALS.some(x=>x.square&&!spHol(x)&&spNorm(s.name).includes(spNorm(x.square)));
+const svcList=k=>{const l=(BK.menu||[]).filter(s=>s.kind===k),pick=B.svcId&&l.find(s=>s.id===B.svcId&&isPkg(s));return (pick?[pick]:l.filter(s=>!isPkg(s))).sort((a,b)=>a.hrs-b.hrs)};
+function svc(){const l=svcList(B.room);if(!l.length)return null;if(B.svcId){const x=l.find(s=>s.id===B.svcId);if(x)return x}return l.find(s=>s.hrs===B.hrs)||l.reduce((a,s)=>Math.abs(s.hrs-B.hrs)<Math.abs(a.hrs-B.hrs)?s:a,l[0])}
 const sqTeam=()=>B.room==='photo'?'any':B.staff;
 const slotKey=()=>{const s=svc();return s?s.id+'|'+sqTeam():''};
 function loadSlots(force){
@@ -3343,18 +3366,21 @@ function mountDesk(host,k){
  D.addons.onclick=e=>{if(e.target.closest('select'))return;const b=e.target.closest('[data-add]');if(b){const id=b.dataset.add,cur=addOf(id);if(cur)B.add.delete(id+'|'+cur.v);else{const p=prodById(id);if(!p||!p.av.length||!SQ.live){toast(SQ.live?'Sold out right now':'Merch is still loading. Try again in a moment.');return}const v=firstAvail(p);B.add.set(id+'|'+v,{id,v,q:1})}renderBook()}};
  D.addons.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.addon')){e.preventDefault();e.target.click()}};
  D.addons.onchange=e=>{const s=e.target.closest('select');if(!s)return;const id=s.dataset.id,cur=addOf(id);if(cur){B.add.delete(id+'|'+cur.v);B.add.set(id+'|'+s.value,{id,v:s.value,q:cur.q})}renderBook()};
- D.hrs.oninput=e=>{const l=svcList(B.room),s=l[+e.target.value];if(s&&s.hrs!==B.hrs){B.hrs=s.hrs;B.slot=null;if(B.staff!=='any'&&B.room!=='photo'&&!s.team.some(t=>t.id===B.staff))B.staff='any';renderBook()}};
+ D.hrs.oninput=e=>{const l=svcList(B.room),s=l[+e.target.value];if(s&&s.id!==(svc()||{}).id){B.hrs=s.hrs;B.svcId=s.id;B.slot=null;if(B.staff!=='any'&&B.room!=='photo'&&!s.team.some(t=>t.id===B.staff))B.staff='any';renderBook()}};
  D.form.onsubmit=e=>e.preventDefault();
  D.form.oninput=e=>{const t=e.target;if(t.id==='f-phone'){const d=t.value.replace(/\D/g,'').replace(/^1/,'').slice(0,10);t.value=d.length>6?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d.length>3?`(${d.slice(0,3)}) ${d.slice(3)}`:d}const l=t.closest('label');if(l&&l.classList.contains('bad')){l.classList.remove('bad');$('.field-err',l).hidden=true}};
  deskObserve(host);
 }
 function setBookRoom(k,keep){
  if(k==='holiday'&&(!inSeason()||(BK.menu&&!svcList('holiday').length)))k='photo';
- if(!keep||B.room!==k){B.staff='any';B.photog='none';B.slot=null;B.done=null}
+ if(pendingSvc&&BK.menu){const want=spNorm(pendingSvc),m=(BK.menu||[]).find(x=>(x.kind===k||(k==='holiday'&&x.kind==='holiday'))&&spNorm(x.name).includes(want));pendingSvc=null;
+  if(m){B.hrs=m.hrs;var pick=m.id}else toast('This package books by text for now: (443) 292-6753')}
+ if(!keep||B.room!==k){B.staff='any';B.photog='none';B.slot=null;B.done=null;B.svcId=null}
+ if(pick)B.svcId=pick;
  B.room=k;
  if(!D)return;
  const l=svcList(k),r=D.hrs;
- if(l.length){if(!l.some(s=>s.hrs===B.hrs))B.hrs=svc().hrs;r.min=0;r.max=l.length-1;r.value=l.findIndex(s=>s.hrs===B.hrs);r.disabled=l.length<2}
+ if(l.length){if(!l.some(s=>s.hrs===B.hrs))B.hrs=svc().hrs;r.min=0;r.max=l.length-1;r.value=Math.max(0,l.indexOf(svc()));r.disabled=l.length<2}
  else{r.min=0;r.max=0;r.value=0;r.disabled=true}
  const s=svc();if(B.room!=='photo'&&B.staff!=='any'&&!(s&&s.team.some(t=>t.id===B.staff)))B.staff='any';
  renderBook();
@@ -3822,6 +3848,7 @@ function applyExtras(list){list.forEach(p=>{const x=EXTRAS[p.n];if(!x)return;if(
  try{if(S.faq)Object.entries(S.faq).forEach(([k,l])=>{if(ROOMS[k]&&l.length)ROOMS[k].faq=l})}catch(e){console.warn('sheet faq',e)}
  try{if(S.shopHrs)Object.assign(SHOP_HRS,S.shopHrs);if(Array.isArray(S.dates))SPECIAL_DATES=S.dates}catch(e){console.warn('sheet hours',e)}
  try{if(S.extras){S.extras.forEach(x=>EXTRAS[x.n]=x);applyExtras(PRODUCTS)}}catch(e){console.warn('sheet extras',e)}
+ try{if(Array.isArray(S.specials))SPECIALS=S.specials}catch(e){console.warn('sheet specials',e)}
  try{if(S.info){if(S.info.policy)POLICY=S.info.policy;if(S.info.travelEmail)TRAVEL_EMAIL=S.info.travelEmail}}catch(e){console.warn('sheet info',e)}
 })();
 /* boot */

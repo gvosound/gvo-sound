@@ -210,7 +210,8 @@ export function normalize(raw) {
   });
   if (artists.length) out.artists = artists;
 
-  // Specials and packages (the Studio Party, the holiday special): read now, shown on the site in a later round.
+  // Specials and packages (the Studio Party, the holiday special): each shows on its studio page between Starts and Ends,
+  // and in the home pop-up when In pop-up is ticked. Its Book button opens the Square service named in Square service name.
   const specials = rows('Specials').filter(r => yes(r['Show']) && clean(r['Special'])).map(r => ({
     t: safe(r['Special']), where: safe(r['Where it shows']), price: safe(r['Price']), incl: safe(r["What's included"]),
     extra: safe(r['Extra time']), from: isoDate(r['Starts']), to: isoDate(r['Ends']), popup: yes(r['In pop-up']),
