@@ -509,8 +509,8 @@ a.mcred:hover{text-decoration:underline}
 .fav:active{transform:scale(.9)}
 .fav[aria-pressed="true"],.fav-big[aria-pressed="true"]{--hf:currentColor;color:var(--lav)}
 .fav-big{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.pdp-btns{display:grid;grid-template-columns:1fr auto;gap:10px}
-@media (max-width:420px){.pdp-btns{grid-template-columns:1fr}}
+.pdp-btns{display:grid;grid-template-columns:1fr auto auto;gap:10px}
+@media (max-width:520px){.pdp-btns{grid-template-columns:1fr 1fr}.pdp-btns #pdpAdd{grid-column:1/-1}}
 .prod .pic{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:var(--r);overflow:hidden;background:#ece9e4}
 .prod .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .9s var(--ease)}
 .prod .pic img.b{opacity:0}
@@ -2124,6 +2124,7 @@ const crumbs=list=>`<ol class="crumbs" aria-label="Breadcrumb">${list.map(([l,h]
 // The shop's Saved chip shows them; the list lives in localStorage and reads empty if storage is blocked.
 let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem('gvo-saved')||'[]').filter(x=>typeof x==='string')}catch(e){SAVED=[]}
 const isSaved=id=>SAVED.includes(id);
+const SHARE='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg>';
 const HEART='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.3 4.6 13.2a4.9 4.9 0 0 1 6.9-7l.5.5.5-.5a4.9 4.9 0 0 1 6.9 7Z" fill="var(--hf,none)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
 const favBtn=(p,big)=>big?`<button type="button" class="btn btn-ghost fav-big" data-fav="${p.id}" aria-pressed="${isSaved(p.id)}">${HEART}<span>${isSaved(p.id)?'Saved':'Save for later'}</span></button>`:`<button type="button" class="fav" data-fav="${p.id}" aria-pressed="${isSaved(p.id)}" aria-label="Save ${esc(p.n)}">${HEART}</button>`;
 function toggleSaved(id){const p=prodById(id);if(!p)return;const on=!isSaved(id);SAVED=on?[id,...SAVED]:SAVED.filter(x=>x!==id);try{localStorage.setItem('gvo-saved',JSON.stringify(SAVED))}catch(e){}
@@ -2733,7 +2734,7 @@ function viewProduct(id){
     <div id="pdpOpts" class="opt-row"></div>
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span class="stock" id="pdpStock"></span></div>
     <p class="pdp-ship"><b>Get it</b> ${shipCopy('pdp')}</p>
-    <div class="pdp-btns"><button type="button" class="btn btn-lav" id="pdpAdd">Add to bag · ${m2(unit(p))}</button>${favBtn(p,1)}</div>
+    <div class="pdp-btns"><button type="button" class="btn btn-lav" id="pdpAdd">Add to bag · ${m2(unit(p))}</button>${favBtn(p,1)}<button type="button" class="btn btn-ghost fav-big" id="pdpShare" aria-label="Share ${p.n}">${SHARE}<span>Share</span></button></div>
     ${seoNote(META['product-'+id])}
    </div>
   </div>
@@ -3711,6 +3712,11 @@ function wireProduct(id){
   pm.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>40)show(cur+(d<0?1:-1))},{passive:true});
   pm.classList.toggle('is-vid',!!$('video',pm));fit();
  }
+ // Share: the phone's own share sheet (Messages, Instagram, WhatsApp...) where there is one, else copy the link.
+ // The link is the clean product address, which carries the product's own preview photo.
+ $('#pdpShare').onclick=()=>{const url=location.origin+'/shop/'+p.id,title=p.n+' | GVO Sound';
+  if(navigator.share)navigator.share({title,text:p.n+' from GVO Sound',url}).catch(()=>{});
+  else{try{navigator.clipboard.writeText(url).then(()=>toast('Link copied'),()=>toast(url))}catch(x){toast(url)}}};
  $('#pdpAdd').onclick=()=>{if(needC()){const c=$('#pdpColor');if(c){c.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');const f=$('.sz:not([data-v=""]):not([disabled])',c);f&&f.focus({preventScroll:true})}return}if(SQ.live&&isAv(sel))addToBag(id,sel.join('/'))};
 }
 
