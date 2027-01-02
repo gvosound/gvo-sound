@@ -2187,7 +2187,7 @@ function viewHome(){
    <div class="np-feat rv"><div class="cvw"><a class="cv" href="#music/${f.id}">${imgT(f.c,`${f.t} cover art`)}</a>${pvBtn(f)}</div>
     <div><span class="eyebrow">Out now · ${f.tag}</span><h3>${f.t}</h3><p>${f.a}</p>
      <div class="plat">${hasPv(f)?`<button class="btn btn-lav" type="button" data-play="${f.id}" data-lbl="1" aria-pressed="false">Play preview</button>`:''}${ext(spUrl(f),svcIc(f)+svcOf(f),'btn btn-ghost')}${lsnBtn(f.sp,'btn btn-ghost')}</div></div></div>
-   <div><div class="np-list">${REL.filter(x=>x.id!==f.id).slice(0,4).map(x=>`<div class="trk">${hasPv(x)?`<button class="trk-play" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Play a preview of ${x.t}">`:`<a class="trk-play" href="${spUrl(x)}" target="_blank" rel="noopener">`}<span class="cv">${imgT(x.c,'')}</span><span><b>${x.t}</b><small>${x.a}</small></span><span class="go" aria-hidden="true"></span>${x.pv?'</button>':'</a>'}${ext(spUrl(x),(svcIc(x)||'\u2197\uFE0E')+'<span class="sr">Open '+x.t+' on '+svcOf(x)+'</span>','trk-sp')}</div>`).join('')}</div>
+   <div><div class="np-list">${REL.filter(x=>x.id!==f.id).slice(0,4).map(x=>`<div class="trk">${hasPv(x)?`<button class="trk-play" type="button" data-play="${x.id}" aria-pressed="false" aria-label="Play a preview of ${x.t}">`:`<a class="trk-play" href="${spUrl(x)}" target="_blank" rel="noopener">`}<span class="cv">${imgT(x.c,'')}</span><span><b>${x.t}</b><small>${x.a}</small></span><span class="go" aria-hidden="true"></span>${hasPv(x)?'</button>':'</a>'}${ext(spUrl(x),(svcIc(x)||'\u2197\uFE0E')+'<span class="sr">Open '+x.t+' on '+svcOf(x)+'</span>','trk-sp')}</div>`).join('')}</div>
     <div class="np-more"><span class="plat-note">Studio artists: ${ARTISTS.slice(1).map(a=>a.n).join(', ')}</span><a class="link" href="#music?to=artists">See the studio artists →</a></div></div>
   </div>`})()}
  </div></section>
@@ -3054,16 +3054,45 @@ function pAnalyser(){if(P.ac)return;try{P.ac=new(window.AudioContext||window.web
 const pOn=id=>P.id===id&&!P.au.paused;
 P.wave=null;function pWave(){if(!P.an||P.au.paused)return null;if(!P.wave)P.wave=new Uint8Array(P.an.fftSize);P.an.getByteTimeDomainData(P.wave);return P.wave}
 function pLevel(){if(!P.an||P.au.paused)return null;P.an.getByteFrequencyData(P.data);return P.data}
-// A song's 30-second clip: its own file when the site has one, otherwise Apple Music's preview, fetched by
-// /api/preview from the song's Apple Music link or by its title and artist. Nothing to upload for a new song.
-const pvSrc=x=>x.pv?`aud/${x.pv}.mp3`:'/api/preview?'+new URLSearchParams(Object.assign(x.am?{am:x.am}:{},{t:x.t,a:x.a})).toString();
-const hasPv=x=>!!x&&!x.nopv&&!!(x.pv||x.am||(x.t&&x.a));
-function pToggle(id){
- const x=relById(id);if(!hasPv(x))return;
- if(P.id===id){if(P.au.paused)P.au.play().catch(()=>{});else P.au.pause();return}
- P.id=id;P.au.src=pvSrc(x);pAnalyser();if(P.ac&&P.ac.state==='suspended')P.ac.resume();
- P.au.play().catch(e=>{if(P.au.error||(e&&e.name==='NotSupportedError'))pNoPreview();else toast('Tap play again to hear it')});pSync();
+// A song's 30-second clip: its own file when the site has one, otherwise Apple Music's preview, found by the
+// visitor's browser from the song's Apple Music link or by its title and artist (Apple limits lookups from
+// servers, not from browsers). Apple's clips allow cross-origin play, so the hero bars and wave still work.
+// Nothing to upload for a new song.
+const pvNorm=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const pvOk=u=>/^https:\/\/[\w.-]+\.(mzstatic|itunes\.apple|apple)\.com\//i.test(u||'');
+async function pvApple(path){try{const r=await fetch('https://itunes.apple.com/'+path);if(!r.ok)return[];const j=await r.json();return Array.isArray(j.results)?j.results:[]}catch(e){return[]}}
+async function pvFind(x){
+ const u=String(x.am||''),t=pvNorm(x.t),a=pvNorm(x.a);let m;
+ if(/^https:\/\/music\.apple\.com\//i.test(u)){
+  if((m=u.match(/[?&]i=(\d{5,})/))||(m=u.match(/\/song\/[^/]*\/?(\d{5,})/))){const r=(await pvApple(`lookup?id=${m[1]}&country=us`)).find(y=>pvOk(y.previewUrl));if(r)return r.previewUrl}
+  else if((m=u.match(/\/album\/[^/]*\/?(\d{5,})/))){const l=(await pvApple(`lookup?id=${m[1]}&entity=song&country=us`)).filter(y=>y.wrapperType==='track'&&pvOk(y.previewUrl));const r=l.find(y=>t&&pvNorm(y.trackName)===t)||l[0];if(r)return r.previewUrl}
+ }
+ if(!t||!a)return'';
+ // The title must match, and the artist on Apple must share a name with the artist on the site.
+ const names=String(x.a).split(/\s*(?:&|,|\bx\b|\bfeat\.?|\bft\.?|\bwith\b|\band\b)\s*/i).map(pvNorm).concat(a).filter(n=>n.length>2);
+ const l=await pvApple(`search?term=${encodeURIComponent(x.t+' '+x.a)}&entity=song&limit=15&country=us`);
+ const hit=l.find(y=>pvOk(y.previewUrl)&&(pvNorm(y.trackName)===t||pvNorm(y.trackName).startsWith(t+' '))&&names.some(n=>pvNorm(y.artistName).includes(n)||n.includes(pvNorm(y.artistName))));
+ return hit?hit.previewUrl:'';
 }
+const pvLook={};
+function pvResolve(x){if(x.pv||x.pvu)return Promise.resolve(x.pv?`aud/${x.pv}.mp3`:x.pvu);
+ return pvLook[x.id]||(pvLook[x.id]=pvFind(x).then(u=>{if(u)x.pvu=u;else pvHide(x);return u}))}
+const hasPv=x=>!!x&&!x.nopv&&!!(x.pv||x.am||(x.t&&x.a));
+P.au.crossOrigin='anonymous';
+async function pToggle(id){
+ const x=relById(id);if(!hasPv(x))return;
+ if(P.id===id&&P.au.getAttribute('src')){if(P.au.paused)P.au.play().catch(()=>{});else P.au.pause();return}
+ const ready=x.pv||x.pvu;P.id=id;pAnalyser();if(P.ac&&P.ac.state==='suspended')P.ac.resume();
+ const src=await pvResolve(x);if(P.id!==id)return;
+ if(!src){pNoPreview();return}
+ P.au.src=src;
+ // A lookup that had to wait can lose the tap on iPhone; the song is found now, so a second tap plays it.
+ P.au.play().catch(e=>{if(P.au.error||(e&&e.name==='NotSupportedError'))pNoPreview();else toast(ready?'Tap play again to hear it':'Found it. Tap play again to hear it')});pSync();
+}
+// Look the songs up ahead of time, a few at a time once the page is quiet, so taps play right away.
+function pvWarm(){const todo=REL.filter(x=>!x.pv&&!x.pvu&&!x.nopv&&hasPv(x));let i=0;
+ const next=()=>{const x=todo[i++];if(!x)return;pvResolve(x).finally(()=>setTimeout(next,150))};next();next()}
+(window.requestIdleCallback||(f=>setTimeout(f,1500)))(pvWarm,{timeout:4000});
 function pSync(){
  const x=relById(P.id);
  $$('[data-play]').forEach(b=>{const id=b.dataset.play||P.id,on=pOn(id),t=(relById(id)||{}).t||'';b.setAttribute('aria-pressed',on);if(b.dataset.lbl)b.textContent=on?'Pause preview':'Play preview';else if(b.id!=='pbBtn')b.setAttribute('aria-label',(on?'Pause ':'Play a preview of ')+t)});
@@ -3083,9 +3112,9 @@ function pTime(){
 P.au.addEventListener('timeupdate',pTime);
 P.au.addEventListener('ended',()=>{P.au.currentTime=0;pSync()});
 // No preview found for a song (Apple doesn't carry it): say so, point to the full song, and hide its play buttons.
-function pNoPreview(){const x=relById(P.id);if(!x||x.pv||x.nopv)return;x.nopv=1;P.id=null;P.au.removeAttribute('src');pSync();
- const svc=x.sp?'Spotify':x.am?'Apple Music':x.yt?'YouTube':'';toast(svc?`No preview for ${x.t} yet. Tap ${svc} to hear the full song.`:`No preview for ${x.t} yet.`);
- $$(`[data-play="${x.id}"]`).forEach(b=>{if(b.id!=='pbBtn')b.hidden=true})}
+function pvHide(x){if(!x||x.pv||x.nopv)return;x.nopv=1;$$(`[data-play="${x.id}"]`).forEach(b=>{if(b.id!=='pbBtn')b.hidden=true})}
+function pNoPreview(){const x=relById(P.id);if(!x||x.pv)return;pvHide(x);P.id=null;P.au.removeAttribute('src');pSync();
+ const svc=x.sp?'Spotify':x.am?'Apple Music':x.yt?'YouTube':'';toast(svc?`No preview for ${x.t} yet. Tap ${svc} to hear the full song.`:`No preview for ${x.t} yet.`)}
 P.au.addEventListener('error',pNoPreview);
 // Sound on a credited clip: tap to unmute it; every other clip goes back to muted.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-msnd]');if(!b)return;e.preventDefault();e.stopPropagation();
